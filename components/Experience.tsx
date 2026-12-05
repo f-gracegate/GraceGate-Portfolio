@@ -35,7 +35,7 @@ export default function Experience() {
                 <div className="rounded-3xl border border-white/[0.07] bg-ink-900/60 p-6 transition-colors duration-500 hover:border-brand-500/30 sm:p-7">
                   <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
                     <h3 className="font-display text-lg font-semibold text-white sm:text-xl">{job.role}</h3>
-                    <span className="shrink-0 font-mono text-xs text-white/40">{job.period}</span>
+                    <span className="shrink-0 font-mono text-xs text-white/55">{job.period}</span>
                   </div>
                   <p className="mt-1 text-sm font-medium text-brand-300">{job.org}</p>
                   <ul className="mt-4 space-y-2">
@@ -66,11 +66,11 @@ export default function Experience() {
                       </span>
                       <div>
                         <p className="font-medium text-white">{c.title}</p>
-                        <p className="text-sm text-white/45">
+                        <p className="text-sm text-white/55">
                           {c.issuer}
                           {c.year ? ` · ${c.year}` : ''}
                         </p>
-                        {c.detail && <p className="mt-0.5 font-mono text-[11px] text-white/35">{c.detail}</p>}
+                        {c.detail && <p className="mt-0.5 font-mono text-[11px] text-white/50">{c.detail}</p>}
                       </div>
                     </li>
                   ))}
@@ -84,7 +84,7 @@ export default function Experience() {
                   <GraduationCap size={19} className="text-brand-400" /> Education
                 </h3>
                 <p className="mt-4 font-medium text-white">{EDUCATION.degree}</p>
-                <p className="text-sm text-white/45">
+                <p className="text-sm text-white/55">
                   {EDUCATION.school} · {EDUCATION.year}
                 </p>
               </div>
@@ -102,7 +102,7 @@ export default function Experience() {
                     </li>
                   ))}
                 </ul>
-                <p className="mt-5 border-t border-white/[0.06] pt-4 text-xs text-white/35">References available upon request.</p>
+                <p className="mt-5 border-t border-white/[0.06] pt-4 text-xs text-white/50">References available upon request.</p>
               </div>
             </Reveal>
           </div>

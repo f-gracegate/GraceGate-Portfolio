@@ -23,7 +23,7 @@ export default function Footer() {
       <div className="container-x grid gap-12 pb-16 md:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Image src="/brand/gracegate-logo-light.png" alt="GraceGate" width={1066} height={679} className="h-20 w-auto" />
-          <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/45">
+          <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/55">
             The studio of Francis Amoako: UI/UX and graphic design, websites and mobile apps, motion graphics and
             cybersecurity, built with security in from day one.
           </p>
@@ -111,7 +111,7 @@ export default function Footer() {
               className="h-16 w-auto"
             />
             <div>
-              <p className="text-xs text-white/45">Powered by</p>
+              <p className="text-xs text-white/55">Powered by</p>
               <p className="mt-1 font-display text-lg font-semibold text-white">GraceGate Technologies</p>
             </div>
           </div>
@@ -125,7 +125,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="container-x flex flex-col items-center justify-between gap-3 py-8 text-xs text-white/35 sm:flex-row">
+      <div className="container-x flex flex-col items-center justify-between gap-3 py-8 text-xs text-white/50 sm:flex-row">
         <p>© {year} GraceGate. All rights reserved.</p>
         <p>{CONTACT.location}</p>
       </div>
