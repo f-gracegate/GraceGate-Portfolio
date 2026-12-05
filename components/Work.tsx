@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
-import { ArrowUpRight, ChevronLeft, ChevronRight, Maximize2, Play, X } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Code, Maximize2, Play, X } from 'lucide-react';
 import { CATEGORY_SERVICE, PORTFOLIO_ITEMS } from '@/lib/data';
 import { PORTFOLIO_CATEGORIES, type PortfolioItem } from '@/lib/types';
 import { useContact } from './Providers';
@@ -48,7 +48,7 @@ function Card({ item, index, onOpen }: { item: PortfolioItem; index: number; onO
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.2 } }}
       transition={{ duration: 0.55, delay: Math.min(index, 8) * 0.04, ease: EASE }}
-      className="h-full"
+      className="relative h-full"
     >
       <button
         type="button"
@@ -87,7 +87,7 @@ function Card({ item, index, onOpen }: { item: PortfolioItem; index: number; onO
           )}
         </motion.div>
 
-        <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <div className={`flex flex-1 flex-col p-5 sm:p-6 ${item.repoUrl ? 'pb-16 sm:pb-[4.25rem]' : ''}`}>
           <div className="flex items-center justify-between gap-3">
             <span className="text-xs font-medium text-brand-300">{item.tag}</span>
             <span className="truncate text-[11px] text-white/35">{item.client}</span>
@@ -104,6 +104,17 @@ function Card({ item, index, onOpen }: { item: PortfolioItem; index: number; onO
           )}
         </div>
       </button>
+      {item.repoUrl && (
+        <a
+          href={item.repoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`View code for ${item.title} on GitHub`}
+          className="absolute bottom-5 left-5 inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-1.5 text-xs font-medium text-white/80 transition-colors hover:border-brand-400/60 hover:bg-brand-600/20 hover:text-white sm:bottom-6 sm:left-6"
+        >
+          <Code size={13} /> View code
+        </a>
+      )}
     </motion.article>
   );
 }
@@ -238,16 +249,28 @@ function Lightbox({
             <h3 className="mt-1.5 font-display text-xl font-semibold text-white sm:text-2xl">{item.title}</h3>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/55">{item.description}</p>
           </div>
-          <button
-            onClick={() => {
-              onClose();
-              openContact(CATEGORY_SERVICE[item.category]);
-            }}
-            className="group inline-flex shrink-0 items-center gap-1.5 self-start rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-ink-950 sm:self-auto"
-          >
-            {isDesign ? 'Order a design' : 'Start a similar project'}
-            <ArrowUpRight size={15} className="transition-transform group-hover:rotate-45" />
-          </button>
+          <div className="flex shrink-0 flex-wrap items-center gap-2 self-start sm:self-auto">
+            {item.repoUrl && (
+              <a
+                href={item.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+              >
+                <Code size={15} /> View code
+              </a>
+            )}
+            <button
+              onClick={() => {
+                onClose();
+                openContact(CATEGORY_SERVICE[item.category]);
+              }}
+              className="group inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-ink-950"
+            >
+              {isDesign ? 'Order a design' : 'Start a similar project'}
+              <ArrowUpRight size={15} className="transition-transform group-hover:rotate-45" />
+            </button>
+          </div>
         </motion.div>
       </AnimatePresence>
     </motion.div>
