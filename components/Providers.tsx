@@ -1,8 +1,11 @@
 'use client';
 
 import { createContext, useCallback, useContext, useState } from 'react';
+import dynamic from 'next/dynamic';
 import { MotionConfig } from 'motion/react';
-import ServiceRequestModal from './ServiceRequestModal';
+
+// The request form is only downloaded the first time someone opens it.
+const ServiceRequestModal = dynamic(() => import('./ServiceRequestModal'), { ssr: false });
 
 type ContactContextValue = {
   openContact: (service?: string) => void;
@@ -19,9 +22,11 @@ export function useContact() {
 export default function Providers({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const [service, setService] = useState('');
+  const [used, setUsed] = useState(false);
 
   const openContact = useCallback((s?: string) => {
     setService(s ?? '');
+    setUsed(true);
     setOpen(true);
   }, []);
 
@@ -31,7 +36,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
     <MotionConfig reducedMotion="user">
       <ContactContext.Provider value={{ openContact }}>
         {children}
-        <ServiceRequestModal isOpen={open} onClose={closeContact} preselectedService={service} />
+        {used && <ServiceRequestModal isOpen={open} onClose={closeContact} preselectedService={service} />}
       </ContactContext.Provider>
     </MotionConfig>
   );
