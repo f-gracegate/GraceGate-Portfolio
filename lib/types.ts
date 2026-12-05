@@ -78,6 +78,8 @@ export interface PortfolioItem {
   /** 'contain' places the artwork on a light canvas (logos) */
   fit: 'cover' | 'contain';
   technologies?: string[];
+  /** Public source code, shown as a "View code" link */
+  repoUrl?: string;
 }
 
 /** A development or security project; same shape as a portfolio entry. */
