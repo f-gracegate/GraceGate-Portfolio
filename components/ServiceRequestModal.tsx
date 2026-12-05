@@ -152,7 +152,7 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
                     <h3 id="request-title" className="mt-2 font-display text-2xl font-semibold text-white sm:text-3xl">
                       Tell me about your project
                     </h3>
-                    <p className="mt-2 text-sm text-white/45">
+                    <p className="mt-2 text-sm text-white/55">
                       I reply to every request quickly. Prefer to talk?{' '}
                       <a href={CONTACT.phoneHref} className="font-medium text-brand-300 underline-offset-4 hover:underline">
                         Call {CONTACT.phone}

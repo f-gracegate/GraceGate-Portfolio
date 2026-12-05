@@ -142,7 +142,7 @@ export default function DeckShowcase() {
         {/* Intro caption */}
         <motion.p
           style={{ opacity: introOpacity }}
-          className="absolute inset-x-0 top-[14%] z-10 text-center text-sm text-white/45"
+          className="absolute inset-x-0 top-[14%] z-10 text-center text-sm text-white/55"
         >
           A few things I&apos;ve made
         </motion.p>
