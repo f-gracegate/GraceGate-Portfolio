@@ -49,7 +49,7 @@ export const STATS = [
   { value: 0, suffix: '', label: 'Portfolio pieces' }, // filled in from PORTFOLIO_ITEMS
   { value: 6, suffix: '', label: 'Services' },
   { value: 3, suffix: '', label: 'Certifications' },
-  { value: 4, suffix: '+', label: 'Years in tech' },
+  { value: 7, suffix: '+', label: 'Years in tech' },
 ];
 
 export const HERO_DATA = {
