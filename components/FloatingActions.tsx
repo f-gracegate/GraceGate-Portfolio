@@ -31,9 +31,6 @@ export default function FloatingActions() {
       <motion.a
         href={CONTACT.phoneHref}
         aria-label={`Call ${CONTACT.phone}`}
-        initial={{ scale: 0 }}
-        animate={{ scale: 1 }}
-        transition={{ delay: 2.3, type: 'spring', stiffness: 260, damping: 15 }}
         whileTap={{ scale: 0.95 }}
         className="grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-brand-400 to-brand-700 text-white shadow-[0_10px_30px_-6px_rgba(139,44,245,0.7)] lg:hidden"
       >
@@ -44,9 +41,6 @@ export default function FloatingActions() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Message on WhatsApp"
-        initial={{ scale: 0 }}
-        animate={{ scale: 1 }}
-        transition={{ delay: 2.4, type: 'spring', stiffness: 260, damping: 15 }}
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.95 }}
         className="relative grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_10px_30px_-6px_rgba(37,211,102,0.6)]"
