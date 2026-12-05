@@ -1,0 +1,83 @@
+'use client';
+
+import { useCallback, useEffect, useState } from 'react';
+import type { Session, SupabaseClient } from '@supabase/supabase-js';
+import { getSupabase } from '@/lib/supabase';
+import AuthForm from './AuthForm';
+import Dashboard from './Dashboard';
+
+type View = 'loading' | 'unconfigured' | 'signedOut' | 'recovery' | 'notAdmin' | 'admin';
+
+export default function AdminApp() {
+  const [supabase, setSupabase] = useState<SupabaseClient | null>(null);
+  const [session, setSession] = useState<Session | null>(null);
+  const [view, setView] = useState<View>('loading');
+
+  const check = useCallback(async (sb: SupabaseClient, s: Session | null) => {
+    setSession(s);
+    if (!s) return setView('signedOut');
+    const { data, error } = await sb.rpc('am_i_admin');
+    setView(!error && data === true ? 'admin' : 'notAdmin');
+  }, []);
+
+  useEffect(() => {
+    let unsub = () => {};
+    getSupabase().then(async (sb) => {
+      if (!sb) return setView('unconfigured');
+      setSupabase(sb);
+      const { data } = await sb.auth.getSession();
+      await check(sb, data.session);
+      const { data: sub } = sb.auth.onAuthStateChange((event, s) => {
+        if (event === 'PASSWORD_RECOVERY') {
+          setSession(s);
+          setView('recovery');
+        } else if (event === 'SIGNED_IN' || event === 'SIGNED_OUT') {
+          // Run outside the auth callback, as Supabase recommends.
+          setTimeout(() => check(sb, s), 0);
+        }
+      });
+      unsub = () => sub.subscription.unsubscribe();
+    });
+    return () => unsub();
+  }, [check]);
+
+  const signOut = async () => {
+    await supabase?.auth.signOut();
+  };
+
+  return (
+    <div className="min-h-screen bg-ink-950 text-white">
+      {view === 'loading' && <Centered>Loading…</Centered>}
+
+      {view === 'unconfigured' && (
+        <Centered>
+          The database connection isn&apos;t set up for this deployment, so the dashboard can&apos;t load.
+        </Centered>
+      )}
+
+      {(view === 'signedOut' || view === 'recovery') && supabase && (
+        <AuthForm supabase={supabase} recovery={view === 'recovery'} onDone={() => check(supabase, session)} />
+      )}
+
+      {view === 'notAdmin' && (
+        <Centered>
+          <p className="text-lg font-semibold">This account doesn&apos;t have admin access.</p>
+          <p className="mt-2 text-sm text-white/60">
+            Signed in as {session?.user.email}. If this is your account, ask for it to be added as an admin.
+          </p>
+          <button onClick={signOut} className="mt-6 rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold hover:border-white/30">
+            Sign out
+          </button>
+        </Centered>
+      )}
+
+      {view === 'admin' && supabase && session && (
+        <Dashboard supabase={supabase} email={session.user.email ?? ''} onSignOut={signOut} />
+      )}
+    </div>
+  );
+}
+
+function Centered({ children }: { children: React.ReactNode }) {
+  return <div className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center px-6 text-center text-white/80">{children}</div>;
+}
