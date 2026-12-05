@@ -46,7 +46,7 @@ export default function AdminApp() {
   };
 
   return (
-    <div className="min-h-screen bg-ink-950 text-white">
+    <main className="min-h-screen bg-ink-950 text-white">
       {view === 'loading' && <Centered>Loading…</Centered>}
 
       {view === 'unconfigured' && (
@@ -74,7 +74,7 @@ export default function AdminApp() {
       {view === 'admin' && supabase && session && (
         <Dashboard supabase={supabase} email={session.user.email ?? ''} onSignOut={signOut} />
       )}
-    </div>
+    </main>
   );
 }
 
