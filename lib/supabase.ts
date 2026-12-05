@@ -8,7 +8,7 @@ const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
 // The Supabase library is only downloaded when a form is submitted,
 // so it doesn't slow down the first page load.
 let client: Promise<SupabaseClient | null> | null = null;
-function getSupabase(): Promise<SupabaseClient | null> {
+export function getSupabase(): Promise<SupabaseClient | null> {
   if (!supabaseUrl || !supabaseAnonKey) return Promise.resolve(null);
   client ??= import('@supabase/supabase-js').then(({ createClient }) => createClient(supabaseUrl, supabaseAnonKey));
   return client;
