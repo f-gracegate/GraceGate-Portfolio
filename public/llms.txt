@@ -1,0 +1,25 @@
+# GraceGate — Francis Amoako
+
+> Portfolio of Francis Amoako (GraceGate), a KNUST Computer Science graduate and Certified Ethical Hacker (CEHv11) based in Accra, Ghana. He designs and builds websites, mobile apps, brand graphics and motion work, with security built in from the start. Open to remote full-time, contract and freelance work.
+
+The site is a single page. Each section below can be opened directly with its link.
+
+## Sections
+
+- [About](https://gracegateportfolio.vercel.app/#about): Who Francis is and what he does.
+- [Services](https://gracegateportfolio.vercel.app/#services): UI/UX design, website development, mobile app development, graphic design and branding, motion graphics, and cybersecurity.
+- [Work](https://gracegateportfolio.vercel.app/#work): Portfolio of flyers, logos, websites and apps, motion graphics and cybersecurity projects, filterable by category.
+- [Pricing](https://gracegateportfolio.vercel.app/#pricing): Rates by service and client type.
+- [Experience](https://gracegateportfolio.vercel.app/#experience): Work history, education and certifications.
+- [Process](https://gracegateportfolio.vercel.app/#process): The four steps every project follows: discover, design, build and secure, launch and support.
+
+## Contact
+
+- Email: gracefrancis0895@gmail.com
+- Phone and WhatsApp: +233 55 405 7773
+- Location: Accra, Ghana (works remotely, GMT)
+- To start a project, use the "Start a project" button on the site, which opens a request form.
+
+## Code
+
+- [GitHub: f-gracegate](https://github.com/f-gracegate): Public source code for several of the projects shown in the Work section.
