@@ -134,9 +134,10 @@ body {
   animation: hero-line 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: var(--d, 0s);
 }
+/* Slide only, no fade: the text is visible from the first frame, which keeps LCP early. */
 @keyframes hero-in {
-  from { opacity: 0; transform: translateY(var(--rise, 16px)); }
-  to { opacity: 1; transform: none; }
+  from { transform: translateY(var(--rise, 16px)); }
+  to { transform: none; }
 }
 @keyframes hero-line {
   from { transform: translateY(105%); }
