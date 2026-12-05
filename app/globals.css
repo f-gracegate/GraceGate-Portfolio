@@ -125,25 +125,6 @@ body {
   to { --angle: 360deg; }
 }
 
-/* Hero entrance: plain CSS so it starts on first paint instead of waiting for JavaScript. */
-.hero-in {
-  animation: hero-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: var(--d, 0s);
-}
-.hero-line {
-  animation: hero-line 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: var(--d, 0s);
-}
-/* Slide only, no fade: the text is visible from the first frame, which keeps LCP early. */
-@keyframes hero-in {
-  from { transform: translateY(var(--rise, 16px)); }
-  to { transform: none; }
-}
-@keyframes hero-line {
-  from { transform: translateY(105%); }
-  to { transform: none; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
