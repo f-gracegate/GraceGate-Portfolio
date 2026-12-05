@@ -1,0 +1,4 @@
+Contact: mailto:gracefrancis0895@gmail.com
+Expires: 2027-12-05T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://gracegateportfolio.vercel.app/.well-known/security.txt
