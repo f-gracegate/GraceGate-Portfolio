@@ -11,7 +11,7 @@ export default function FloatingActions() {
   useMotionValueEvent(scrollY, 'change', (y) => setShow(y > 600));
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-center gap-3">
+    <aside aria-label="Quick contact" className="fixed bottom-5 right-5 z-40 flex flex-col items-center gap-3">
       <AnimatePresence>
         {show && (
           <motion.button
@@ -53,6 +53,6 @@ export default function FloatingActions() {
       >
         <MessageCircle size={24} className="relative" />
       </motion.a>
-    </div>
+    </aside>
   );
 }
