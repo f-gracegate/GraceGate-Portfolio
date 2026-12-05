@@ -42,10 +42,10 @@ export async function saveServiceRequest(request: ServiceRequest): Promise<{ suc
 
   if (supabase) {
     try {
-      const { data, error } = await supabase
+      // Insert only: visitors are not allowed to read submissions back.
+      const { error } = await supabase
         .from('service_requests')
-        .insert([payload])
-        .select();
+        .insert([payload]);
 
       if (error) {
         console.error('Supabase save failed:', error);
@@ -56,7 +56,7 @@ export async function saveServiceRequest(request: ServiceRequest): Promise<{ suc
         };
       }
 
-      return { success: true, data: data?.[0], isLocalFallback: false };
+      return { success: true, data: payload, isLocalFallback: false };
     } catch (err: any) {
       console.error('Unhandled Supabase error:', err);
       return { 
@@ -85,10 +85,10 @@ export async function saveContactMessage(message: ContactMessage): Promise<{ suc
 
   if (supabase) {
     try {
-      const { data, error } = await supabase
+      // Insert only: visitors are not allowed to read submissions back.
+      const { error } = await supabase
         .from('contact_messages')
-        .insert([payload])
-        .select();
+        .insert([payload]);
 
       if (error) {
         console.error('Supabase contact save failed:', error);
@@ -99,7 +99,7 @@ export async function saveContactMessage(message: ContactMessage): Promise<{ suc
         };
       }
 
-      return { success: true, data: data?.[0], isLocalFallback: false };
+      return { success: true, data: payload, isLocalFallback: false };
     } catch (err: any) {
       console.error('Unhandled Supabase error:', err);
       return { 
