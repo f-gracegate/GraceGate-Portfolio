@@ -6,7 +6,6 @@ import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { HERO_DATA, METRICS_DATA } from '@/lib/data';
 import { useContact } from './Providers';
-import { EASE } from './ui/motion';
 
 export default function Hero() {
   const { openContact } = useContact();
@@ -24,46 +23,32 @@ export default function Hero() {
 
       <div className="container-x grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
         <div>
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: EASE }}
-            className="flex items-center gap-2.5 text-sm text-white/60"
-          >
+          <p className="hero-in flex items-center gap-2.5 text-sm text-white/60" style={{ '--rise': '12px' } as React.CSSProperties}>
             <span className="h-2 w-2 rounded-full bg-emerald-400" />
             Available for new projects
-          </motion.p>
+          </p>
 
           <h1 className="mt-7 font-display text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.035em] text-white sm:text-6xl lg:text-[4.6rem]">
             {['Design it. Build it.', 'Animate it.', 'Secure it.'].map((line, i) => (
               <span key={line} className="block overflow-hidden pb-[0.08em]">
-                <motion.span
-                  className={`block ${i === 2 ? 'text-brand-400' : ''}`}
-                  initial={{ y: '105%' }}
-                  animate={{ y: 0 }}
-                  transition={{ delay: 0.1 + i * 0.1, duration: 0.9, ease: EASE }}
+                <span
+                  className={`hero-line block ${i === 2 ? 'text-brand-400' : ''}`}
+                  style={{ '--d': `${0.1 + i * 0.1}s` } as React.CSSProperties}
                 >
                   {line}
-                </motion.span>
+                </span>
               </span>
             ))}
           </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.45, duration: 0.7, ease: EASE }}
-            className="mt-7 max-w-xl text-base leading-relaxed text-white/60 sm:text-lg"
+          <p
+            className="hero-in mt-7 max-w-xl text-base leading-relaxed text-white/60 sm:text-lg"
+            style={{ '--d': '0.45s' } as React.CSSProperties}
           >
             {HERO_DATA.description}
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.55, duration: 0.7, ease: EASE }}
-            className="mt-10 flex flex-wrap items-center gap-3"
-          >
+          <div className="hero-in mt-10 flex flex-wrap items-center gap-3" style={{ '--d': '0.55s' } as React.CSSProperties}>
             <button
               onClick={() => openContact()}
               className="group inline-flex items-center gap-2 rounded-full bg-brand-600 px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-brand-500"
@@ -78,13 +63,11 @@ export default function Hero() {
               View my work
               <ArrowDown size={16} className="transition-transform duration-300 group-hover:translate-y-0.5" />
             </a>
-          </motion.div>
+          </div>
 
-          <motion.dl
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.7, duration: 0.8 }}
-            className="mt-14 grid max-w-lg grid-cols-3 divide-x divide-white/[0.08] border-y border-white/[0.08]"
+          <dl
+            className="hero-in mt-14 grid max-w-lg grid-cols-3 divide-x divide-white/[0.08] border-y border-white/[0.08]"
+            style={{ '--d': '0.7s', '--rise': '0px' } as React.CSSProperties}
           >
             {METRICS_DATA.map((m) => (
               <div key={m.label} className="px-4 py-4 first:pl-0">
@@ -92,17 +75,12 @@ export default function Hero() {
                 <dd className="mt-1 text-xs leading-snug text-white/45">{m.label}</dd>
               </div>
             ))}
-          </motion.dl>
+          </dl>
         </div>
 
         {/* Real work instead of decoration */}
-        <motion.figure
-          style={{ y: yVisual }}
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 1, ease: EASE }}
-          className="relative mx-auto w-full max-w-[460px]"
-        >
+        <motion.figure style={{ y: yVisual }} className="relative mx-auto w-full max-w-[460px]">
+          <div className="hero-in" style={{ '--d': '0.3s', '--rise': '30px' } as React.CSSProperties}>
           <div className="overflow-hidden rounded-2xl border border-white/10 shadow-[0_40px_100px_-30px_rgba(0,0,0,0.9)]">
             <Image
               src="/designs/gracegate-technologies-promo-flyer.webp"
@@ -120,6 +98,7 @@ export default function Hero() {
               See more work
             </a>
           </figcaption>
+          </div>
         </motion.figure>
       </div>
     </section>

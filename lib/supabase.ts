@@ -1,14 +1,18 @@
 'use client';
 
-import { createClient } from '@supabase/supabase-js';
+import type { SupabaseClient } from '@supabase/supabase-js';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
 
-// Attempt to initialize Supabase client
-export const supabase = supabaseUrl && supabaseAnonKey 
-  ? createClient(supabaseUrl, supabaseAnonKey) 
-  : null;
+// The Supabase library is only downloaded when a form is submitted,
+// so it doesn't slow down the first page load.
+let client: Promise<SupabaseClient | null> | null = null;
+function getSupabase(): Promise<SupabaseClient | null> {
+  if (!supabaseUrl || !supabaseAnonKey) return Promise.resolve(null);
+  client ??= import('@supabase/supabase-js').then(({ createClient }) => createClient(supabaseUrl, supabaseAnonKey));
+  return client;
+}
 
 export interface ServiceRequest {
   id?: string;
@@ -40,6 +44,7 @@ export async function saveServiceRequest(request: ServiceRequest): Promise<{ suc
     created_at: new Date().toISOString(),
   };
 
+  const supabase = await getSupabase();
   if (supabase) {
     try {
       // Insert only: visitors are not allowed to read submissions back.
@@ -83,6 +88,7 @@ export async function saveContactMessage(message: ContactMessage): Promise<{ suc
     created_at: new Date().toISOString(),
   };
 
+  const supabase = await getSupabase();
   if (supabase) {
     try {
       // Insert only: visitors are not allowed to read submissions back.
