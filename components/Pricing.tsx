@@ -72,7 +72,7 @@ export default function Pricing() {
                     <tr key={p.name} className="border-b border-white/[0.06] last:border-0 transition-colors hover:bg-white/[0.02]">
                       <th scope="row" className="px-6 py-5 font-normal">
                         <span className="block font-display text-lg font-semibold text-white">{p.name}</span>
-                        <span className="mt-0.5 block text-sm text-white/45">{p.detail}</span>
+                        <span className="mt-0.5 block text-sm text-white/55">{p.detail}</span>
                       </th>
                       {p.prices.map((price, i) => (
                         <td
@@ -95,7 +95,7 @@ export default function Pricing() {
               {card.packages.map((p) => (
                 <li key={p.name} className="rounded-2xl border border-white/[0.08] p-5">
                   <p className="font-display text-lg font-semibold text-white">{p.name}</p>
-                  <p className="mt-0.5 text-sm text-white/45">{p.detail}</p>
+                  <p className="mt-0.5 text-sm text-white/55">{p.detail}</p>
                   <dl className="mt-4 space-y-2 border-t border-white/[0.06] pt-4 text-sm">
                     {PRICING_TIERS.map((t, i) => (
                       <div key={t} className="flex items-baseline justify-between">

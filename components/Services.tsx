@@ -42,7 +42,7 @@ export default function Services() {
                       >
                         <Icon size={26} strokeWidth={1.6} />
                       </motion.span>
-                      <span className="font-mono text-xs text-white/25">0{i + 1}</span>
+                      <span className="font-mono text-xs text-white/50">0{i + 1}</span>
                     </div>
                     <h3 className="mt-7 font-display text-xl font-semibold leading-snug text-white">{s.title}</h3>
                     <p className="mt-3 text-sm leading-relaxed text-white/50">{s.description}</p>

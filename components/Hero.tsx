@@ -72,7 +72,7 @@ export default function Hero() {
             {METRICS_DATA.map((m) => (
               <div key={m.label} className="px-4 py-4 first:pl-0">
                 <dt className="font-display text-xl font-semibold text-white sm:text-2xl">{m.value}</dt>
-                <dd className="mt-1 text-xs leading-snug text-white/45">{m.label}</dd>
+                <dd className="mt-1 text-xs leading-snug text-white/55">{m.label}</dd>
               </div>
             ))}
           </dl>
@@ -92,7 +92,7 @@ export default function Hero() {
               className="h-auto w-full"
             />
           </div>
-          <figcaption className="mt-4 flex items-center justify-between text-sm text-white/45">
+          <figcaption className="mt-4 flex items-center justify-between text-sm text-white/55">
             <span>Promo flyer · GraceGate Technologies</span>
             <a href="#work" className="text-white/70 underline-offset-4 hover:text-white hover:underline">
               See more work

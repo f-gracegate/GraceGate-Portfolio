@@ -78,7 +78,7 @@ export default function Testimonials() {
                     </span>
                     <span className="text-left">
                       <span className="block font-semibold text-white">{t.author}</span>
-                      <span className="block text-sm text-white/45">{t.role}</span>
+                      <span className="block text-sm text-white/55">{t.role}</span>
                     </span>
                   </figcaption>
                 </motion.figure>

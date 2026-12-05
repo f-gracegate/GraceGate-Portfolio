@@ -10,7 +10,7 @@ export default function ToolMarquee() {
           {items.map((b, i) => (
             <span
               key={i}
-              className="flex items-center gap-14 whitespace-nowrap font-display text-lg font-medium tracking-tight text-white/35 transition-colors hover:text-white sm:text-xl"
+              className="flex items-center gap-14 whitespace-nowrap font-display text-lg font-medium tracking-tight text-white/50 transition-colors hover:text-white sm:text-xl"
             >
               {b}
               <span className="h-1 w-1 rounded-full bg-white/20" />
