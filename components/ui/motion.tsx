@@ -46,7 +46,9 @@ export function WordReveal({
 }) {
   const words = text.split(' ');
   return (
-    <span className={className} aria-label={text}>
+    <span className={className}>
+      {/* Read as one phrase by screen readers and AI agents; the animated words are hidden from them. */}
+      <span className="sr-only">{text}</span>
       {words.map((w, i) => (
         <span key={i} className="inline-block overflow-hidden pb-[0.12em] align-bottom" aria-hidden>
           <motion.span
