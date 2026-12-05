@@ -90,7 +90,7 @@ function Card({ item, index, onOpen }: { item: PortfolioItem; index: number; onO
         <div className={`flex flex-1 flex-col p-5 sm:p-6 ${item.repoUrl ? 'pb-16 sm:pb-[4.25rem]' : ''}`}>
           <div className="flex items-center justify-between gap-3">
             <span className="text-xs font-medium text-brand-300">{item.tag}</span>
-            <span className="truncate text-[11px] text-white/35">{item.client}</span>
+            <span className="truncate text-[11px] text-white/50">{item.client}</span>
           </div>
           <h3 className="mt-2 font-display text-lg font-semibold leading-snug text-white">{item.title}</h3>
           {item.technologies && (
@@ -342,7 +342,7 @@ export default function Work() {
                   <span className="relative">{c}</span>
                   <span
                     className={`relative rounded-full px-1.5 font-mono text-[10px] ${
-                      filter === c ? 'bg-white/20 text-white' : 'bg-white/[0.06] text-white/40'
+                      filter === c ? 'bg-white/20 text-white' : 'bg-white/[0.06] text-white/55'
                     }`}
                   >
                     {counts[c] ?? 0}

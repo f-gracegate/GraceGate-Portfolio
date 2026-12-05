@@ -33,7 +33,7 @@ export default function About() {
                   </span>
                   <div>
                     <p className="font-medium text-white">{title}</p>
-                    <p className="text-sm text-white/45">{text}</p>
+                    <p className="text-sm text-white/55">{text}</p>
                   </div>
                 </div>
               </Reveal>
@@ -51,7 +51,7 @@ export default function About() {
                     suffix={s.suffix}
                     className="block font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl"
                   />
-                  <p className="mt-3 text-sm text-white/45">{s.label}</p>
+                  <p className="mt-3 text-sm text-white/55">{s.label}</p>
                 </SpotlightCard>
               </Reveal>
             ))}
@@ -59,7 +59,7 @@ export default function About() {
           <Reveal delay={0.4}>
             <div className="mt-4 flex items-center justify-between gap-4 rounded-3xl border border-white/[0.07] bg-ink-900/70 p-5 sm:p-6">
               <div>
-                <p className="text-xs text-white/45">Powered by</p>
+                <p className="text-xs text-white/55">Powered by</p>
                 <p className="mt-1 font-display text-lg font-semibold text-white">GraceGate Technologies</p>
               </div>
               <Image
