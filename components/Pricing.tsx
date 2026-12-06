@@ -3,16 +3,16 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
-import { PRICING, PRICING_TIERS, type PricingKey } from '@/lib/data';
+import type { PricingContent } from '@/lib/siteContentShared';
 import { useContact } from './Providers';
 import { EASE, SectionHeading } from './ui/motion';
 
-const KEYS = Object.keys(PRICING) as PricingKey[];
-
-export default function Pricing() {
+export default function Pricing({ pricing }: { pricing: PricingContent }) {
   const { openContact } = useContact();
-  const [tab, setTab] = useState<PricingKey>('websites');
-  const card = PRICING[tab];
+  const { tiers, cards } = pricing;
+  const [tab, setTab] = useState(cards[0]?.id ?? '');
+  const card = cards.find((c) => c.id === tab) ?? cards[0];
+  if (!card) return null;
 
   return (
     <section id="pricing" className="relative scroll-mt-24 py-28 sm:py-36">
@@ -28,17 +28,17 @@ export default function Pricing() {
             description="Starting prices in Ghana cedis. The final quote depends on project size and timeline."
           />
           <div role="tablist" aria-label="Price list" className="flex w-fit gap-1 rounded-full border border-white/10 p-1">
-            {KEYS.map((k) => (
+            {cards.map((c) => (
               <button
-                key={k}
+                key={c.id}
                 role="tab"
-                aria-selected={tab === k}
-                onClick={() => setTab(k)}
+                aria-selected={tab === c.id}
+                onClick={() => setTab(c.id)}
                 className={`rounded-full px-5 py-2.5 text-sm font-medium transition-colors ${
-                  tab === k ? 'bg-white text-ink-950' : 'text-white/60 hover:text-white'
+                  tab === c.id ? 'bg-white text-ink-950' : 'text-white/60 hover:text-white'
                 }`}
               >
-                {PRICING[k].label}
+                {c.label}
               </button>
             ))}
           </div>
@@ -60,7 +60,7 @@ export default function Pricing() {
                 <thead>
                   <tr className="border-b border-white/[0.08] bg-white/[0.03] text-sm text-white/50">
                     <th scope="col" className="px-6 py-4 font-medium">Package</th>
-                    {PRICING_TIERS.map((t) => (
+                    {tiers.map((t) => (
                       <th key={t} scope="col" className="px-6 py-4 text-right font-medium">
                         {t}
                       </th>
@@ -97,7 +97,7 @@ export default function Pricing() {
                   <p className="font-display text-lg font-semibold text-white">{p.name}</p>
                   <p className="mt-0.5 text-sm text-white/55">{p.detail}</p>
                   <dl className="mt-4 space-y-2 border-t border-white/[0.06] pt-4 text-sm">
-                    {PRICING_TIERS.map((t, i) => (
+                    {tiers.map((t, i) => (
                       <div key={t} className="flex items-baseline justify-between">
                         <dt className="text-white/50">{t}</dt>
                         <dd className={`font-display font-semibold tabular-nums ${i === 2 ? 'text-brand-300' : 'text-white'}`}>
