@@ -1,0 +1,83 @@
+import {
+  SERVICES_DATA,
+  PRICING,
+  PRICING_TIERS,
+  EXPERIENCE,
+  CERTIFICATIONS,
+  EDUCATION,
+  ACTIVITIES,
+} from '@/lib/data';
+import type {
+  SiteContent,
+  PricingContent,
+  ExperienceContent,
+  ServiceItem,
+} from '@/lib/siteContentShared';
+
+// Fallbacks built from the content shipped in the code, so the site always
+// renders even if the database is unreachable.
+const STATIC_PRICING: PricingContent = {
+  tiers: [...PRICING_TIERS],
+  cards: Object.entries(PRICING).map(([id, c]) => ({
+    id,
+    label: c.label,
+    service: c.service,
+    packages: c.packages.map((p) => ({ name: p.name, detail: p.detail, prices: [...p.prices] })),
+    extras: c.extras.map((e) => ({
+      title: e.title,
+      items: e.items.map((it) => [it[0], it[1]] as [string, string]),
+    })),
+    terms: [...c.terms],
+  })),
+};
+
+const STATIC_EXPERIENCE: ExperienceContent = {
+  jobs: EXPERIENCE.map((j) => ({ role: j.role, org: j.org, period: j.period, points: [...j.points] })),
+  certifications: CERTIFICATIONS.map((c) => ({
+    title: c.title,
+    issuer: c.issuer,
+    year: 'year' in c ? c.year : undefined,
+    detail: 'detail' in c ? c.detail : undefined,
+  })),
+  education: { ...EDUCATION },
+  activities: [...ACTIVITIES],
+};
+
+const FALLBACK: SiteContent = {
+  services: SERVICES_DATA,
+  pricing: STATIC_PRICING,
+  experience: STATIC_EXPERIENCE,
+};
+
+/**
+ * Editable site content (Services, Pricing, Experience) for the public site.
+ * Reads from Supabase (cached, revalidated once a minute). Any section that is
+ * missing or empty falls back to the content shipped in the code.
+ */
+export async function getSiteContent(): Promise<SiteContent> {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !key) return FALLBACK;
+  try {
+    const res = await fetch(`${url}/rest/v1/site_content?select=key,data`, {
+      headers: { apikey: key, authorization: `Bearer ${key}` },
+      next: { revalidate: 60 },
+    });
+    if (!res.ok) return FALLBACK;
+    const rows = (await res.json()) as { key: string; data: unknown }[];
+    if (!Array.isArray(rows)) return FALLBACK;
+    const byKey = new Map(rows.map((r) => [r.key, r.data]));
+
+    const services = byKey.get('services') as { items?: ServiceItem[] } | undefined;
+    const pricing = byKey.get('pricing') as PricingContent | undefined;
+    const experience = byKey.get('experience') as ExperienceContent | undefined;
+
+    return {
+      services: services?.items?.length ? services.items : FALLBACK.services,
+      pricing: pricing?.cards?.length ? pricing : FALLBACK.pricing,
+      experience: experience?.jobs?.length ? experience : FALLBACK.experience,
+    };
+  } catch {
+    return FALLBACK;
+  }
+}
