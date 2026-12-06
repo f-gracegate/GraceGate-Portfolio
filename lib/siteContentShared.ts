@@ -1,8 +1,8 @@
 // Shapes for the editable site sections (Services, Pricing, Experience).
 // Safe to import from both client and server code.
-import type { ServiceItem } from '@/lib/types';
+import type { ServiceItem, TestimonialItem } from '@/lib/types';
 
-export type { ServiceItem };
+export type { ServiceItem, TestimonialItem };
 
 export interface PricingPackage {
   name: string;
@@ -65,6 +65,9 @@ export interface SiteContent {
   services: ServiceItem[];
   pricing: PricingContent;
   experience: ExperienceContent;
+  hero: HeroContent;
+  about: AboutContent;
+  testimonials: TestimonialsContent;
 }
 
 /** Icons the Services section can render; must match the map in Services.tsx. */
@@ -75,4 +78,62 @@ export const SERVICE_ICON_NAMES = [
   'Palette',
   'Clapperboard',
   'ShieldCheck',
+] as const;
+
+export interface HeroLine {
+  text: string;
+  /** Render this line in the brand colour. */
+  highlight: boolean;
+}
+
+export interface HeroMetric {
+  value: string;
+  label: string;
+}
+
+export interface HeroContent {
+  /** Small line above the headline, e.g. "Available for new projects". */
+  pill: string;
+  lines: HeroLine[];
+  description: string;
+  metrics: HeroMetric[];
+}
+
+export interface AboutFact {
+  iconName: string;
+  title: string;
+  text: string;
+}
+
+export interface AboutStat {
+  label: string;
+  value: number;
+  suffix: string;
+}
+
+export interface AboutContent {
+  title: string;
+  /** Words within the title to highlight in the brand colour. */
+  highlight: string[];
+  description: string;
+  facts: AboutFact[];
+  stats: AboutStat[];
+}
+
+export interface TestimonialsContent {
+  /** The testimonials section only appears on the site when this is on. */
+  visible: boolean;
+  items: TestimonialItem[];
+}
+
+/** Icons the About fact cards can render; must match the map in About.tsx. */
+export const ABOUT_ICON_NAMES = [
+  'ShieldCheck',
+  'GraduationCap',
+  'MapPin',
+  'Award',
+  'BadgeCheck',
+  'Briefcase',
+  'Sparkles',
+  'Globe',
 ] as const;

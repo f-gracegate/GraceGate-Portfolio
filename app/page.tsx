@@ -8,6 +8,7 @@ import Work from '@/components/Work';
 import Process from '@/components/Process';
 import Experience from '@/components/Experience';
 import Pricing from '@/components/Pricing';
+import Testimonials from '@/components/Testimonials';
 import CTA from '@/components/CTA';
 import DeckShowcase from '@/components/showcase/DeckShowcase';
 import FactCards from '@/components/showcase/FactCards';
@@ -26,16 +27,19 @@ export default async function Home() {
       <ScrollProgress />
       <Navbar />
       <main className="relative">
-        <Hero />
+        <Hero hero={content.hero} />
         <DeckShowcase />
         <ToolMarquee />
-        <About portfolioCount={items.length} />
+        <About about={content.about} portfolioCount={items.length} />
         <FactCards />
         <Services services={content.services} />
         <TiltWorkList />
         <Work allItems={items} />
         <Pricing pricing={content.pricing} />
         <Experience experience={content.experience} />
+        {content.testimonials.visible && content.testimonials.items.length > 0 && (
+          <Testimonials items={content.testimonials.items} />
+        )}
         <Process />
         <CTA />
       </main>
