@@ -30,6 +30,12 @@ export interface WhyChooseItem {
   description: string;
 }
 
+export interface CapabilityGroup {
+  category: string;
+  iconName: string;
+  items: string[];
+}
+
 
 
 export interface DesignItem {
