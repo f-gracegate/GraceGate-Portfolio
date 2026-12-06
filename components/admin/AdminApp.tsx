@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type { Session, SupabaseClient } from '@supabase/supabase-js';
 import { getSupabase } from '@/lib/supabase';
 import AuthForm from './AuthForm';
-import Dashboard from './Dashboard';
+import AdminShell from './AdminShell';
 
 type View = 'loading' | 'unconfigured' | 'signedOut' | 'recovery' | 'notAdmin' | 'admin';
 
@@ -72,7 +72,7 @@ export default function AdminApp() {
       )}
 
       {view === 'admin' && supabase && session && (
-        <Dashboard supabase={supabase} email={session.user.email ?? ''} onSignOut={signOut} />
+        <AdminShell supabase={supabase} email={session.user.email ?? ''} onSignOut={signOut} />
       )}
     </main>
   );
