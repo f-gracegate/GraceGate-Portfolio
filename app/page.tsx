@@ -15,11 +15,12 @@ import TiltWorkList from '@/components/showcase/TiltWorkList';
 import Footer from '@/components/Footer';
 import FloatingActions from '@/components/FloatingActions';
 import { getPortfolioItems } from '@/lib/portfolio';
+import { getSiteContent } from '@/lib/siteContent';
 
 export const revalidate = 60;
 
 export default async function Home() {
-  const items = await getPortfolioItems();
+  const [items, content] = await Promise.all([getPortfolioItems(), getSiteContent()]);
   return (
     <>
       <ScrollProgress />
@@ -30,11 +31,11 @@ export default async function Home() {
         <ToolMarquee />
         <About portfolioCount={items.length} />
         <FactCards />
-        <Services />
+        <Services services={content.services} />
         <TiltWorkList />
         <Work allItems={items} />
-        <Pricing />
-        <Experience />
+        <Pricing pricing={content.pricing} />
+        <Experience experience={content.experience} />
         <Process />
         <CTA />
       </main>

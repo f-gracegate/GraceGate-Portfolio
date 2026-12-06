@@ -3,11 +3,12 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { Inbox, LayoutGrid, LogOut } from 'lucide-react';
+import { Inbox, LayoutGrid, LogOut, SlidersHorizontal } from 'lucide-react';
 import Dashboard from './Dashboard';
 import PortfolioManager from './PortfolioManager';
+import ContentManager from './ContentManager';
 
-type Section = 'submissions' | 'portfolio';
+type Section = 'submissions' | 'portfolio' | 'content';
 
 export default function AdminShell({
   supabase,
@@ -23,6 +24,7 @@ export default function AdminShell({
   const nav: { key: Section; label: string; icon: typeof Inbox }[] = [
     { key: 'submissions', label: 'Submissions', icon: Inbox },
     { key: 'portfolio', label: 'Portfolio', icon: LayoutGrid },
+    { key: 'content', label: 'Content', icon: SlidersHorizontal },
   ];
 
   return (
@@ -57,7 +59,9 @@ export default function AdminShell({
       </nav>
 
       <div className="mt-6">
-        {section === 'submissions' ? <Dashboard supabase={supabase} /> : <PortfolioManager supabase={supabase} />}
+        {section === 'submissions' && <Dashboard supabase={supabase} />}
+        {section === 'portfolio' && <PortfolioManager supabase={supabase} />}
+        {section === 'content' && <ContentManager supabase={supabase} />}
       </div>
     </div>
   );
