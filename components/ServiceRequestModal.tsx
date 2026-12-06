@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Check, Loader2, Send, X } from 'lucide-react';
 import { CONTACT, SERVICES_DATA } from '@/lib/data';
@@ -57,9 +57,14 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState('');
+  // Spam deterrents: a honeypot field real users never see/fill, plus a
+  // minimum time-to-submit. Neither is a substitute for real rate limiting.
+  const [botTrap, setBotTrap] = useState('');
+  const openedAt = useRef(0);
 
   useEffect(() => {
     if (!isOpen) return;
+    openedAt.current = Date.now();
     setService(SERVICES.includes(preselectedService) ? preselectedService : preselectedService ? 'Something else' : SERVICES[0]);
     if (preselectedService && !SERVICES.includes(preselectedService)) {
       setMessage((m) => m || `I'd like something similar to "${preselectedService}". `);
@@ -82,9 +87,14 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const n = name.trim();
-    const em = email.trim();
-    const msg = message.trim();
+    // Bot caught by the honeypot or an instant submit: show success but don't save.
+    if (botTrap || Date.now() - openedAt.current < 1500) {
+      setSuccess(true);
+      return;
+    }
+    const n = name.trim().slice(0, 120);
+    const em = email.trim().slice(0, 200);
+    const msg = message.trim().slice(0, 5000);
     if (n.length < 2) return setError('Please enter your name.');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return setError('Please enter a valid email address.');
     if (msg.length < 10) return setError('Tell me a little more about your project (at least 10 characters).');
@@ -147,6 +157,17 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
                   exit={{ opacity: 0, y: -10 }}
                   className="relative space-y-6"
                 >
+                  {/* Honeypot: hidden from real users; bots that fill it are rejected. */}
+                  <input
+                    type="text"
+                    name="company"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    value={botTrap}
+                    onChange={(e) => setBotTrap(e.target.value)}
+                    className="absolute left-[-9999px] top-0 h-0 w-0 opacity-0"
+                  />
                   <div>
                     <p className="text-sm font-medium text-brand-300">Start a project</p>
                     <h3 id="request-title" className="mt-2 font-display text-2xl font-semibold text-white sm:text-3xl">
@@ -163,7 +184,7 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
                   <div className="grid gap-4 sm:grid-cols-2">
                     <label className="block">
                       <span className="mb-2 block text-xs font-medium text-white/60">Name</span>
-                      <input className={inputCls} value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" autoComplete="name" />
+                      <input className={inputCls} value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" autoComplete="name" maxLength={120} />
                     </label>
                     <label className="block">
                       <span className="mb-2 block text-xs font-medium text-white/60">Email</span>
@@ -174,6 +195,7 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@company.com"
                         autoComplete="email"
+                        maxLength={200}
                       />
                     </label>
                   </div>
@@ -201,6 +223,7 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="What are you trying to achieve? Any systems, deadlines or constraints I should know about?"
+                      maxLength={5000}
                     />
                   </label>
 
