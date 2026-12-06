@@ -1,9 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import Image from 'next/image';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { Download, LogOut, Mail, RefreshCw, Search, Trash2 } from 'lucide-react';
+import { Download, Mail, RefreshCw, Search, Trash2 } from 'lucide-react';
 
 type Status = 'new' | 'in_progress' | 'done';
 type Tab = 'requests' | 'messages';
@@ -30,7 +29,7 @@ const STATUS_STYLE: Record<Status, string> = {
 
 const dateFmt = new Intl.DateTimeFormat(undefined, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 
-export default function Dashboard({ supabase, email, onSignOut }: { supabase: SupabaseClient; email: string; onSignOut: () => void }) {
+export default function Dashboard({ supabase }: { supabase: SupabaseClient }) {
   const [tab, setTab] = useState<Tab>('requests');
   const [data, setData] = useState<Record<Tab, Submission[]>>({ requests: [], messages: [] });
   const [loading, setLoading] = useState(true);
@@ -108,22 +107,8 @@ export default function Dashboard({ supabase, email, onSignOut }: { supabase: Su
   const newTotal = data.requests.filter((r) => r.status === 'new').length + data.messages.filter((r) => r.status === 'new').length;
 
   return (
-    <div className="mx-auto max-w-5xl px-4 pb-20 sm:px-6">
-      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] py-5">
-        <div className="flex items-center gap-2.5">
-          <Image src="/brand/gracegate-mark.png" alt="" width={30} height={30} />
-          <span className="font-display text-lg font-semibold">GraceGate admin</span>
-        </div>
-        <div className="flex items-center gap-4 text-sm text-white/60">
-          <span className="hidden sm:inline">{email}</span>
-          <a href="/" className="hover:text-white">View site</a>
-          <button onClick={onSignOut} className="inline-flex items-center gap-1.5 hover:text-white">
-            <LogOut size={15} aria-hidden /> Sign out
-          </button>
-        </div>
-      </header>
-
-      <section className="mt-8">
+    <div>
+      <section>
         <h1 className="font-display text-2xl font-semibold sm:text-3xl">Submissions</h1>
         <p className="mt-1 text-sm text-white/60">
           {newTotal === 0 ? 'Nothing new to review.' : `${newTotal} new ${newTotal === 1 ? 'submission' : 'submissions'} to review.`}

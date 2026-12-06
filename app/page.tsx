@@ -14,8 +14,12 @@ import FactCards from '@/components/showcase/FactCards';
 import TiltWorkList from '@/components/showcase/TiltWorkList';
 import Footer from '@/components/Footer';
 import FloatingActions from '@/components/FloatingActions';
+import { getPortfolioItems } from '@/lib/portfolio';
 
-export default function Home() {
+export const revalidate = 60;
+
+export default async function Home() {
+  const items = await getPortfolioItems();
   return (
     <>
       <ScrollProgress />
@@ -24,11 +28,11 @@ export default function Home() {
         <Hero />
         <DeckShowcase />
         <ToolMarquee />
-        <About />
+        <About portfolioCount={items.length} />
         <FactCards />
         <Services />
         <TiltWorkList />
-        <Work />
+        <Work allItems={items} />
         <Pricing />
         <Experience />
         <Process />
