@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Code, Maximize2, Play, X } from 'lucide-react';
-import { CATEGORY_SERVICE, PORTFOLIO_ITEMS } from '@/lib/data';
+import { CATEGORY_SERVICE } from '@/lib/data';
 import { PORTFOLIO_CATEGORIES, type PortfolioItem } from '@/lib/types';
 import { useContact } from './Providers';
 import { EASE, SectionHeading } from './ui/motion';
@@ -277,23 +277,23 @@ function Lightbox({
   );
 }
 
-export default function Work() {
+export default function Work({ allItems }: { allItems: PortfolioItem[] }) {
   const [filter, setFilter] = useState<Filter>('All');
   const [open, setOpen] = useState<number | null>(null);
   const [showAll, setShowAll] = useState(false);
   const INITIAL = 9;
 
   const filtered = useMemo(
-    () => (filter === 'All' ? PORTFOLIO_ITEMS : PORTFOLIO_ITEMS.filter((p) => p.category === filter)),
-    [filter],
+    () => (filter === 'All' ? allItems : allItems.filter((p) => p.category === filter)),
+    [filter, allItems],
   );
   const items = showAll || filtered.length <= INITIAL ? filtered : filtered.slice(0, INITIAL);
   const hidden = filtered.length - items.length;
   const counts = useMemo(() => {
-    const c: Record<string, number> = { All: PORTFOLIO_ITEMS.length };
-    PORTFOLIO_ITEMS.forEach((p) => (c[p.category] = (c[p.category] ?? 0) + 1));
+    const c: Record<string, number> = { All: allItems.length };
+    allItems.forEach((p) => (c[p.category] = (c[p.category] ?? 0) + 1));
     return c;
-  }, []);
+  }, [allItems]);
 
   const close = useCallback(() => setOpen(null), []);
   const step = useCallback(

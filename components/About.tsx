@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { GraduationCap, ShieldCheck, MapPin } from 'lucide-react';
-import { CONTACT, PORTFOLIO_ITEMS, PROFILE, STATS } from '@/lib/data';
+import { CONTACT, PROFILE, STATS } from '@/lib/data';
 import { Counter, Reveal, SectionHeading, SpotlightCard } from './ui/motion';
 
 const FACTS = [
@@ -11,7 +11,7 @@ const FACTS = [
   { icon: MapPin, title: `${CONTACT.location} · ${CONTACT.timezone}`, text: PROFILE.availability },
 ];
 
-export default function About() {
+export default function About({ portfolioCount }: { portfolioCount: number }) {
 
   return (
     <section id="about" className="relative scroll-mt-24 py-28 sm:py-36">
@@ -43,7 +43,7 @@ export default function About() {
 
         <div className="relative">
           <div className="grid grid-cols-2 gap-4">
-            {STATS.map((s) => (s.label === 'Portfolio pieces' ? { ...s, value: PORTFOLIO_ITEMS.length } : s)).map((s, i) => (
+            {STATS.map((s) => (s.label === 'Portfolio pieces' ? { ...s, value: portfolioCount } : s)).map((s, i) => (
               <Reveal key={s.label} delay={i * 0.1}>
                 <SpotlightCard className="p-6 sm:p-8">
                   <Counter
