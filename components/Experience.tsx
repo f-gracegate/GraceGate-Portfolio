@@ -2,10 +2,11 @@
 
 import { motion } from 'motion/react';
 import { Award, BadgeCheck, GraduationCap, Sparkles } from 'lucide-react';
-import { ACTIVITIES, CERTIFICATIONS, EDUCATION, EXPERIENCE } from '@/lib/data';
+import type { ExperienceContent } from '@/lib/siteContentShared';
 import { EASE, Reveal, SectionHeading } from './ui/motion';
 
-export default function Experience() {
+export default function Experience({ experience }: { experience: ExperienceContent }) {
+  const { jobs, certifications, education, activities } = experience;
   return (
     <section id="experience" className="relative scroll-mt-24 py-28 sm:py-36">
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
@@ -20,7 +21,7 @@ export default function Experience() {
         <div className="mt-16 grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-12">
           {/* Timeline */}
           <ol className="relative space-y-5 border-l border-white/[0.08] pl-8 sm:pl-10">
-            {EXPERIENCE.map((job, i) => (
+            {jobs.map((job, i) => (
               <motion.li
                 key={job.role}
                 initial={{ opacity: 0, x: 30 }}
@@ -59,7 +60,7 @@ export default function Experience() {
                   <BadgeCheck size={19} className="text-brand-400" /> Certifications
                 </h3>
                 <ul className="mt-5 space-y-4">
-                  {CERTIFICATIONS.map((c) => (
+                  {certifications.map((c) => (
                     <li key={c.title} className="flex gap-3.5">
                       <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-500/10 text-brand-300 ring-1 ring-inset ring-brand-400/20">
                         <Award size={16} />
@@ -83,9 +84,9 @@ export default function Experience() {
                 <h3 className="flex items-center gap-2.5 font-display text-lg font-semibold text-white">
                   <GraduationCap size={19} className="text-brand-400" /> Education
                 </h3>
-                <p className="mt-4 font-medium text-white">{EDUCATION.degree}</p>
+                <p className="mt-4 font-medium text-white">{education.degree}</p>
                 <p className="text-sm text-white/55">
-                  {EDUCATION.school} · {EDUCATION.year}
+                  {education.school} · {education.year}
                 </p>
               </div>
             </Reveal>
@@ -96,7 +97,7 @@ export default function Experience() {
                   <Sparkles size={19} className="text-brand-400" /> Activities
                 </h3>
                 <ul className="mt-4 space-y-2">
-                  {ACTIVITIES.map((a) => (
+                  {activities.map((a) => (
                     <li key={a} className="text-sm text-white/55">
                       {a}
                     </li>

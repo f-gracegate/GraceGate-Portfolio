@@ -2,13 +2,13 @@
 
 import { motion } from 'motion/react';
 import { ArrowUpRight, Check, Clapperboard, Globe, Palette, PenTool, ShieldCheck, Smartphone, type LucideIcon } from 'lucide-react';
-import { SERVICES_DATA } from '@/lib/data';
+import type { ServiceItem } from '@/lib/siteContentShared';
 import { useContact } from './Providers';
 import { EASE, SectionHeading, SpotlightCard } from './ui/motion';
 
 const ICONS: Record<string, LucideIcon> = { PenTool, Globe, Smartphone, Palette, Clapperboard, ShieldCheck };
 
-export default function Services() {
+export default function Services({ services }: { services: ServiceItem[] }) {
   const { openContact } = useContact();
 
   return (
@@ -23,7 +23,7 @@ export default function Services() {
         />
 
         <div className="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {SERVICES_DATA.map((s, i) => {
+          {services.map((s, i) => {
             const Icon = ICONS[s.iconName] ?? Palette;
             return (
               <motion.div
