@@ -3,23 +3,23 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, Quote, Star } from 'lucide-react';
-import { TESTIMONIALS_DATA } from '@/lib/data';
+import type { TestimonialItem } from '@/lib/siteContentShared';
 import { SectionHeading } from './ui/motion';
 
-export default function Testimonials() {
+export default function Testimonials({ items }: { items: TestimonialItem[] }) {
   const [[index, dir], setState] = useState<[number, number]>([0, 1]);
   const [paused, setPaused] = useState(false);
-  const n = TESTIMONIALS_DATA.length;
+  const n = items.length;
 
   const go = useCallback((d: number) => setState(([i]) => [(i + d + n) % n, d]), [n]);
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || n <= 1) return;
     const t = setInterval(() => go(1), 6500);
     return () => clearInterval(t);
-  }, [go, paused]);
+  }, [go, paused, n]);
 
-  const t = TESTIMONIALS_DATA[index];
+  const t = items[index];
 
   return (
     <section id="testimonials" className="relative scroll-mt-24 overflow-hidden py-28 sm:py-36">
@@ -95,7 +95,7 @@ export default function Testimonials() {
               <ChevronLeft size={18} />
             </button>
             <div className="flex gap-2">
-              {TESTIMONIALS_DATA.map((x, i) => (
+              {items.map((x, i) => (
                 <button
                   key={x.id}
                   onClick={() => setState([i, i > index ? 1 : -1])}

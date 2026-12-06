@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { ArrowDown, ArrowUp, Check, Loader2, Plus, Trash2 } from 'lucide-react';
 
@@ -19,10 +19,11 @@ export function Text({
   onChange: (v: string) => void;
   placeholder?: string;
 }) {
+  const id = useId();
   return (
     <div>
-      <label className={labelCls}>{label}</label>
-      <input className={fieldCls} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />
+      <label htmlFor={id} className={labelCls}>{label}</label>
+      <input id={id} className={fieldCls} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />
     </div>
   );
 }
@@ -40,10 +41,11 @@ export function Area({
   rows?: number;
   placeholder?: string;
 }) {
+  const id = useId();
   return (
     <div>
-      <label className={labelCls}>{label}</label>
-      <textarea className={fieldCls} rows={rows} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />
+      <label htmlFor={id} className={labelCls}>{label}</label>
+      <textarea id={id} className={fieldCls} rows={rows} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />
     </div>
   );
 }
