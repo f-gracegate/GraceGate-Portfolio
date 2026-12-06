@@ -4,6 +4,7 @@ import {
   type MetricItem,
   type TestimonialItem,
   type WhyChooseItem,
+  type CapabilityGroup,
   type ProjectItem,
   type DesignItem,
   type PortfolioCategory,
@@ -70,15 +71,28 @@ export const TRUSTED_BRANDS = [
   'Figma',
   'Next.js',
   'React',
-  'JavaScript',
+  'TypeScript',
+  'Tailwind CSS',
+  'Supabase',
+  'PostgreSQL',
   'MongoDB',
+  'Python',
+  'Vercel',
+  'AWS',
   'GitHub',
   'Kali Linux',
   'Burp Suite',
   'Wireshark',
   'Nmap',
-  'Python',
-  'AWS',
+];
+
+/** Skills grouped by discipline, shown in the Capabilities section. */
+export const CAPABILITIES: CapabilityGroup[] = [
+  { category: 'Design', iconName: 'Palette', items: ['UI/UX & product design', 'Figma', 'Brand identity', 'Flyers & print', 'Motion graphics'] },
+  { category: 'Frontend', iconName: 'Code2', items: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Framer Motion'] },
+  { category: 'Backend & data', iconName: 'Database', items: ['Supabase', 'PostgreSQL', 'Row-Level Security', 'REST APIs', 'MongoDB', 'Python'] },
+  { category: 'Security', iconName: 'ShieldCheck', items: ['Certified Ethical Hacker (CEH)', 'Penetration testing', 'Burp Suite', 'Kali Linux', 'Nmap & Wireshark', 'CSP & security headers'] },
+  { category: 'Cloud & delivery', iconName: 'Cloud', items: ['Vercel', 'AWS', 'GitHub', 'CI/CD', 'Core Web Vitals'] },
 ];
 
 /** The six services, in the order they appear on the CV ("What I deliver"). */
@@ -87,7 +101,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     id: 'ui-ux',
     title: 'UI/UX Design',
     iconName: 'PenTool',
-    description: 'User flows, wireframes and high-fidelity prototypes for web and mobile, designed around how real people use your product.',
+    description: 'Interfaces designed around how your customers actually behave — researched, wireframed and prototyped so the finished product is intuitive, on-brand and built to convert.',
     features: [
       'User flows and information architecture',
       'Wireframes and interactive Figma prototypes',
@@ -99,7 +113,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     id: 'websites',
     title: 'Website Development',
     iconName: 'Globe',
-    description: 'Responsive business sites, landing pages and e-commerce stores that load fast, look sharp and are secure from launch.',
+    description: 'Fast, responsive business sites, landing pages and online stores built on a modern stack — engineered to load quickly, rank well and stay secure from launch.',
     features: [
       'Business websites and landing pages',
       'E-commerce stores (Next.js / React)',
@@ -111,7 +125,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     id: 'mobile-apps',
     title: 'Mobile App Development',
     iconName: 'Smartphone',
-    description: 'App interfaces and builds focused on smooth, intuitive experiences, from first sketch to a working product.',
+    description: 'Mobile app interfaces and builds with smooth, intuitive flows and a secure backend — taken from first sketch to a product your users trust.',
     features: [
       'App UI design and prototyping',
       'Clean, intuitive navigation and flows',
@@ -123,7 +137,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     id: 'graphic-design',
     title: 'Graphic Design & Branding',
     iconName: 'Palette',
-    description: 'Flyers, posters, social media creatives, logos and brand assets that make a business instantly recognisable.',
+    description: 'Logos, brand systems, flyers and social creatives that make a business look established and premium — consistent across print and every screen.',
     features: [
       'Event, menu and campaign flyers & posters',
       'Social media creatives',
@@ -135,7 +149,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     id: 'motion',
     title: 'Motion Graphics',
     iconName: 'Clapperboard',
-    description: 'Animated promos, social videos, logo animations and ad creatives that stop the scroll.',
+    description: 'Logo animations, promos and short-form videos with a professional, high-production feel — made to stop the scroll and lift a brand.',
     features: [
       'Logo animations and reveals',
       'Animated promos and ad creatives',
@@ -147,7 +161,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     id: 'cybersecurity',
     title: 'Cybersecurity',
     iconName: 'ShieldCheck',
-    description: 'Penetration testing, vulnerability assessments and security hardening to find weaknesses before attackers do.',
+    description: 'Penetration testing, vulnerability assessments and hardening from a Certified Ethical Hacker — finding and fixing the weaknesses that put customer data and reputation at risk.',
     features: [
       'Web application penetration testing',
       'Vulnerability assessment & remediation guidance',
@@ -285,12 +299,12 @@ export const PORTFOLIO_DATA: ProjectItem[] = [
   },
   {
     id: 'w2',
-    title: 'GraceGate Portfolio Website',
+    title: 'GraceGate Portfolio & CMS',
     client: 'GraceGate',
     category: 'Websites & Apps',
-    tag: 'Website',
-    description: 'This site: a Next.js portfolio with scroll-driven 3D animation, a filterable portfolio, motion work and a secure project request form.',
-    technologies: ['Next.js', 'React', 'Tailwind CSS', 'Motion'],
+    tag: 'Full-stack · Design, build & secure',
+    description: 'The site you are on now — designed, built and secured end to end. An animated Next.js and React front end backed by a custom Supabase CMS and admin dashboard, so every section can be edited without touching code. Built with Row-Level Security, a production Content-Security-Policy and security headers throughout.',
+    technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'Vercel'],
     src: '/projects/gracegate-portfolio-site-v3.webp',
     width: 1440,
     height: 900,
