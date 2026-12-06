@@ -66,7 +66,7 @@ const STATIC_ABOUT: AboutContent = {
   title: 'I design it, build it, animate it and secure it.',
   highlight: ['secure'],
   description:
-    "I'm Francis Amoako, the designer, developer and ethical hacker behind GraceGate. I create user-centred UI/UX, brand visuals, flyers and motion graphics that grab attention, then ship them as responsive websites and mobile apps that are not just good-looking, but robust and safe.",
+    "I'm Francis Amoako — a Certified Ethical Hacker and KNUST Computer Science graduate who designs, builds and secures digital products end to end. Businesses work with me to get one accountable person who takes an idea from brand and interface through to a fast, secure, production-ready website or app — work that would normally need a designer, a developer and a security consultant.",
   facts: [
     { iconName: 'ShieldCheck', title: 'Certified Ethical Hacker (CEHv11)', text: 'EC-Council · 2022' },
     { iconName: 'GraduationCap', title: 'BSc Computer Science', text: 'KNUST, Class of 2023' },

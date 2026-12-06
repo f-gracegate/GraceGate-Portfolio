@@ -4,11 +4,13 @@ import Hero from '@/components/Hero';
 import ToolMarquee from '@/components/ToolMarquee';
 import About from '@/components/About';
 import Services from '@/components/Services';
+import Capabilities from '@/components/Capabilities';
 import Work from '@/components/Work';
 import Process from '@/components/Process';
 import Experience from '@/components/Experience';
 import Pricing from '@/components/Pricing';
 import Testimonials from '@/components/Testimonials';
+import WhyChoose from '@/components/WhyChoose';
 import CTA from '@/components/CTA';
 import DeckShowcase from '@/components/showcase/DeckShowcase';
 import FactCards from '@/components/showcase/FactCards';
@@ -33,6 +35,7 @@ export default async function Home() {
         <About about={content.about} portfolioCount={items.length} />
         <FactCards />
         <Services services={content.services} />
+        <Capabilities />
         <TiltWorkList />
         <Work allItems={items} />
         <Pricing pricing={content.pricing} />
@@ -41,6 +44,7 @@ export default async function Home() {
           <Testimonials items={content.testimonials.items} />
         )}
         <Process />
+        <WhyChoose />
         <CTA />
       </main>
       <Footer />
