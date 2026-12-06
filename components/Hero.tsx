@@ -68,8 +68,8 @@ export default function Hero({ hero }: { hero: HeroContent }) {
         </div>
 
         {/* Real work instead of decoration */}
-        <motion.figure style={{ y: yVisual }} className="relative mx-auto w-full max-w-[460px]">
-          <div className="overflow-hidden rounded-2xl border border-white/10 shadow-[0_40px_100px_-30px_rgba(0,0,0,0.9)]">
+        <motion.figure style={{ y: yVisual }} className="relative mx-auto w-full max-w-[520px] lg:max-w-[460px]">
+          <div className="-mx-5 overflow-hidden rounded-2xl border border-white/10 shadow-[0_40px_100px_-30px_rgba(0,0,0,0.9)] sm:mx-0">
             <Image
               src="/designs/gracegate-technologies-promo-flyer.webp"
               alt="Websites & Motion Graphics promo flyer designed for GraceGate Technologies"
