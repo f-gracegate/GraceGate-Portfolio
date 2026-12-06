@@ -28,7 +28,7 @@ export default function Hero({ hero }: { hero: HeroContent }) {
             {hero.pill}
           </p>
 
-          <h1 className="mt-7 font-display text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.035em] text-white sm:text-6xl lg:text-[4.6rem]">
+          <h1 className="mt-7 font-display text-[3.25rem] font-semibold leading-[1.02] tracking-[-0.035em] text-white sm:text-6xl lg:text-[4.6rem]">
             {hero.lines.map((line, i) => (
               <span key={i} className={`block pb-[0.08em] ${line.highlight ? 'text-brand-400' : ''}`}>
                 {line.text}
