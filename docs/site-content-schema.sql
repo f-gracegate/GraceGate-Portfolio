@@ -5,7 +5,7 @@
 -- shipped in the code if the table is empty or unreachable.
 
 create table if not exists public.site_content (
-  key text primary key,            -- 'services' | 'pricing' | 'experience'
+  key text primary key,            -- 'hero' | 'about' | 'services' | 'pricing' | 'experience' | 'testimonials'
   data jsonb not null default '{}'::jsonb,
   updated_at timestamptz not null default now()
 );

@@ -4,10 +4,10 @@ import { useRef } from 'react';
 import Image from 'next/image';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
-import { HERO_DATA, METRICS_DATA } from '@/lib/data';
+import type { HeroContent } from '@/lib/siteContentShared';
 import { useContact } from './Providers';
 
-export default function Hero() {
+export default function Hero({ hero }: { hero: HeroContent }) {
   const { openContact } = useContact();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
@@ -25,22 +25,19 @@ export default function Hero() {
         <div>
           <p className="flex items-center gap-2.5 text-sm text-white/60">
             <span className="h-2 w-2 rounded-full bg-emerald-400" />
-            Available for new projects
+            {hero.pill}
           </p>
 
           <h1 className="mt-7 font-display text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.035em] text-white sm:text-6xl lg:text-[4.6rem]">
-            {['Design it. Build it.', 'Animate it.', 'Secure it.'].map((line, i) => (
-              <span key={line} className={`block pb-[0.08em] ${i === 2 ? 'text-brand-400' : ''}`}>
-                {line}
+            {hero.lines.map((line, i) => (
+              <span key={i} className={`block pb-[0.08em] ${line.highlight ? 'text-brand-400' : ''}`}>
+                {line.text}
               </span>
             ))}
           </h1>
 
-          <p
-            className="mt-7 max-w-xl text-base leading-relaxed text-white/60 sm:text-lg"
-           
-          >
-            {HERO_DATA.description}
+          <p className="mt-7 max-w-xl text-base leading-relaxed text-white/60 sm:text-lg">
+            {hero.description}
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-3">
@@ -60,11 +57,8 @@ export default function Hero() {
             </a>
           </div>
 
-          <dl
-            className="mt-14 grid max-w-lg grid-cols-3 divide-x divide-white/[0.08] border-y border-white/[0.08]"
-           
-          >
-            {METRICS_DATA.map((m) => (
+          <dl className="mt-14 grid max-w-lg grid-cols-3 divide-x divide-white/[0.08] border-y border-white/[0.08]">
+            {hero.metrics.map((m) => (
               <div key={m.label} className="px-4 py-4 first:pl-0">
                 <dt className="font-display text-xl font-semibold text-white sm:text-2xl">{m.value}</dt>
                 <dd className="mt-1 text-xs leading-snug text-white/55">{m.label}</dd>

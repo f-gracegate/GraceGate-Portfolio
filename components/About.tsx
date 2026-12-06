@@ -1,17 +1,13 @@
 'use client';
 
 import Image from 'next/image';
-import { GraduationCap, ShieldCheck, MapPin } from 'lucide-react';
-import { CONTACT, PROFILE, STATS } from '@/lib/data';
+import { Award, BadgeCheck, Briefcase, Globe, GraduationCap, MapPin, ShieldCheck, Sparkles, type LucideIcon } from 'lucide-react';
+import type { AboutContent } from '@/lib/siteContentShared';
 import { Counter, Reveal, SectionHeading, SpotlightCard } from './ui/motion';
 
-const FACTS = [
-  { icon: ShieldCheck, title: 'Certified Ethical Hacker (CEHv11)', text: 'EC-Council · 2022' },
-  { icon: GraduationCap, title: 'BSc Computer Science', text: 'KNUST, Class of 2023' },
-  { icon: MapPin, title: `${CONTACT.location} · ${CONTACT.timezone}`, text: PROFILE.availability },
-];
+const ICONS: Record<string, LucideIcon> = { ShieldCheck, GraduationCap, MapPin, Award, BadgeCheck, Briefcase, Sparkles, Globe };
 
-export default function About({ portfolioCount }: { portfolioCount: number }) {
+export default function About({ about, portfolioCount }: { about: AboutContent; portfolioCount: number }) {
 
   return (
     <section id="about" className="relative scroll-mt-24 py-28 sm:py-36">
@@ -20,12 +16,14 @@ export default function About({ portfolioCount }: { portfolioCount: number }) {
           <SectionHeading
             align="left"
             index="01" eyebrow="About"
-            title="I design it, build it, animate it and secure it."
-            highlight={['secure']}
-            description="I'm Francis Amoako, the designer, developer and ethical hacker behind GraceGate. I create user-centred UI/UX, brand visuals, flyers and motion graphics that grab attention, then ship them as responsive websites and mobile apps that are not just good-looking, but robust and safe."
+            title={about.title}
+            highlight={about.highlight}
+            description={about.description}
           />
           <div className="mt-10 space-y-3">
-            {FACTS.map(({ icon: Icon, title, text }, i) => (
+            {about.facts.map(({ iconName, title, text }, i) => {
+              const Icon = ICONS[iconName] ?? ShieldCheck;
+              return (
               <Reveal key={title} delay={0.1 + i * 0.08}>
                 <div className="flex items-center gap-4 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4 transition-colors hover:border-brand-500/30 hover:bg-brand-500/[0.04]">
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-500/25 to-brand-800/25 text-brand-300 ring-1 ring-inset ring-brand-400/20">
@@ -37,13 +35,14 @@ export default function About({ portfolioCount }: { portfolioCount: number }) {
                   </div>
                 </div>
               </Reveal>
-            ))}
+              );
+            })}
           </div>
         </div>
 
         <div className="relative">
           <div className="grid grid-cols-2 gap-4">
-            {STATS.map((s) => (s.label === 'Portfolio pieces' ? { ...s, value: portfolioCount } : s)).map((s, i) => (
+            {about.stats.map((s) => (s.label === 'Portfolio pieces' ? { ...s, value: portfolioCount } : s)).map((s, i) => (
               <Reveal key={s.label} delay={i * 0.1}>
                 <SpotlightCard className="p-6 sm:p-8">
                   <Counter

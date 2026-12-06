@@ -6,11 +6,19 @@ import {
   CERTIFICATIONS,
   EDUCATION,
   ACTIVITIES,
+  HERO_DATA,
+  METRICS_DATA,
+  STATS,
+  CONTACT,
+  PROFILE,
 } from '@/lib/data';
 import type {
   SiteContent,
   PricingContent,
   ExperienceContent,
+  HeroContent,
+  AboutContent,
+  TestimonialsContent,
   ServiceItem,
 } from '@/lib/siteContentShared';
 
@@ -43,10 +51,39 @@ const STATIC_EXPERIENCE: ExperienceContent = {
   activities: [...ACTIVITIES],
 };
 
+const STATIC_HERO: HeroContent = {
+  pill: 'Available for new projects',
+  lines: [
+    { text: 'Design it. Build it.', highlight: false },
+    { text: 'Animate it.', highlight: false },
+    { text: 'Secure it.', highlight: true },
+  ],
+  description: HERO_DATA.description,
+  metrics: METRICS_DATA.map((m) => ({ value: m.value, label: m.label })),
+};
+
+const STATIC_ABOUT: AboutContent = {
+  title: 'I design it, build it, animate it and secure it.',
+  highlight: ['secure'],
+  description:
+    "I'm Francis Amoako, the designer, developer and ethical hacker behind GraceGate. I create user-centred UI/UX, brand visuals, flyers and motion graphics that grab attention, then ship them as responsive websites and mobile apps that are not just good-looking, but robust and safe.",
+  facts: [
+    { iconName: 'ShieldCheck', title: 'Certified Ethical Hacker (CEHv11)', text: 'EC-Council · 2022' },
+    { iconName: 'GraduationCap', title: 'BSc Computer Science', text: 'KNUST, Class of 2023' },
+    { iconName: 'MapPin', title: `${CONTACT.location} · ${CONTACT.timezone}`, text: PROFILE.availability },
+  ],
+  stats: STATS.map((s) => ({ label: s.label, value: s.value, suffix: s.suffix })),
+};
+
+const STATIC_TESTIMONIALS: TestimonialsContent = { visible: false, items: [] };
+
 const FALLBACK: SiteContent = {
   services: SERVICES_DATA,
   pricing: STATIC_PRICING,
   experience: STATIC_EXPERIENCE,
+  hero: STATIC_HERO,
+  about: STATIC_ABOUT,
+  testimonials: STATIC_TESTIMONIALS,
 };
 
 /**
@@ -71,11 +108,17 @@ export async function getSiteContent(): Promise<SiteContent> {
     const services = byKey.get('services') as { items?: ServiceItem[] } | undefined;
     const pricing = byKey.get('pricing') as PricingContent | undefined;
     const experience = byKey.get('experience') as ExperienceContent | undefined;
+    const hero = byKey.get('hero') as HeroContent | undefined;
+    const about = byKey.get('about') as AboutContent | undefined;
+    const testimonials = byKey.get('testimonials') as TestimonialsContent | undefined;
 
     return {
       services: services?.items?.length ? services.items : FALLBACK.services,
       pricing: pricing?.cards?.length ? pricing : FALLBACK.pricing,
       experience: experience?.jobs?.length ? experience : FALLBACK.experience,
+      hero: hero?.lines?.length ? hero : FALLBACK.hero,
+      about: about?.title ? about : FALLBACK.about,
+      testimonials: testimonials && Array.isArray(testimonials.items) ? testimonials : FALLBACK.testimonials,
     };
   } catch {
     return FALLBACK;
