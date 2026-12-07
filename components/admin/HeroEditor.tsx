@@ -26,13 +26,9 @@ export default function HeroEditor({ supabase }: { supabase: SupabaseClient }) {
   return (
     <div>
       <h1 className="font-display text-2xl font-semibold sm:text-3xl">Hero</h1>
-      <p className="mt-1 text-sm text-white/72">The top of the home page: the status line, the big headline, the intro and the three small figures.</p>
+      <p className="mt-1 text-sm text-white/72">The top of the home page: the big headline, the intro and the three small figures.</p>
 
       <div className="mt-6 space-y-4">
-        <div className="rounded-2xl border border-white/[0.08] bg-ink-900 p-4 sm:p-5">
-          <Text label="Status line" value={data.pill} onChange={(v) => setData({ ...data, pill: v })} placeholder="Available for new projects" />
-        </div>
-
         {/* Headline lines */}
         <div className="rounded-2xl border border-white/[0.08] bg-ink-900 p-4 sm:p-5">
           <div className="flex items-center justify-between gap-2">

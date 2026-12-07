@@ -52,7 +52,6 @@ const STATIC_EXPERIENCE: ExperienceContent = {
 };
 
 const STATIC_HERO: HeroContent = {
-  pill: 'Available for new projects',
   lines: [
     { text: 'Design it. Build it.', highlight: false },
     { text: 'Animate it.', highlight: false },
