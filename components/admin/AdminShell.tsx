@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { Inbox, LayoutGrid, LogOut, SlidersHorizontal } from 'lucide-react';
 import Dashboard from './Dashboard';
@@ -36,7 +37,7 @@ export default function AdminShell({
         </div>
         <div className="flex items-center gap-4 text-sm text-white/72">
           <span className="hidden sm:inline">{email}</span>
-          <a href="/" className="hover:text-white">View site</a>
+          <Link href="/" className="hover:text-white">View site</Link>
           <button onClick={onSignOut} className="inline-flex items-center gap-1.5 hover:text-white">
             <LogOut size={15} aria-hidden /> Sign out
           </button>
