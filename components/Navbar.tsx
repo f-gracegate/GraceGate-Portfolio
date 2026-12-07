@@ -21,18 +21,33 @@ export default function Navbar() {
     setHidden(y > prev && y > 400 && !mobileOpen);
   });
 
-  // Highlight the nav item of the section currently in view
+  // Highlight the nav item of the section currently in view. The hero ('top')
+  // is watched too so that scrolling back up clears the active state.
   useEffect(() => {
-    const els = NAV_LINKS.map((l) => document.getElementById(l.id)).filter(Boolean) as HTMLElement[];
+    const ids = ['top', ...NAV_LINKS.map((l) => l.id)];
+    const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver(
       (entries) => {
-        entries.forEach((e) => e.isIntersecting && setActive(e.target.id));
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(e.target.id === 'top' ? '' : e.target.id);
+        });
       },
       { rootMargin: '-45% 0px -50% 0px' },
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
+
+  // Keep the URL in step with the section in view, without scroll jumps or
+  // flooding the browser history (replaceState, not a new entry).
+  useEffect(() => {
+    const currentHash = window.location.hash;
+    if (active) {
+      if (currentHash !== `#${active}`) history.replaceState(null, '', `#${active}`);
+    } else if (currentHash) {
+      history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+    }
+  }, [active]);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : '';
