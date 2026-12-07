@@ -3,6 +3,8 @@ import { Poppins, Montserrat, JetBrains_Mono } from 'next/font/google';
 import Providers from '@/components/Providers';
 import StructuredData from '@/components/StructuredData';
 import './globals.css';
+import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -77,6 +79,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="font-sans">
         <StructuredData />
         <Providers>{children}</Providers>
+        {/* Privacy-friendly, cookieless analytics (aggregate traffic + Core Web Vitals). */}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
