@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 type Mode = 'signin' | 'signup' | 'forgot';
@@ -119,7 +120,7 @@ export default function AuthForm({
         </div>
       )}
 
-      <a href="/" className="mt-10 text-sm text-white/65 hover:text-white">← Back to the site</a>
+      <Link href="/" className="mt-10 text-sm text-white/65 hover:text-white">← Back to the site</Link>
     </div>
   );
 }
