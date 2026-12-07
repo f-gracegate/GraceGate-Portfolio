@@ -121,7 +121,7 @@ export function IconBtn({
       aria-label={label}
       onClick={onClick}
       disabled={disabled}
-      className={`rounded-lg p-1.5 text-white/55 hover:bg-white/10 hover:text-white disabled:opacity-25 ${danger ? 'hover:bg-red-500/10 hover:text-red-200' : ''}`}
+      className={`rounded-lg p-1.5 text-white/70 hover:bg-white/10 hover:text-white disabled:opacity-25 ${danger ? 'hover:bg-red-500/10 hover:text-red-200' : ''}`}
     >
       {children}
     </button>
@@ -187,7 +187,7 @@ export function SaveBar({
 }) {
   return (
     <div className="sticky bottom-0 z-10 -mx-4 mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-ink-950/90 px-4 py-4 backdrop-blur sm:-mx-6 sm:px-6">
-      <p className="text-sm text-white/55" role="status">
+      <p className="text-sm text-white/70" role="status">
         {error ? <span className="text-red-300">{error}</span> : saved ? <span className="inline-flex items-center gap-1.5 text-emerald-300"><Check size={15} /> Saved. The site updates within a minute.</span> : dirty ? 'Unsaved changes.' : 'All changes saved.'}
       </p>
       <div className="flex gap-2">

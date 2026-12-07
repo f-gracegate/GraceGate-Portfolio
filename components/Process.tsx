@@ -11,7 +11,7 @@ export default function Process() {
   const scaleY = useSpring(scrollYProgress, { stiffness: 90, damping: 25 });
 
   return (
-    <section id="process" className="relative scroll-mt-24 py-28 sm:py-36">
+    <section id="process" className="relative scroll-mt-24 py-20 sm:py-28">
       <div className="container-x grid gap-16 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="lg:sticky lg:top-32 lg:self-start">
           <SectionHeading
@@ -54,7 +54,7 @@ export default function Process() {
                     <span className="font-mono text-sm text-brand-400">{s.step}</span>
                     <h3 className="font-display text-2xl font-semibold text-white">{s.title}</h3>
                   </div>
-                  <p className="mt-3 text-[15px] leading-relaxed text-white/50">{s.description}</p>
+                  <p className="mt-3 text-[15px] leading-relaxed text-white/65">{s.description}</p>
                 </div>
               </motion.li>
             ))}

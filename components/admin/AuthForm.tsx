@@ -66,7 +66,7 @@ export default function AuthForm({
       </div>
       <h1 className="font-display text-2xl font-semibold">{title}</h1>
       {mode === 'signup' && !recovery && (
-        <p className="mt-2 text-sm text-white/60">
+        <p className="mt-2 text-sm text-white/72">
           Only accounts that have been given admin access can see submissions.
         </p>
       )}
@@ -107,7 +107,7 @@ export default function AuthForm({
       </form>
 
       {!recovery && (
-        <div className="mt-6 flex flex-wrap justify-between gap-2 text-sm text-white/60">
+        <div className="mt-6 flex flex-wrap justify-between gap-2 text-sm text-white/72">
           {mode !== 'signin' ? (
             <button onClick={() => setMode('signin')} className="hover:text-white">Back to sign in</button>
           ) : (
@@ -119,7 +119,7 @@ export default function AuthForm({
         </div>
       )}
 
-      <a href="/" className="mt-10 text-sm text-white/50 hover:text-white">← Back to the site</a>
+      <a href="/" className="mt-10 text-sm text-white/65 hover:text-white">← Back to the site</a>
     </div>
   );
 }

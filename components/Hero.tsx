@@ -23,7 +23,7 @@ export default function Hero({ hero }: { hero: HeroContent }) {
 
       <div className="container-x grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
         <div>
-          <p className="flex items-center gap-2.5 text-sm text-white/60">
+          <p className="flex items-center gap-2.5 text-sm text-white/72">
             <span className="h-2 w-2 rounded-full bg-emerald-400" />
             {hero.pill}
           </p>
@@ -36,7 +36,7 @@ export default function Hero({ hero }: { hero: HeroContent }) {
             ))}
           </h1>
 
-          <p className="mt-7 max-w-xl text-base leading-relaxed text-white/60 sm:text-lg">
+          <p className="mt-7 max-w-xl text-base leading-relaxed text-white/72 sm:text-lg">
             {hero.description}
           </p>
 
@@ -61,7 +61,7 @@ export default function Hero({ hero }: { hero: HeroContent }) {
             {hero.metrics.map((m) => (
               <div key={m.label} className="px-4 py-4 first:pl-0">
                 <dt className="font-display text-xl font-semibold text-white sm:text-2xl">{m.value}</dt>
-                <dd className="mt-1 text-xs leading-snug text-white/55">{m.label}</dd>
+                <dd className="mt-1 text-xs leading-snug text-white/70">{m.label}</dd>
               </div>
             ))}
           </dl>
@@ -80,7 +80,7 @@ export default function Hero({ hero }: { hero: HeroContent }) {
               className="h-auto w-full"
             />
           </div>
-          <figcaption className="mt-4 flex items-center justify-between text-sm text-white/55">
+          <figcaption className="mt-4 flex items-center justify-between text-sm text-white/70">
             <span>Promo flyer · GraceGate Technologies</span>
             <a href="#work" className="text-white/70 underline-offset-4 hover:text-white hover:underline">
               See more work

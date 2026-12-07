@@ -10,8 +10,8 @@ export default function PricingEditor({ supabase }: { supabase: SupabaseClient }
   const { data, setData, loading, error, saving, saved, dirty, save, reset } = useSection<PricingContent>(supabase, 'pricing');
   const [active, setActive] = useState(0);
 
-  if (loading) return <p className="text-sm text-white/55">Loading…</p>;
-  if (!data) return <p className="text-sm text-white/55">No data to edit.</p>;
+  if (loading) return <p className="text-sm text-white/70">Loading…</p>;
+  if (!data) return <p className="text-sm text-white/70">No data to edit.</p>;
 
   const tiers = data.tiers ?? [];
   const cards = data.cards ?? [];
@@ -65,7 +65,7 @@ export default function PricingEditor({ supabase }: { supabase: SupabaseClient }
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="font-display text-2xl font-semibold sm:text-3xl">Pricing</h1>
-          <p className="mt-1 text-sm text-white/60">Rate cards shown in the Pricing section. Each tab is one price list.</p>
+          <p className="mt-1 text-sm text-white/72">Rate cards shown in the Pricing section. Each tab is one price list.</p>
         </div>
         <AddButton onClick={addCard}>Add price tab</AddButton>
       </div>
@@ -105,7 +105,7 @@ export default function PricingEditor({ supabase }: { supabase: SupabaseClient }
               <Text label="Service (pre-fills the quote form)" value={card.service} onChange={(v) => updateCard({ service: v })} placeholder="Website Development" />
             </div>
             <div className="mt-4 flex justify-end">
-              <button type="button" onClick={removeCard} className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-white/55 hover:bg-red-500/10 hover:text-red-200">
+              <button type="button" onClick={removeCard} className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-white/70 hover:bg-red-500/10 hover:text-red-200">
                 <Trash2 size={13} /> Remove this tab
               </button>
             </div>
@@ -182,7 +182,7 @@ export default function PricingEditor({ supabase }: { supabase: SupabaseClient }
                         <li key={ii} className="flex items-center gap-1.5">
                           <input className={fieldCls} value={it[0]} onChange={(e) => setItem(ii, 0, e.target.value)} placeholder="Label" />
                           <input className={fieldCls} value={it[1]} onChange={(e) => setItem(ii, 1, e.target.value)} placeholder="Value" />
-                          <button type="button" aria-label="Remove row" onClick={() => updateBox({ items: box.items.filter((_, j) => j !== ii) })} className="shrink-0 rounded-lg p-1.5 text-white/55 hover:bg-red-500/10 hover:text-red-200">
+                          <button type="button" aria-label="Remove row" onClick={() => updateBox({ items: box.items.filter((_, j) => j !== ii) })} className="shrink-0 rounded-lg p-1.5 text-white/70 hover:bg-red-500/10 hover:text-red-200">
                             <Trash2 size={14} />
                           </button>
                         </li>

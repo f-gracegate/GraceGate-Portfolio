@@ -8,7 +8,7 @@ import { EASE, Reveal, SectionHeading } from './ui/motion';
 export default function Experience({ experience }: { experience: ExperienceContent }) {
   const { jobs, certifications, education, activities } = experience;
   return (
-    <section id="experience" className="relative scroll-mt-24 py-28 sm:py-36">
+    <section id="experience" className="relative scroll-mt-24 py-20 sm:py-28">
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
       <div className="container-x">
         <SectionHeading
@@ -36,12 +36,12 @@ export default function Experience({ experience }: { experience: ExperienceConte
                 <div className="rounded-3xl border border-white/[0.07] bg-ink-900/60 p-6 transition-colors duration-500 hover:border-brand-500/30 sm:p-7">
                   <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
                     <h3 className="font-display text-lg font-semibold text-white sm:text-xl">{job.role}</h3>
-                    <span className="shrink-0 font-mono text-xs text-white/55">{job.period}</span>
+                    <span className="shrink-0 font-mono text-xs text-white/70">{job.period}</span>
                   </div>
                   <p className="mt-1 text-sm font-medium text-brand-300">{job.org}</p>
                   <ul className="mt-4 space-y-2">
                     {job.points.map((pt) => (
-                      <li key={pt} className="flex gap-2.5 text-sm leading-relaxed text-white/55">
+                      <li key={pt} className="flex gap-2.5 text-sm leading-relaxed text-white/70">
                         <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-brand-400" />
                         {pt}
                       </li>
@@ -67,11 +67,11 @@ export default function Experience({ experience }: { experience: ExperienceConte
                       </span>
                       <div>
                         <p className="font-medium text-white">{c.title}</p>
-                        <p className="text-sm text-white/55">
+                        <p className="text-sm text-white/70">
                           {c.issuer}
                           {c.year ? ` · ${c.year}` : ''}
                         </p>
-                        {c.detail && <p className="mt-0.5 font-mono text-[11px] text-white/50">{c.detail}</p>}
+                        {c.detail && <p className="mt-0.5 font-mono text-[11px] text-white/65">{c.detail}</p>}
                       </div>
                     </li>
                   ))}
@@ -85,7 +85,7 @@ export default function Experience({ experience }: { experience: ExperienceConte
                   <GraduationCap size={19} className="text-brand-400" /> Education
                 </h3>
                 <p className="mt-4 font-medium text-white">{education.degree}</p>
-                <p className="text-sm text-white/55">
+                <p className="text-sm text-white/70">
                   {education.school} · {education.year}
                 </p>
               </div>
@@ -98,12 +98,12 @@ export default function Experience({ experience }: { experience: ExperienceConte
                 </h3>
                 <ul className="mt-4 space-y-2">
                   {activities.map((a) => (
-                    <li key={a} className="text-sm text-white/55">
+                    <li key={a} className="text-sm text-white/70">
                       {a}
                     </li>
                   ))}
                 </ul>
-                <p className="mt-5 border-t border-white/[0.06] pt-4 text-xs text-white/50">References available upon request.</p>
+                <p className="mt-5 border-t border-white/[0.06] pt-4 text-xs text-white/65">References available upon request.</p>
               </div>
             </Reveal>
           </div>
