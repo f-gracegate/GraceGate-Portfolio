@@ -12,7 +12,7 @@ export default function Services({ services }: { services: ServiceItem[] }) {
   const { openContact } = useContact();
 
   return (
-    <section id="services" className="relative scroll-mt-24 py-28 sm:py-36">
+    <section id="services" className="relative scroll-mt-24 py-20 sm:py-28">
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
       <div className="container-x">
         <SectionHeading
@@ -42,10 +42,10 @@ export default function Services({ services }: { services: ServiceItem[] }) {
                       >
                         <Icon size={26} strokeWidth={1.6} />
                       </motion.span>
-                      <span className="font-mono text-xs text-white/50">0{i + 1}</span>
+                      <span className="font-mono text-xs text-white/65">0{i + 1}</span>
                     </div>
                     <h3 className="mt-7 font-display text-xl font-semibold leading-snug text-white">{s.title}</h3>
-                    <p className="mt-3 text-sm leading-relaxed text-white/50">{s.description}</p>
+                    <p className="mt-3 text-sm leading-relaxed text-white/65">{s.description}</p>
                     <ul className="mt-6 hidden space-y-2.5 border-t border-white/[0.06] pt-6 sm:block">
                       {s.features.slice(0, 4).map((f) => (
                         <li key={f} className="flex gap-2.5 text-[13px] leading-snug text-white/65">

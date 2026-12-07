@@ -8,8 +8,8 @@ import { AddButton, Area, Block, SaveBar, Text, fieldCls, labelCls, useSection }
 export default function HeroEditor({ supabase }: { supabase: SupabaseClient }) {
   const { data, setData, loading, error, saving, saved, dirty, save, reset } = useSection<HeroContent>(supabase, 'hero');
 
-  if (loading) return <p className="text-sm text-white/55">Loading…</p>;
-  if (!data) return <p className="text-sm text-white/55">No data to edit.</p>;
+  if (loading) return <p className="text-sm text-white/70">Loading…</p>;
+  if (!data) return <p className="text-sm text-white/70">No data to edit.</p>;
 
   const lines = data.lines ?? [];
   const metrics = data.metrics ?? [];
@@ -26,7 +26,7 @@ export default function HeroEditor({ supabase }: { supabase: SupabaseClient }) {
   return (
     <div>
       <h1 className="font-display text-2xl font-semibold sm:text-3xl">Hero</h1>
-      <p className="mt-1 text-sm text-white/60">The top of the home page: the status line, the big headline, the intro and the three small figures.</p>
+      <p className="mt-1 text-sm text-white/72">The top of the home page: the status line, the big headline, the intro and the three small figures.</p>
 
       <div className="mt-6 space-y-4">
         <div className="rounded-2xl border border-white/[0.08] bg-ink-900 p-4 sm:p-5">
@@ -49,9 +49,9 @@ export default function HeroEditor({ supabase }: { supabase: SupabaseClient }) {
                   <input type="checkbox" checked={line.highlight} onChange={(e) => setLines(lines.map((x, j) => (j === i ? { ...x, highlight: e.target.checked } : x)))} className="h-4 w-4 accent-brand-500" />
                   Highlight
                 </label>
-                <button type="button" aria-label="Move up" onClick={() => moveLine(i, -1)} disabled={i === 0} className="rounded-lg p-1.5 text-white/55 hover:bg-white/10 hover:text-white disabled:opacity-25"><ArrowUp size={14} /></button>
-                <button type="button" aria-label="Move down" onClick={() => moveLine(i, 1)} disabled={i === lines.length - 1} className="rounded-lg p-1.5 text-white/55 hover:bg-white/10 hover:text-white disabled:opacity-25"><ArrowDown size={14} /></button>
-                <button type="button" aria-label="Remove" onClick={() => setLines(lines.filter((_, j) => j !== i))} className="rounded-lg p-1.5 text-white/55 hover:bg-red-500/10 hover:text-red-200"><Trash2 size={14} /></button>
+                <button type="button" aria-label="Move up" onClick={() => moveLine(i, -1)} disabled={i === 0} className="rounded-lg p-1.5 text-white/70 hover:bg-white/10 hover:text-white disabled:opacity-25"><ArrowUp size={14} /></button>
+                <button type="button" aria-label="Move down" onClick={() => moveLine(i, 1)} disabled={i === lines.length - 1} className="rounded-lg p-1.5 text-white/70 hover:bg-white/10 hover:text-white disabled:opacity-25"><ArrowDown size={14} /></button>
+                <button type="button" aria-label="Remove" onClick={() => setLines(lines.filter((_, j) => j !== i))} className="rounded-lg p-1.5 text-white/70 hover:bg-red-500/10 hover:text-red-200"><Trash2 size={14} /></button>
               </li>
             ))}
           </ul>

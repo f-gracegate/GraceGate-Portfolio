@@ -30,7 +30,7 @@ function Pills({ options, value, onChange, name }: { options: string[]; value: s
           aria-checked={value === o}
           onClick={() => onChange(o)}
           className={`relative rounded-full border px-3.5 py-2 text-xs transition-colors ${
-            value === o ? 'border-transparent text-white' : 'border-white/10 text-white/55 hover:border-white/25 hover:text-white/85'
+            value === o ? 'border-transparent text-white' : 'border-white/10 text-white/70 hover:border-white/25 hover:text-white/85'
           }`}
         >
           {value === o && (
@@ -51,7 +51,7 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [service, setService] = useState(SERVICES[0]);
-  const [budget, setBudget] = useState(BUDGETS[1]);
+  const [budget, setBudget] = useState('Not sure yet');
   const [timeline, setTimeline] = useState(TIMELINES[1]);
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -143,7 +143,7 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
             <button
               onClick={close}
               aria-label="Close"
-              className="absolute right-5 top-5 grid h-9 w-9 place-items-center rounded-full border border-white/10 text-white/60 transition-all hover:rotate-90 hover:text-white"
+              className="absolute right-5 top-5 grid h-9 w-9 place-items-center rounded-full border border-white/10 text-white/72 transition-all hover:rotate-90 hover:text-white"
             >
               <X size={16} />
             </button>
@@ -173,7 +173,7 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
                     <h3 id="request-title" className="mt-2 font-display text-2xl font-semibold text-white sm:text-3xl">
                       Tell me about your project
                     </h3>
-                    <p className="mt-2 text-sm text-white/55">
+                    <p className="mt-2 text-sm text-white/70">
                       I reply to every request quickly. Prefer to talk?{' '}
                       <a href={CONTACT.phoneHref} className="font-medium text-brand-300 underline-offset-4 hover:underline">
                         Call {CONTACT.phone}
@@ -183,11 +183,11 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
 
                   <div className="grid gap-4 sm:grid-cols-2">
                     <label className="block">
-                      <span className="mb-2 block text-xs font-medium text-white/60">Name</span>
+                      <span className="mb-2 block text-xs font-medium text-white/72">Name</span>
                       <input className={inputCls} value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" autoComplete="name" maxLength={120} />
                     </label>
                     <label className="block">
-                      <span className="mb-2 block text-xs font-medium text-white/60">Email</span>
+                      <span className="mb-2 block text-xs font-medium text-white/72">Email</span>
                       <input
                         type="email"
                         className={inputCls}
@@ -201,22 +201,27 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
                   </div>
 
                   <div>
-                    <span className="mb-2.5 block text-xs font-medium text-white/60">Service</span>
+                    <span className="mb-2.5 block text-xs font-medium text-white/72">Service</span>
                     <Pills name="service" options={SERVICES} value={service} onChange={setService} />
                   </div>
                   <div className="grid gap-6 sm:grid-cols-2">
                     <div>
-                      <span className="mb-2.5 block text-xs font-medium text-white/60">Budget</span>
+                      <span className="mb-2.5 block text-xs font-medium text-white/72">Budget</span>
                       <Pills name="budget" options={BUDGETS} value={budget} onChange={setBudget} />
                     </div>
                     <div>
-                      <span className="mb-2.5 block text-xs font-medium text-white/60">Timeline</span>
+                      <span className="mb-2.5 block text-xs font-medium text-white/72">Timeline</span>
                       <Pills name="timeline" options={TIMELINES} value={timeline} onChange={setTimeline} />
                     </div>
                   </div>
 
                   <label className="block">
-                    <span className="mb-2 block text-xs font-medium text-white/60">Project details</span>
+                    <span className="mb-2 flex items-baseline justify-between text-xs font-medium text-white/72">
+                      <span>Project details</span>
+                      <span className={`tabular-nums ${message.length > 4800 ? 'text-brand-300' : 'text-white/45'}`} aria-hidden>
+                        {message.length}/5000
+                      </span>
+                    </span>
                     <textarea
                       rows={4}
                       className={`${inputCls} resize-none`}
@@ -257,6 +262,14 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
                       </>
                     )}
                   </button>
+
+                  <p className="text-center text-xs leading-relaxed text-white/45">
+                    Your details are used only to reply to this request. See the{' '}
+                    <a href="/privacy" className="text-white/70 underline-offset-4 hover:text-white hover:underline">
+                      privacy policy
+                    </a>
+                    .
+                  </p>
                 </motion.form>
               ) : (
                 <motion.div
@@ -274,7 +287,7 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
                     <Check size={30} />
                   </motion.div>
                   <h3 className="mt-6 font-display text-2xl font-semibold text-white">Request received</h3>
-                  <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-white/55">
+                  <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-white/70">
                     Thanks for reaching out. I&apos;ll review the details and get back to you shortly.
                   </p>
                   <button

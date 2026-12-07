@@ -7,8 +7,8 @@ import { AddButton, Area, Block, SaveBar, Text, fieldCls, labelCls, useSection }
 export default function TestimonialsEditor({ supabase }: { supabase: SupabaseClient }) {
   const { data, setData, loading, error, saving, saved, dirty, save, reset } = useSection<TestimonialsContent>(supabase, 'testimonials');
 
-  if (loading) return <p className="text-sm text-white/55">Loading…</p>;
-  if (!data) return <p className="text-sm text-white/55">No data to edit.</p>;
+  if (loading) return <p className="text-sm text-white/70">Loading…</p>;
+  if (!data) return <p className="text-sm text-white/70">No data to edit.</p>;
 
   const items = data.items ?? [];
   const setItems = (next: TestimonialItem[]) => setData({ ...data, items: next });
@@ -26,7 +26,7 @@ export default function TestimonialsEditor({ supabase }: { supabase: SupabaseCli
   return (
     <div>
       <h1 className="font-display text-2xl font-semibold sm:text-3xl">Testimonials</h1>
-      <p className="mt-1 text-sm text-white/60">Quotes from people you&rsquo;ve worked with. Add only real ones.</p>
+      <p className="mt-1 text-sm text-white/72">Quotes from people you&rsquo;ve worked with. Add only real ones.</p>
 
       <div className="mt-5 rounded-2xl border border-white/[0.08] bg-ink-900 p-4 sm:p-5">
         <label className="flex items-center gap-3 text-sm text-white/80">
@@ -75,7 +75,7 @@ export default function TestimonialsEditor({ supabase }: { supabase: SupabaseCli
           </Block>
         ))}
         {items.length === 0 && (
-          <p className="rounded-2xl border border-dashed border-white/10 px-6 py-12 text-center text-sm text-white/55">No testimonials yet. Use &ldquo;Add testimonial&rdquo; to add one.</p>
+          <p className="rounded-2xl border border-dashed border-white/10 px-6 py-12 text-center text-sm text-white/70">No testimonials yet. Use &ldquo;Add testimonial&rdquo; to add one.</p>
         )}
       </div>
 

@@ -72,7 +72,7 @@ function TiltItem({ item, i }: { item: Featured; i: number }) {
 
 export default function TiltWorkList() {
   return (
-    <section aria-label="Featured work" className="relative overflow-hidden pb-12 pt-28 sm:pt-36">
+    <section aria-label="Featured work" className="relative overflow-hidden pb-12 pt-20 sm:pt-28">
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
       <div className="container-x">
         <SectionHeading

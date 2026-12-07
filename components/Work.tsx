@@ -90,13 +90,13 @@ function Card({ item, index, onOpen }: { item: PortfolioItem; index: number; onO
         <div className={`flex flex-1 flex-col p-5 sm:p-6 ${item.repoUrl ? 'pb-16 sm:pb-[4.25rem]' : ''}`}>
           <div className="flex items-center justify-between gap-3">
             <span className="text-xs font-medium text-brand-300">{item.tag}</span>
-            <span className="truncate text-[11px] text-white/50">{item.client}</span>
+            <span className="truncate text-[11px] text-white/65">{item.client}</span>
           </div>
           <h3 className="mt-2 font-display text-lg font-semibold leading-snug text-white">{item.title}</h3>
           {item.technologies && (
             <div className="mt-auto flex flex-wrap gap-1.5 pt-4">
               {item.technologies.map((t) => (
-                <span key={t} className="rounded-md border border-white/[0.07] bg-white/[0.03] px-2 py-1 text-[11px] text-white/55">
+                <span key={t} className="rounded-md border border-white/[0.07] bg-white/[0.03] px-2 py-1 text-[11px] text-white/70">
                   {t}
                 </span>
               ))}
@@ -163,7 +163,7 @@ function Lightbox({
       <div className="absolute inset-0" onClick={onClose} aria-hidden />
 
       <div className="relative z-10 flex items-center justify-between px-5 py-4 sm:px-8">
-        <span className="font-mono text-xs text-white/50">
+        <span className="font-mono text-xs text-white/65">
           {item.category} · {String(index + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
         </span>
         <button
@@ -247,7 +247,7 @@ function Lightbox({
               {item.tag} · {item.client}
             </p>
             <h3 className="mt-1.5 font-display text-xl font-semibold text-white sm:text-2xl">{item.title}</h3>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/55">{item.description}</p>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/70">{item.description}</p>
           </div>
           <div className="flex shrink-0 flex-wrap items-center gap-2 self-start sm:self-auto">
             {item.repoUrl && (
@@ -302,7 +302,7 @@ export default function Work({ allItems }: { allItems: PortfolioItem[] }) {
   );
 
   return (
-    <section id="work" className="relative scroll-mt-24 bg-ink-900/30 py-28 sm:py-36">
+    <section id="work" className="relative scroll-mt-24 bg-ink-900/30 py-20 sm:py-28">
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
       <div className="container-x">
         <SectionHeading
@@ -329,7 +329,7 @@ export default function Work({ allItems }: { allItems: PortfolioItem[] }) {
                     setShowAll(false);
                   }}
                   className={`relative flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-sm transition-colors ${
-                    filter === c ? 'text-white' : 'text-white/50 hover:text-white/80'
+                    filter === c ? 'text-white' : 'text-white/65 hover:text-white/80'
                   }`}
                 >
                   {filter === c && (
@@ -342,7 +342,7 @@ export default function Work({ allItems }: { allItems: PortfolioItem[] }) {
                   <span className="relative">{c}</span>
                   <span
                     className={`relative rounded-full px-1.5 font-mono text-[10px] ${
-                      filter === c ? 'bg-white/20 text-white' : 'bg-white/[0.06] text-white/55'
+                      filter === c ? 'bg-white/20 text-white' : 'bg-white/[0.06] text-white/70'
                     }`}
                   >
                     {counts[c] ?? 0}

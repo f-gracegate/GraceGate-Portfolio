@@ -10,8 +10,8 @@ type Data = { items: ServiceItem[] };
 export default function ServicesEditor({ supabase }: { supabase: SupabaseClient }) {
   const { data, setData, loading, error, saving, saved, dirty, save, reset } = useSection<Data>(supabase, 'services');
 
-  if (loading) return <p className="text-sm text-white/55">Loading…</p>;
-  if (!data) return <p className="text-sm text-white/55">No data to edit.</p>;
+  if (loading) return <p className="text-sm text-white/70">Loading…</p>;
+  if (!data) return <p className="text-sm text-white/70">No data to edit.</p>;
 
   const items = data.items ?? [];
   const setItems = (next: ServiceItem[]) => setData({ items: next });
@@ -35,7 +35,7 @@ export default function ServicesEditor({ supabase }: { supabase: SupabaseClient 
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="font-display text-2xl font-semibold sm:text-3xl">Services</h1>
-          <p className="mt-1 text-sm text-white/60">{items.length} services shown in the &ldquo;What I can do for you&rdquo; section.</p>
+          <p className="mt-1 text-sm text-white/72">{items.length} services shown in the &ldquo;What I can do for you&rdquo; section.</p>
         </div>
         <AddButton onClick={add}>Add service</AddButton>
       </div>
@@ -72,7 +72,7 @@ export default function ServicesEditor({ supabase }: { supabase: SupabaseClient 
             />
           </Block>
         ))}
-        {items.length === 0 && <p className="rounded-2xl border border-dashed border-white/10 px-6 py-12 text-center text-sm text-white/55">No services. Use &ldquo;Add service&rdquo; to create one.</p>}
+        {items.length === 0 && <p className="rounded-2xl border border-dashed border-white/10 px-6 py-12 text-center text-sm text-white/70">No services. Use &ldquo;Add service&rdquo; to create one.</p>}
       </div>
 
       <SaveBar dirty={dirty} saving={saving} saved={saved} error={error} onSave={save} onReset={reset} />

@@ -9,7 +9,7 @@ const ICONS: Record<string, LucideIcon> = { Palette, Code2, Database, ShieldChec
 
 export default function Capabilities() {
   return (
-    <section id="stack" className="relative scroll-mt-24 py-28 sm:py-36">
+    <section id="stack" className="relative scroll-mt-24 py-20 sm:py-28">
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
       <div className="container-x">
         <SectionHeading
