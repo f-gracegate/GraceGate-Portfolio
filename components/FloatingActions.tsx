@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react';
-import { ArrowUp, MessageCircle, Phone } from 'lucide-react';
+import { ArrowUp, MessageCircle } from 'lucide-react';
 import { CONTACT } from '@/lib/data';
 
 export default function FloatingActions() {
@@ -11,7 +11,7 @@ export default function FloatingActions() {
   useMotionValueEvent(scrollY, 'change', (y) => setShow(y > 600));
 
   return (
-    <aside aria-label="Quick contact" className="fixed bottom-5 right-5 z-40 flex flex-col items-center gap-3">
+    <aside aria-label="Quick actions" className="fixed bottom-5 right-5 z-40 flex flex-col items-center gap-2.5">
       <AnimatePresence>
         {show && (
           <motion.button
@@ -27,15 +27,7 @@ export default function FloatingActions() {
           </motion.button>
         )}
       </AnimatePresence>
-      {/* Tap-to-call, phones and tablets only */}
-      <motion.a
-        href={CONTACT.phoneHref}
-        aria-label={`Call ${CONTACT.phone}`}
-        whileTap={{ scale: 0.95 }}
-        className="grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-brand-400 to-brand-700 text-white shadow-[0_10px_30px_-6px_rgba(139,44,245,0.7)] lg:hidden"
-      >
-        <Phone size={20} />
-      </motion.a>
+      {/* One clear contact channel; phone and email live in the menu and footer. */}
       <motion.a
         href={CONTACT.whatsapp}
         target="_blank"

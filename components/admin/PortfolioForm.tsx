@@ -129,7 +129,7 @@ export default function PortfolioForm({
       <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={isNew ? 'Add item' : 'Edit item'} className="my-8 w-full max-w-lg rounded-2xl border border-white/10 bg-ink-900 p-6 shadow-2xl">
         <div className="flex items-center justify-between">
           <h2 className="font-display text-xl font-semibold">{isNew ? 'Add work' : 'Edit work'}</h2>
-          <button onClick={() => !busy && onClose(false)} aria-label="Close" className="rounded-lg p-1.5 text-white/60 hover:bg-white/10 hover:text-white">
+          <button onClick={() => !busy && onClose(false)} aria-label="Close" className="rounded-lg p-1.5 text-white/72 hover:bg-white/10 hover:text-white">
             <X size={18} />
           </button>
         </div>

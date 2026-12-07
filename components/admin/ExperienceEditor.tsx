@@ -7,8 +7,8 @@ import { AddButton, Block, SaveBar, StringList, Text, useSection } from './conte
 export default function ExperienceEditor({ supabase }: { supabase: SupabaseClient }) {
   const { data, setData, loading, error, saving, saved, dirty, save, reset } = useSection<ExperienceContent>(supabase, 'experience');
 
-  if (loading) return <p className="text-sm text-white/55">Loading…</p>;
-  if (!data) return <p className="text-sm text-white/55">No data to edit.</p>;
+  if (loading) return <p className="text-sm text-white/70">Loading…</p>;
+  if (!data) return <p className="text-sm text-white/70">No data to edit.</p>;
 
   const jobs = data.jobs ?? [];
   const certs = data.certifications ?? [];
@@ -30,7 +30,7 @@ export default function ExperienceEditor({ supabase }: { supabase: SupabaseClien
   return (
     <div>
       <h1 className="font-display text-2xl font-semibold sm:text-3xl">Experience</h1>
-      <p className="mt-1 text-sm text-white/60">Work history, certifications, education and activities.</p>
+      <p className="mt-1 text-sm text-white/72">Work history, certifications, education and activities.</p>
 
       {/* Work history */}
       <div className="mt-8 flex items-center justify-between gap-3">

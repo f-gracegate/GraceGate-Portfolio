@@ -101,7 +101,7 @@ export default function PortfolioManager({ supabase }: { supabase: SupabaseClien
       <section className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-display text-2xl font-semibold sm:text-3xl">Portfolio</h1>
-          <p className="mt-1 text-sm text-white/60">{rows.length} items · {rows.filter((r) => !r.published).length} hidden. Changes appear on the site within a minute.</p>
+          <p className="mt-1 text-sm text-white/72">{rows.length} items · {rows.filter((r) => !r.published).length} hidden. Changes appear on the site within a minute.</p>
         </div>
         <div className="flex gap-2">
           <button onClick={load} className="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-2 text-xs font-medium text-white/75 hover:border-white/25">
@@ -130,7 +130,7 @@ export default function PortfolioManager({ supabase }: { supabase: SupabaseClien
 
       <ul className="mt-6 space-y-2.5">
         {!loading && visible.length === 0 && (
-          <li className="rounded-2xl border border-dashed border-white/10 px-6 py-14 text-center text-sm text-white/55">No items here yet. Use &ldquo;Add work&rdquo; to create one.</li>
+          <li className="rounded-2xl border border-dashed border-white/10 px-6 py-14 text-center text-sm text-white/70">No items here yet. Use &ldquo;Add work&rdquo; to create one.</li>
         )}
         {visible.map((row, i) => (
           <li key={row.id} className={`flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-ink-900 p-3 ${row.published ? '' : 'opacity-60'}`}>
@@ -138,15 +138,15 @@ export default function PortfolioManager({ supabase }: { supabase: SupabaseClien
             <img src={row.src} alt="" width={56} height={56} className="h-14 w-14 shrink-0 rounded-lg object-cover" style={{ background: '#fff' }} loading="lazy" />
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold text-white">{row.title}</p>
-              <p className="truncate text-xs text-white/55">{row.category} · {row.client}{row.video ? ' · video' : ''}</p>
+              <p className="truncate text-xs text-white/70">{row.category} · {row.client}{row.video ? ' · video' : ''}</p>
             </div>
-            {!row.published && <span className="rounded-full border border-white/15 px-2 py-0.5 text-[11px] text-white/60">Hidden</span>}
+            {!row.published && <span className="rounded-full border border-white/15 px-2 py-0.5 text-[11px] text-white/72">Hidden</span>}
             <div className="flex items-center gap-0.5">
-              <button onClick={() => move(row, -1)} disabled={filter !== 'All' || i === 0} aria-label="Move up" className="rounded-lg p-1.5 text-white/55 hover:bg-white/10 hover:text-white disabled:opacity-25"><ArrowUp size={15} /></button>
-              <button onClick={() => move(row, 1)} disabled={filter !== 'All' || i === visible.length - 1} aria-label="Move down" className="rounded-lg p-1.5 text-white/55 hover:bg-white/10 hover:text-white disabled:opacity-25"><ArrowDown size={15} /></button>
-              <button onClick={() => togglePublish(row)} aria-label={row.published ? 'Hide' : 'Show'} className="rounded-lg p-1.5 text-white/55 hover:bg-white/10 hover:text-white">{row.published ? <Eye size={15} /> : <EyeOff size={15} />}</button>
-              <button onClick={() => setEditing(row)} aria-label="Edit" className="rounded-lg p-1.5 text-white/55 hover:bg-white/10 hover:text-white"><Pencil size={15} /></button>
-              <button onClick={() => remove(row)} aria-label="Delete" className="rounded-lg p-1.5 text-white/55 hover:bg-red-500/10 hover:text-red-200"><Trash2 size={15} /></button>
+              <button onClick={() => move(row, -1)} disabled={filter !== 'All' || i === 0} aria-label="Move up" className="rounded-lg p-1.5 text-white/70 hover:bg-white/10 hover:text-white disabled:opacity-25"><ArrowUp size={15} /></button>
+              <button onClick={() => move(row, 1)} disabled={filter !== 'All' || i === visible.length - 1} aria-label="Move down" className="rounded-lg p-1.5 text-white/70 hover:bg-white/10 hover:text-white disabled:opacity-25"><ArrowDown size={15} /></button>
+              <button onClick={() => togglePublish(row)} aria-label={row.published ? 'Hide' : 'Show'} className="rounded-lg p-1.5 text-white/70 hover:bg-white/10 hover:text-white">{row.published ? <Eye size={15} /> : <EyeOff size={15} />}</button>
+              <button onClick={() => setEditing(row)} aria-label="Edit" className="rounded-lg p-1.5 text-white/70 hover:bg-white/10 hover:text-white"><Pencil size={15} /></button>
+              <button onClick={() => remove(row)} aria-label="Delete" className="rounded-lg p-1.5 text-white/70 hover:bg-red-500/10 hover:text-red-200"><Trash2 size={15} /></button>
             </div>
           </li>
         ))}

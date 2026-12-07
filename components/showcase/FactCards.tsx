@@ -134,14 +134,14 @@ function RippleCard() {
       <div className="grid flex-1 grid-cols-2 gap-x-4 gap-y-5 p-7">
         <div>
           <p className="font-display text-lg font-semibold text-white">Security</p>
-          <p className="mt-1 font-mono text-xs text-white/55">Kali · Burp · Nmap</p>
+          <p className="mt-1 font-mono text-xs text-white/70">Kali · Burp · Nmap</p>
         </div>
         <div>
           <p className="font-display text-lg font-semibold text-white">Build &amp; design</p>
-          <p className="mt-1 font-mono text-xs text-white/55">Next.js · React · Figma</p>
+          <p className="mt-1 font-mono text-xs text-white/70">Next.js · React · Figma</p>
         </div>
         <p className="col-span-2 self-end font-display text-lg font-semibold text-white">
-          Location: <span className="font-sans text-sm font-normal text-white/50">Accra, Ghana · Remote</span>
+          Location: <span className="font-sans text-sm font-normal text-white/65">Accra, Ghana · Remote</span>
         </p>
       </div>
     </div>

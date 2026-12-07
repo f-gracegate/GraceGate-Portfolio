@@ -19,7 +19,7 @@ export default function CTA() {
           <h2 className="mx-auto mt-6 max-w-3xl font-display text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-6xl">
             <WordReveal text="Got a project in mind?" highlight={['mind?']} />
           </h2>
-          <p className="mx-auto mt-6 max-w-xl text-white/55 sm:text-lg">
+          <p className="mx-auto mt-6 max-w-xl text-white/70 sm:text-lg">
             Tell me what you need, whether it&apos;s a flyer, a website or a security check, and I&apos;ll get back to you with a plan and a quote.
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">

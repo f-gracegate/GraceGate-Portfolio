@@ -135,14 +135,14 @@ export default function DeckShowcase() {
   const introOpacity = useTransform(p, [0, 0.12], [1, 0]);
 
   return (
-    <section ref={ref} aria-label="Work showcase" className="relative h-[340vh] bg-ink-950">
+    <section ref={ref} aria-label="Work showcase" className="relative h-[300vh] bg-ink-950">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <div aria-hidden className="absolute left-1/2 top-1/2 h-[60vmin] w-[60vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-700/20 blur-[120px]" />
 
         {/* Intro caption */}
         <motion.p
           style={{ opacity: introOpacity }}
-          className="absolute inset-x-0 top-[14%] z-10 text-center text-sm text-white/55"
+          className="absolute inset-x-0 top-[14%] z-10 text-center text-sm text-white/70"
         >
           A few things I&apos;ve made
         </motion.p>
@@ -169,7 +169,7 @@ export default function DeckShowcase() {
           <h2 className="max-w-4xl font-display text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl">
             Security, software <span className="text-shimmer">&amp; design.</span>
           </h2>
-          <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-white/55 sm:text-base">
+          <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-white/70 sm:text-base">
             One studio for the whole job: designing how it looks, building what you need and testing that it&apos;s
             secure.
           </p>
