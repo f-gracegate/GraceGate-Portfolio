@@ -106,6 +106,12 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
       const res = await saveServiceRequest(payload);
       if (res.success) {
         setSuccess(true);
+        // Best-effort email notification; never blocks or fails the submission.
+        void fetch('/api/lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...payload, company: botTrap, elapsedMs: Date.now() - openedAt.current }),
+        }).catch(() => {});
         setName('');
         setEmail('');
         setMessage('');
