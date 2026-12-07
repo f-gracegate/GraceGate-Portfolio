@@ -8,7 +8,7 @@ const ICONS: Record<string, LucideIcon> = { Layers, Shield, Cpu, Activity, Code,
 
 export default function WhyChoose() {
   return (
-    <section id="why" className="relative scroll-mt-24 py-28 sm:py-36">
+    <section id="why" className="relative scroll-mt-24 py-20 sm:py-28">
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
       <div className="container-x">
         <SectionHeading
@@ -29,7 +29,7 @@ export default function WhyChoose() {
                   </span>
                   <div>
                     <h3 className="font-display text-base font-semibold leading-snug text-white">{title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-white/55">{description}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-white/70">{description}</p>
                   </div>
                 </div>
               </Reveal>

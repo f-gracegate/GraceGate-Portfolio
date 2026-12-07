@@ -5,12 +5,13 @@ import {
   animate,
   motion,
   useInView,
+  useReducedMotion,
   type HTMLMotionProps,
 } from 'motion/react';
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
 
-/** Fades + lifts content in when it scrolls into view. */
+/** Fades + lifts content in when it scrolls into view. Honours prefers-reduced-motion. */
 export function Reveal({
   children,
   delay = 0,
@@ -18,12 +19,13 @@ export function Reveal({
   className,
   ...rest
 }: { delay?: number; y?: number } & HTMLMotionProps<'div'>) {
+  const reduce = useReducedMotion();
   return (
     <motion.div
-      initial={{ opacity: 0, y, filter: 'blur(6px)' }}
-      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+      initial={reduce ? false : { opacity: 0, y, filter: 'blur(6px)' }}
+      whileInView={reduce ? undefined : { opacity: 1, y: 0, filter: 'blur(0px)' }}
       viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.8, delay, ease: EASE }}
+      transition={reduce ? { duration: 0 } : { duration: 0.8, delay, ease: EASE }}
       className={className}
       {...rest}
     >
@@ -44,6 +46,7 @@ export function WordReveal({
   delay?: number;
   highlight?: string[];
 }) {
+  const reduce = useReducedMotion();
   const words = text.split(' ');
   return (
     <span className={className}>
@@ -53,10 +56,10 @@ export function WordReveal({
         <span key={i} className="inline-block overflow-hidden pb-[0.12em] align-bottom" aria-hidden>
           <motion.span
             className={`inline-block ${highlight.some((h) => h.replace(/[.,?]/g, '') === w.replace(/[.,?]/g, '')) ? 'text-shimmer' : ''}`}
-            initial={{ y: '110%' }}
-            whileInView={{ y: 0 }}
+            initial={reduce ? false : { y: '110%' }}
+            whileInView={reduce ? undefined : { y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.9, delay: delay + i * 0.06, ease: EASE }}
+            transition={reduce ? { duration: 0 } : { duration: 0.9, delay: delay + i * 0.06, ease: EASE }}
           >
             {w}
             {i < words.length - 1 ? ' ' : ''}
@@ -88,7 +91,7 @@ export function SectionHeading({
   return (
     <div className={`flex flex-col gap-5 ${center ? 'items-center text-center' : 'items-start text-left'}`}>
       <Reveal y={12}>
-        <p className="flex items-center gap-3 text-sm text-white/55">
+        <p className="flex items-center gap-3 text-sm text-white/70">
           {index && <span className="font-display font-semibold text-brand-400">{index}</span>}
           <span aria-hidden className="h-px w-8 bg-white/25" />
           <span>{eyebrow}</span>
@@ -101,7 +104,7 @@ export function SectionHeading({
       </h2>
       {description && (
         <Reveal delay={0.15}>
-          <p className={`text-base leading-relaxed text-white/55 sm:text-lg ${center ? 'mx-auto max-w-2xl' : 'max-w-xl'}`}>
+          <p className={`text-base leading-relaxed text-white/70 sm:text-lg ${center ? 'mx-auto max-w-2xl' : 'max-w-xl'}`}>
             {description}
           </p>
         </Reveal>
@@ -137,10 +140,15 @@ export function SpotlightCard({
 export function Counter({ to, suffix = '', className }: { to: number; suffix?: string; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: '-40px' });
+  const reduce = useReducedMotion();
   const [val, setVal] = useState(0);
 
   useEffect(() => {
     if (!inView) return;
+    if (reduce) {
+      setVal(to);
+      return;
+    }
     // Years shouldn't count from zero — start close to the target.
     const from = to > 1000 ? to - 25 : 0;
     const controls = animate(from, to, {
@@ -149,7 +157,7 @@ export function Counter({ to, suffix = '', className }: { to: number; suffix?: s
       onUpdate: (v) => setVal(Math.round(v)),
     });
     return () => controls.stop();
-  }, [inView, to]);
+  }, [inView, to, reduce]);
 
   return (
     <span ref={ref} className={className}>

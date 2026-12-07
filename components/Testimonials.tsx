@@ -22,7 +22,7 @@ export default function Testimonials({ items }: { items: TestimonialItem[] }) {
   const t = items[index];
 
   return (
-    <section id="testimonials" className="relative scroll-mt-24 overflow-hidden py-28 sm:py-36">
+    <section id="testimonials" className="relative scroll-mt-24 overflow-hidden py-20 sm:py-28">
       <div aria-hidden className="absolute left-1/2 top-1/2 -z-10 h-[500px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-700/10 blur-[140px]" />
       <div className="container-x">
         <SectionHeading eyebrow="Testimonials" title="Trusted by the teams I've worked with." highlight={['Trusted']} />
@@ -78,7 +78,7 @@ export default function Testimonials({ items }: { items: TestimonialItem[] }) {
                     </span>
                     <span className="text-left">
                       <span className="block font-semibold text-white">{t.author}</span>
-                      <span className="block text-sm text-white/55">{t.role}</span>
+                      <span className="block text-sm text-white/70">{t.role}</span>
                     </span>
                   </figcaption>
                 </motion.figure>

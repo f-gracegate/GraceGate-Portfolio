@@ -66,7 +66,7 @@ export default function Navbar() {
                 <a
                   href={`#${l.id}`}
                   className={`relative block rounded-full px-4 py-2 text-sm transition-colors ${
-                    active === l.id ? 'text-white' : 'text-white/55 hover:text-white'
+                    active === l.id ? 'text-white' : 'text-white/70 hover:text-white'
                   }`}
                 >
                   {active === l.id && (
@@ -87,7 +87,7 @@ export default function Navbar() {
                 onClick={() => openContact()}
                 className="group hidden items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-ink-950 transition-colors hover:bg-white/90 sm:inline-flex"
               >
-                <span>Hire me</span>
+                <span>Start a project</span>
                 <ArrowUpRight size={16} className="relative transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </button>
             <button

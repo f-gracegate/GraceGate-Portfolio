@@ -10,7 +10,7 @@ const ICONS: Record<string, LucideIcon> = { ShieldCheck, GraduationCap, MapPin, 
 export default function About({ about, portfolioCount }: { about: AboutContent; portfolioCount: number }) {
 
   return (
-    <section id="about" className="relative scroll-mt-24 py-28 sm:py-36">
+    <section id="about" className="relative scroll-mt-24 py-20 sm:py-28">
       <div className="container-x grid gap-16 lg:grid-cols-2 lg:items-center">
         <div>
           <SectionHeading
@@ -31,7 +31,7 @@ export default function About({ about, portfolioCount }: { about: AboutContent; 
                   </span>
                   <div>
                     <p className="font-medium text-white">{title}</p>
-                    <p className="text-sm text-white/55">{text}</p>
+                    <p className="text-sm text-white/70">{text}</p>
                   </div>
                 </div>
               </Reveal>
@@ -50,7 +50,7 @@ export default function About({ about, portfolioCount }: { about: AboutContent; 
                     suffix={s.suffix}
                     className="block font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl"
                   />
-                  <p className="mt-3 text-sm text-white/55">{s.label}</p>
+                  <p className="mt-3 text-sm text-white/70">{s.label}</p>
                 </SpotlightCard>
               </Reveal>
             ))}
@@ -58,7 +58,7 @@ export default function About({ about, portfolioCount }: { about: AboutContent; 
           <Reveal delay={0.4}>
             <div className="mt-4 flex items-center justify-between gap-4 rounded-3xl border border-white/[0.07] bg-ink-900/70 p-5 sm:p-6">
               <div>
-                <p className="text-xs text-white/55">Powered by</p>
+                <p className="text-xs text-white/70">Powered by</p>
                 <p className="mt-1 font-display text-lg font-semibold text-white">GraceGate Technologies</p>
               </div>
               <Image

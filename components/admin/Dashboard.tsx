@@ -110,7 +110,7 @@ export default function Dashboard({ supabase }: { supabase: SupabaseClient }) {
     <div>
       <section>
         <h1 className="font-display text-2xl font-semibold sm:text-3xl">Submissions</h1>
-        <p className="mt-1 text-sm text-white/60">
+        <p className="mt-1 text-sm text-white/72">
           {newTotal === 0 ? 'Nothing new to review.' : `${newTotal} new ${newTotal === 1 ? 'submission' : 'submissions'} to review.`}
         </p>
       </section>
@@ -128,7 +128,7 @@ export default function Dashboard({ supabase }: { supabase: SupabaseClient }) {
             className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${tab === t ? 'bg-white text-ink-950' : 'bg-white/[0.06] text-white/75 hover:bg-white/10'}`}
           >
             {t === 'requests' ? 'Project requests' : 'Messages'}
-            <span className={`ml-2 ${tab === t ? 'text-ink-950/60' : 'text-white/50'}`}>{data[t].length}</span>
+            <span className={`ml-2 ${tab === t ? 'text-ink-950/60' : 'text-white/65'}`}>{data[t].length}</span>
           </button>
         ))}
       </div>
@@ -142,7 +142,7 @@ export default function Dashboard({ supabase }: { supabase: SupabaseClient }) {
               aria-pressed={filter === s}
               className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${filter === s ? 'border-brand-400 bg-brand-500/20 text-white' : 'border-white/10 text-white/65 hover:border-white/25'}`}
             >
-              {s === 'all' ? 'All' : STATUS_LABEL[s]} <span className="text-white/50">{counts[s]}</span>
+              {s === 'all' ? 'All' : STATUS_LABEL[s]} <span className="text-white/65">{counts[s]}</span>
             </button>
           ))}
         </div>
@@ -173,7 +173,7 @@ export default function Dashboard({ supabase }: { supabase: SupabaseClient }) {
 
       <ul className="mt-6 space-y-3">
         {!loading && visible.length === 0 && (
-          <li className="rounded-2xl border border-dashed border-white/10 px-6 py-14 text-center text-sm text-white/55">
+          <li className="rounded-2xl border border-dashed border-white/10 px-6 py-14 text-center text-sm text-white/70">
             {rows.length === 0
               ? tab === 'requests' ? 'No project requests yet. They will appear here when someone uses the "Start a project" form.' : 'No messages yet.'
               : 'No submissions match this filter.'}
@@ -201,7 +201,7 @@ function SubmissionCard({ row, tab, onStatus, onDelete }: { row: Submission; tab
           <a href={`mailto:${row.email}`} className="break-all text-sm text-brand-300 hover:underline">{row.email}</a>
         </div>
         <div className="flex items-center gap-2">
-          <time dateTime={row.created_at} className="text-xs text-white/50">{dateFmt.format(new Date(row.created_at))}</time>
+          <time dateTime={row.created_at} className="text-xs text-white/65">{dateFmt.format(new Date(row.created_at))}</time>
           <label className="sr-only" htmlFor={`status-${row.id}`}>Status</label>
           <select
             id={`status-${row.id}`}
@@ -226,7 +226,7 @@ function SubmissionCard({ row, tab, onStatus, onDelete }: { row: Submission; tab
 
       <p className={`mt-3 whitespace-pre-wrap break-words text-sm leading-relaxed text-white/80 ${long && !open ? 'line-clamp-4' : ''}`}>{row.message}</p>
       {long && (
-        <button onClick={() => setOpen((o) => !o)} className="mt-1 text-xs font-medium text-white/60 hover:text-white">
+        <button onClick={() => setOpen((o) => !o)} className="mt-1 text-xs font-medium text-white/72 hover:text-white">
           {open ? 'Show less' : 'Show full message'}
         </button>
       )}
@@ -239,7 +239,7 @@ function SubmissionCard({ row, tab, onStatus, onDelete }: { row: Submission; tab
         >
           <Mail size={14} aria-hidden /> Reply by email
         </a>
-        <button onClick={onDelete} className="ml-auto inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium text-white/55 hover:bg-red-500/10 hover:text-red-200">
+        <button onClick={onDelete} className="ml-auto inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium text-white/70 hover:bg-red-500/10 hover:text-red-200">
           <Trash2 size={14} aria-hidden /> Delete
         </button>
       </div>

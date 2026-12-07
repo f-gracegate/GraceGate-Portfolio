@@ -14,7 +14,6 @@ import WhyChoose from '@/components/WhyChoose';
 import CTA from '@/components/CTA';
 import DeckShowcase from '@/components/showcase/DeckShowcase';
 import FactCards from '@/components/showcase/FactCards';
-import TiltWorkList from '@/components/showcase/TiltWorkList';
 import Footer from '@/components/Footer';
 import FloatingActions from '@/components/FloatingActions';
 import { getPortfolioItems } from '@/lib/portfolio';
@@ -36,7 +35,6 @@ export default async function Home() {
         <FactCards />
         <Services services={content.services} />
         <Capabilities />
-        <TiltWorkList />
         <Work allItems={items} />
         <Pricing pricing={content.pricing} />
         <Experience experience={content.experience} />

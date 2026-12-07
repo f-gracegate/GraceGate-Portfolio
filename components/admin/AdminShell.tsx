@@ -34,7 +34,7 @@ export default function AdminShell({
           <Image src="/brand/gracegate-mark.png" alt="" width={30} height={30} />
           <span className="font-display text-lg font-semibold">GraceGate admin</span>
         </div>
-        <div className="flex items-center gap-4 text-sm text-white/60">
+        <div className="flex items-center gap-4 text-sm text-white/72">
           <span className="hidden sm:inline">{email}</span>
           <a href="/" className="hover:text-white">View site</a>
           <button onClick={onSignOut} className="inline-flex items-center gap-1.5 hover:text-white">
