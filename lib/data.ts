@@ -205,8 +205,8 @@ export const EXPERIENCE = [
   },
 ];
 
-export const CERTIFICATIONS = [
-  { title: 'Certified Ethical Hacker (CEHv11)', issuer: 'EC-Council', year: '2022', detail: 'ID REDACTED' },
+export const CERTIFICATIONS: { title: string; issuer: string; year?: string; detail?: string }[] = [
+  { title: 'Certified Ethical Hacker (CEHv11)', issuer: 'EC-Council', year: '2022' },
   { title: 'Cybersecurity and Mobility', issuer: 'Kennesaw State University (Coursera)', year: '2020' },
   { title: 'AWS Cloud Computing', issuer: 'ALX Africa' },
 ];
