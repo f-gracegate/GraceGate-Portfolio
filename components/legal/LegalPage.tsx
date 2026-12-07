@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import Footer from '@/components/Footer';
 
@@ -16,17 +17,17 @@ export default function LegalPage({
     <>
       <header className="border-b border-white/[0.06]">
         <div className="container-x flex items-center justify-between py-5">
-          <a href="/" className="flex items-center gap-2.5" aria-label="GraceGate — back to home">
+          <Link href="/" className="flex items-center gap-2.5" aria-label="GraceGate — back to home">
             <Image src="/brand/gracegate-mark.png" alt="" width={44} height={28} priority className="h-7 w-auto" />
             <span className="font-display text-lg font-semibold tracking-tight text-white">GraceGate</span>
-          </a>
-          <a
+          </Link>
+          <Link
             href="/"
             className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-sm text-white/72 transition-colors hover:border-white/25 hover:text-white"
           >
             <ArrowLeft size={15} />
             Back to site
-          </a>
+          </Link>
         </div>
       </header>
 
