@@ -92,8 +92,6 @@ export interface HeroMetric {
 }
 
 export interface HeroContent {
-  /** Small line above the headline, e.g. "Available for new projects". */
-  pill: string;
   lines: HeroLine[];
   description: string;
   metrics: HeroMetric[];

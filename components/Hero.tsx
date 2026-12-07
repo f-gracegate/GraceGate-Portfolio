@@ -23,12 +23,7 @@ export default function Hero({ hero }: { hero: HeroContent }) {
 
       <div className="container-x grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
         <div>
-          <p className="flex items-center gap-2.5 text-sm text-white/72">
-            <span className="h-2 w-2 rounded-full bg-emerald-400" />
-            {hero.pill}
-          </p>
-
-          <h1 className="mt-7 font-display text-[3.25rem] font-semibold leading-[1.02] tracking-[-0.035em] text-white sm:text-6xl lg:text-[4.6rem]">
+          <h1 className="font-display text-[3.25rem] font-semibold leading-[1.02] tracking-[-0.035em] text-white sm:text-6xl lg:text-[4.6rem]">
             {hero.lines.map((line, i) => (
               <span key={i} className={`block pb-[0.08em] ${line.highlight ? 'text-brand-400' : ''}`}>
                 {line.text}
