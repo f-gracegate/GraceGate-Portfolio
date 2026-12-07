@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Poppins, Montserrat, JetBrains_Mono } from 'next/font/google';
 import Providers from '@/components/Providers';
+import StructuredData from '@/components/StructuredData';
 import './globals.css';
 
 const poppins = Poppins({
@@ -37,12 +38,32 @@ export const metadata: Metadata = {
     'Accra',
     'Ghana',
   ],
+  alternates: { canonical: '/' },
   openGraph: {
+    type: 'website',
+    siteName: 'GraceGate',
+    url: '/',
+    locale: 'en_GH',
     title: 'GraceGate — Francis Amoako · Design, Development, Motion & Cybersecurity',
     description:
       'I design it, build it, animate it and secure it. UI/UX, websites, mobile apps, flyers, motion graphics and cybersecurity. Powered by GraceGate Technologies.',
-    images: [{ url: '/brand/gracegate-logo.png', width: 1066, height: 679, alt: 'GraceGate' }],
-    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'GraceGate — Francis Amoako · Design, Development, Motion & Cybersecurity',
+    description:
+      'I design it, build it, animate it and secure it. UI/UX, websites, mobile apps, motion graphics and cybersecurity.',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
   },
 };
 
@@ -54,6 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${poppins.variable} ${montserrat.variable} ${jetbrains.variable}`}>
       <body className="font-sans">
+        <StructuredData />
         <Providers>{children}</Providers>
       </body>
     </html>
