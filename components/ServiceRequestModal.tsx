@@ -18,7 +18,7 @@ interface Props {
 }
 
 const inputCls =
-  'w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white outline-none transition-all placeholder:text-white/25 focus:border-brand-400/60 focus:bg-white/[0.05] focus:ring-4 focus:ring-brand-500/10 aria-[invalid=true]:border-red-500/70 aria-[invalid=true]:ring-4 aria-[invalid=true]:ring-red-500/15';
+  'w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-base text-white outline-none transition-all placeholder:text-white/25 focus:border-brand-400/60 focus:bg-white/[0.05] focus:ring-4 focus:ring-brand-500/10 aria-[invalid=true]:border-red-500/70 aria-[invalid=true]:ring-4 aria-[invalid=true]:ring-red-500/15';
 
 function Pills({ options, value, onChange, name }: { options: string[]; value: string; onChange: (v: string) => void; name: string }) {
   return (
@@ -157,7 +157,7 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 40, scale: 0.97 }}
             transition={{ type: 'spring', stiffness: 260, damping: 28 }}
-            className="relative max-h-[92svh] w-full max-w-xl overflow-y-auto rounded-t-[2rem] border border-white/10 bg-ink-900 p-6 shadow-2xl sm:rounded-[2rem] sm:p-9"
+            className="relative max-h-[92svh] w-full max-w-xl overflow-y-auto overflow-x-clip rounded-t-[2rem] border border-white/10 bg-ink-900 p-6 shadow-2xl sm:rounded-[2rem] sm:p-9"
           >
             <div aria-hidden className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-brand-600/25 blur-[80px]" />
             <button

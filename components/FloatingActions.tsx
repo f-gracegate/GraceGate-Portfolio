@@ -11,7 +11,10 @@ export default function FloatingActions() {
   useMotionValueEvent(scrollY, 'change', (y) => setShow(y > 600));
 
   return (
-    <aside aria-label="Quick actions" className="fixed bottom-5 right-5 z-40 flex flex-col items-center gap-2.5">
+    <aside
+      aria-label="Quick actions"
+      className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-[calc(1.25rem+env(safe-area-inset-right))] z-40 flex flex-col items-center gap-2.5"
+    >
       <AnimatePresence>
         {show && (
           <motion.button
