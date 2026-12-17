@@ -8,7 +8,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 type Mode = 'signin' | 'signup' | 'forgot';
 
 const field =
-  'w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-white/40 focus:border-brand-400 focus:outline-none';
+  'w-full rounded-xl border border-contrast/10 bg-contrast/[0.04] px-4 py-3 text-sm text-fg placeholder:text-fg/40 focus:border-brand-400 focus:outline-none';
 
 export default function AuthForm({
   supabase,
@@ -67,7 +67,7 @@ export default function AuthForm({
       </div>
       <h1 className="font-display text-2xl font-semibold">{title}</h1>
       {mode === 'signup' && !recovery && (
-        <p className="mt-2 text-sm text-white/72">
+        <p className="mt-2 text-sm text-fg/72">
           Only accounts that have been given admin access can see submissions.
         </p>
       )}
@@ -75,13 +75,13 @@ export default function AuthForm({
       <form onSubmit={submit} className="mt-6 space-y-3">
         {!recovery && (
           <div>
-            <label htmlFor="email" className="mb-1.5 block text-sm text-white/70">Email</label>
+            <label htmlFor="email" className="mb-1.5 block text-sm text-fg/70">Email</label>
             <input id="email" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className={field} />
           </div>
         )}
         {(recovery || mode !== 'forgot') && (
           <div>
-            <label htmlFor="password" className="mb-1.5 block text-sm text-white/70">{recovery ? 'New password' : 'Password'}</label>
+            <label htmlFor="password" className="mb-1.5 block text-sm text-fg/70">{recovery ? 'New password' : 'Password'}</label>
             <input
               id="password"
               type="password"
@@ -101,26 +101,26 @@ export default function AuthForm({
         <button
           type="submit"
           disabled={busy}
-          className="w-full rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-500 disabled:opacity-60"
+          className="w-full rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-fg transition-colors hover:bg-brand-500 disabled:opacity-60"
         >
           {busy ? 'Please wait…' : recovery ? 'Save password' : mode === 'signin' ? 'Sign in' : mode === 'signup' ? 'Create account' : 'Send reset link'}
         </button>
       </form>
 
       {!recovery && (
-        <div className="mt-6 flex flex-wrap justify-between gap-2 text-sm text-white/72">
+        <div className="mt-6 flex flex-wrap justify-between gap-2 text-sm text-fg/72">
           {mode !== 'signin' ? (
-            <button onClick={() => setMode('signin')} className="hover:text-white">Back to sign in</button>
+            <button onClick={() => setMode('signin')} className="hover:text-fg">Back to sign in</button>
           ) : (
             <>
-              <button onClick={() => setMode('forgot')} className="hover:text-white">Forgot password?</button>
-              <button onClick={() => setMode('signup')} className="hover:text-white">Create account</button>
+              <button onClick={() => setMode('forgot')} className="hover:text-fg">Forgot password?</button>
+              <button onClick={() => setMode('signup')} className="hover:text-fg">Create account</button>
             </>
           )}
         </div>
       )}
 
-      <Link href="/" className="mt-10 text-sm text-white/65 hover:text-white">← Back to the site</Link>
+      <Link href="/" className="mt-10 text-sm text-fg/65 hover:text-fg">← Back to the site</Link>
     </div>
   );
 }

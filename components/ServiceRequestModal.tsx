@@ -18,7 +18,7 @@ interface Props {
 }
 
 const inputCls =
-  'w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-base text-white outline-none transition-all placeholder:text-white/25 focus:border-brand-400/60 focus:bg-white/[0.05] focus:ring-4 focus:ring-brand-500/10 aria-[invalid=true]:border-red-500/70 aria-[invalid=true]:ring-4 aria-[invalid=true]:ring-red-500/15';
+  'w-full rounded-xl border border-contrast/10 bg-contrast/[0.03] px-4 py-3 text-base text-fg outline-none transition-all placeholder:text-fg/25 focus:border-brand-400/60 focus:bg-contrast/[0.05] focus:ring-4 focus:ring-brand-500/10 aria-[invalid=true]:border-red-500/70 aria-[invalid=true]:ring-4 aria-[invalid=true]:ring-red-500/15';
 
 function Pills({ options, value, onChange, name }: { options: string[]; value: string; onChange: (v: string) => void; name: string }) {
   return (
@@ -31,7 +31,7 @@ function Pills({ options, value, onChange, name }: { options: string[]; value: s
           aria-checked={value === o}
           onClick={() => onChange(o)}
           className={`relative rounded-full border px-3.5 py-2 text-xs transition-colors ${
-            value === o ? 'border-transparent text-white' : 'border-white/10 text-white/70 hover:border-white/25 hover:text-white/85'
+            value === o ? 'border-transparent text-fg' : 'border-contrast/10 text-fg/70 hover:border-contrast/25 hover:text-fg/85'
           }`}
         >
           {value === o && (
@@ -157,13 +157,13 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 40, scale: 0.97 }}
             transition={{ type: 'spring', stiffness: 260, damping: 28 }}
-            className="relative max-h-[92svh] w-full max-w-xl overflow-y-auto overflow-x-clip rounded-t-[2rem] border border-white/10 bg-ink-900 p-6 shadow-2xl sm:rounded-[2rem] sm:p-9"
+            className="relative max-h-[92svh] w-full max-w-xl overflow-y-auto overflow-x-clip rounded-t-[2rem] border border-contrast/10 bg-surface p-6 shadow-2xl sm:rounded-[2rem] sm:p-9"
           >
             <div aria-hidden className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-brand-600/25 blur-[80px]" />
             <button
               onClick={close}
               aria-label="Close"
-              className="absolute right-5 top-5 grid h-9 w-9 place-items-center rounded-full border border-white/10 text-white/72 transition-all hover:rotate-90 hover:text-white"
+              className="absolute right-5 top-5 grid h-9 w-9 place-items-center rounded-full border border-contrast/10 text-fg/72 transition-all hover:rotate-90 hover:text-fg"
             >
               <X size={16} />
             </button>
@@ -189,13 +189,13 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
                     className="absolute left-[-9999px] top-0 h-0 w-0 opacity-0"
                   />
                   <div>
-                    <p className="text-sm font-medium text-brand-300">Start a project</p>
-                    <h3 id="request-title" className="mt-2 font-display text-2xl font-semibold text-white sm:text-3xl">
+                    <p className="text-sm font-medium text-accent-weak">Start a project</p>
+                    <h3 id="request-title" className="mt-2 font-display text-2xl font-semibold text-fg sm:text-3xl">
                       Tell me about your project
                     </h3>
-                    <p className="mt-2 text-sm text-white/70">
+                    <p className="mt-2 text-sm text-fg/70">
                       I reply to every request quickly. Prefer to talk?{' '}
-                      <a href={CONTACT.phoneHref} className="font-medium text-brand-300 underline-offset-4 hover:underline">
+                      <a href={CONTACT.phoneHref} className="font-medium text-accent-weak underline-offset-4 hover:underline">
                         Call {CONTACT.phone}
                       </a>
                     </p>
@@ -203,7 +203,7 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
 
                   <div className="grid gap-4 sm:grid-cols-2">
                     <label className="block">
-                      <span className="mb-2 block text-xs font-medium text-white/72">Name</span>
+                      <span className="mb-2 block text-xs font-medium text-fg/72">Name</span>
                       <input
                         ref={nameRef}
                         className={inputCls}
@@ -220,7 +220,7 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
                       />
                     </label>
                     <label className="block">
-                      <span className="mb-2 block text-xs font-medium text-white/72">Email</span>
+                      <span className="mb-2 block text-xs font-medium text-fg/72">Email</span>
                       <input
                         ref={emailRef}
                         type="email"
@@ -240,24 +240,24 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
                   </div>
 
                   <div>
-                    <span className="mb-2.5 block text-xs font-medium text-white/72">Service</span>
+                    <span className="mb-2.5 block text-xs font-medium text-fg/72">Service</span>
                     <Pills name="service" options={SERVICES} value={service} onChange={setService} />
                   </div>
                   <div className="grid gap-6 sm:grid-cols-2">
                     <div>
-                      <span className="mb-2.5 block text-xs font-medium text-white/72">Budget</span>
+                      <span className="mb-2.5 block text-xs font-medium text-fg/72">Budget</span>
                       <Pills name="budget" options={BUDGETS} value={budget} onChange={setBudget} />
                     </div>
                     <div>
-                      <span className="mb-2.5 block text-xs font-medium text-white/72">Timeline</span>
+                      <span className="mb-2.5 block text-xs font-medium text-fg/72">Timeline</span>
                       <Pills name="timeline" options={TIMELINES} value={timeline} onChange={setTimeline} />
                     </div>
                   </div>
 
                   <label className="block">
-                    <span className="mb-2 flex items-baseline justify-between text-xs font-medium text-white/72">
+                    <span className="mb-2 flex items-baseline justify-between text-xs font-medium text-fg/72">
                       <span>Project details</span>
-                      <span className={`tabular-nums ${message.length > 4800 ? 'text-brand-300' : 'text-white/60'}`} aria-hidden>
+                      <span className={`tabular-nums ${message.length > 4800 ? 'text-accent-weak' : 'text-fg/60'}`} aria-hidden>
                         {message.length}/5000
                       </span>
                     </span>
@@ -295,7 +295,7 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="group flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-500 to-brand-700 px-6 py-4 text-sm font-semibold text-white shadow-[0_10px_40px_-10px_rgba(139,44,245,0.9)] transition-all hover:brightness-110 disabled:opacity-60"
+                    className="group flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-500 to-brand-700 px-6 py-4 text-sm font-semibold text-fg shadow-[0_10px_40px_-10px_rgba(139,44,245,0.9)] transition-all hover:brightness-110 disabled:opacity-60"
                   >
                     {submitting ? (
                       <>
@@ -309,9 +309,9 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
                     )}
                   </button>
 
-                  <p className="text-center text-xs leading-relaxed text-white/60">
+                  <p className="text-center text-xs leading-relaxed text-fg/60">
                     Your details are used only to reply to this request. See the{' '}
-                    <a href="/privacy" className="text-white/70 underline-offset-4 hover:text-white hover:underline">
+                    <a href="/privacy" className="text-fg/70 underline-offset-4 hover:text-fg hover:underline">
                       privacy policy
                     </a>
                     .
@@ -328,17 +328,17 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
                     initial={{ scale: 0, rotate: -90 }}
                     animate={{ scale: 1, rotate: 0 }}
                     transition={{ type: 'spring', stiffness: 220, damping: 14, delay: 0.1 }}
-                    className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-brand-400 to-brand-700 text-white shadow-[0_0_40px_rgba(139,44,245,0.6)]"
+                    className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-brand-400 to-brand-700 text-fg shadow-[0_0_40px_rgba(139,44,245,0.6)]"
                   >
                     <Check size={30} />
                   </motion.div>
-                  <h3 className="mt-6 font-display text-2xl font-semibold text-white">Request received</h3>
-                  <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-white/70">
+                  <h3 className="mt-6 font-display text-2xl font-semibold text-fg">Request received</h3>
+                  <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-fg/70">
                     Thanks for reaching out. I&apos;ll review the details and get back to you shortly.
                   </p>
                   <button
                     onClick={close}
-                    className="mt-8 rounded-full border border-white/15 px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/[0.06]"
+                    className="mt-8 rounded-full border border-contrast/15 px-7 py-3 text-sm font-semibold text-fg transition-colors hover:bg-contrast/[0.06]"
                   >
                     Back to site
                   </button>

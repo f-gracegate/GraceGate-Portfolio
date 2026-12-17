@@ -71,16 +71,24 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#05030a',
+  themeColor: [
+    { media: '(prefers-color-scheme: dark)', color: '#05030a' },
+    { media: '(prefers-color-scheme: light)', color: '#f6f4fb' },
+  ],
 };
+
+// Runs before paint so a stored theme choice applies with no flash of the
+// wrong theme. No stored choice falls through to the CSS prefers-color-scheme.
+const themeInit = `(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${poppins.variable} ${montserrat.variable} ${jetbrains.variable}`}>
       <body className="font-sans">
+        <script dangerouslySetInnerHTML={{ __html: themeInit }} />
         <a
           href="#main-content"
-          className="sr-only rounded-lg bg-white px-4 py-2 text-sm font-semibold text-ink-950 focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100]"
+          className="sr-only rounded-lg bg-fg px-4 py-2 text-sm font-semibold text-bg focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100]"
         >
           Skip to content
         </a>

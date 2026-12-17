@@ -19,7 +19,7 @@ export default function StartProjectButton({
   return (
     <button
       onClick={() => openContact(service)}
-      className="group inline-flex items-center gap-2 rounded-full bg-brand-600 px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-brand-500"
+      className="group inline-flex items-center gap-2 rounded-full bg-brand-600 px-7 py-4 text-sm font-semibold text-fg transition-colors hover:bg-brand-500"
     >
       {label}
       <ArrowUpRight

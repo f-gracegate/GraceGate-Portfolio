@@ -91,20 +91,20 @@ export function SectionHeading({
   return (
     <div className={`flex flex-col gap-5 ${center ? 'items-center text-center' : 'items-start text-left'}`}>
       <Reveal y={12}>
-        <p className="flex items-center gap-3 text-sm text-white/70">
-          {index && <span className="font-display font-semibold text-brand-400">{index}</span>}
-          <span aria-hidden className="h-px w-8 bg-white/25" />
+        <p className="flex items-center gap-3 text-sm text-fg/70">
+          {index && <span className="font-display font-semibold text-accent">{index}</span>}
+          <span aria-hidden className="h-px w-8 bg-contrast/25" />
           <span>{eyebrow}</span>
         </p>
       </Reveal>
       <h2
-        className={`font-display text-3xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl ${center ? 'max-w-3xl' : 'max-w-2xl'}`}
+        className={`font-display text-3xl font-semibold leading-[1.08] tracking-tight text-fg sm:text-5xl ${center ? 'max-w-3xl' : 'max-w-2xl'}`}
       >
         <WordReveal text={title} highlight={highlight} />
       </h2>
       {description && (
         <Reveal delay={0.15}>
-          <p className={`text-base leading-relaxed text-white/70 sm:text-lg ${center ? 'mx-auto max-w-2xl' : 'max-w-xl'}`}>
+          <p className={`text-base leading-relaxed text-fg/70 sm:text-lg ${center ? 'mx-auto max-w-2xl' : 'max-w-xl'}`}>
             {description}
           </p>
         </Reveal>
@@ -129,7 +129,7 @@ export function SpotlightCard({
 }) {
   return (
     <div
-      className={`group relative overflow-hidden rounded-3xl border border-white/[0.07] bg-ink-900/70 transition-colors duration-300 hover:border-white/15 ${className}`}
+      className={`group relative overflow-hidden rounded-3xl border border-contrast/[0.07] bg-surface/70 transition-colors duration-300 hover:border-contrast/15 ${className}`}
     >
       <div className="relative h-full">{children}</div>
     </div>

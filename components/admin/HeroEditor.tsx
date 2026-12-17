@@ -8,8 +8,8 @@ import { AddButton, Area, Block, SaveBar, Text, fieldCls, labelCls, useSection }
 export default function HeroEditor({ supabase }: { supabase: SupabaseClient }) {
   const { data, setData, loading, error, saving, saved, dirty, save, reset } = useSection<HeroContent>(supabase, 'hero');
 
-  if (loading) return <p className="text-sm text-white/70">Loading…</p>;
-  if (!data) return <p className="text-sm text-white/70">No data to edit.</p>;
+  if (loading) return <p className="text-sm text-fg/70">Loading…</p>;
+  if (!data) return <p className="text-sm text-fg/70">No data to edit.</p>;
 
   const lines = data.lines ?? [];
   const metrics = data.metrics ?? [];
@@ -26,14 +26,14 @@ export default function HeroEditor({ supabase }: { supabase: SupabaseClient }) {
   return (
     <div>
       <h1 className="font-display text-2xl font-semibold sm:text-3xl">Hero</h1>
-      <p className="mt-1 text-sm text-white/72">The top of the home page: the big headline, the intro and the three small figures.</p>
+      <p className="mt-1 text-sm text-fg/72">The top of the home page: the big headline, the intro and the three small figures.</p>
 
       <div className="mt-6 space-y-4">
         {/* Headline lines */}
-        <div className="rounded-2xl border border-white/[0.08] bg-ink-900 p-4 sm:p-5">
+        <div className="rounded-2xl border border-contrast/[0.08] bg-surface p-4 sm:p-5">
           <div className="flex items-center justify-between gap-2">
             <label className={labelCls}>Headline lines</label>
-            <button type="button" onClick={() => setLines([...lines, { text: '', highlight: false }])} className="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-1.5 text-xs font-medium text-white/70 hover:border-white/25">
+            <button type="button" onClick={() => setLines([...lines, { text: '', highlight: false }])} className="inline-flex items-center gap-1.5 rounded-full border border-contrast/10 px-3 py-1.5 text-xs font-medium text-fg/70 hover:border-contrast/25">
               <Plus size={13} /> Add line
             </button>
           </div>
@@ -41,26 +41,26 @@ export default function HeroEditor({ supabase }: { supabase: SupabaseClient }) {
             {lines.map((line, i) => (
               <li key={i} className="flex items-center gap-2">
                 <input className={fieldCls} value={line.text} onChange={(e) => setLines(lines.map((x, j) => (j === i ? { ...x, text: e.target.value } : x)))} placeholder="Line text" />
-                <label className="flex shrink-0 items-center gap-1.5 text-xs text-white/70">
+                <label className="flex shrink-0 items-center gap-1.5 text-xs text-fg/70">
                   <input type="checkbox" checked={line.highlight} onChange={(e) => setLines(lines.map((x, j) => (j === i ? { ...x, highlight: e.target.checked } : x)))} className="h-4 w-4 accent-brand-500" />
                   Highlight
                 </label>
-                <button type="button" aria-label="Move up" onClick={() => moveLine(i, -1)} disabled={i === 0} className="rounded-lg p-1.5 text-white/70 hover:bg-white/10 hover:text-white disabled:opacity-25"><ArrowUp size={14} /></button>
-                <button type="button" aria-label="Move down" onClick={() => moveLine(i, 1)} disabled={i === lines.length - 1} className="rounded-lg p-1.5 text-white/70 hover:bg-white/10 hover:text-white disabled:opacity-25"><ArrowDown size={14} /></button>
-                <button type="button" aria-label="Remove" onClick={() => setLines(lines.filter((_, j) => j !== i))} className="rounded-lg p-1.5 text-white/70 hover:bg-red-500/10 hover:text-red-200"><Trash2 size={14} /></button>
+                <button type="button" aria-label="Move up" onClick={() => moveLine(i, -1)} disabled={i === 0} className="rounded-lg p-1.5 text-fg/70 hover:bg-contrast/10 hover:text-fg disabled:opacity-25"><ArrowUp size={14} /></button>
+                <button type="button" aria-label="Move down" onClick={() => moveLine(i, 1)} disabled={i === lines.length - 1} className="rounded-lg p-1.5 text-fg/70 hover:bg-contrast/10 hover:text-fg disabled:opacity-25"><ArrowDown size={14} /></button>
+                <button type="button" aria-label="Remove" onClick={() => setLines(lines.filter((_, j) => j !== i))} className="rounded-lg p-1.5 text-fg/70 hover:bg-red-500/10 hover:text-red-200"><Trash2 size={14} /></button>
               </li>
             ))}
           </ul>
-          <p className="mt-2 text-xs text-white/40">Tick &ldquo;Highlight&rdquo; to show a line in the brand purple.</p>
+          <p className="mt-2 text-xs text-fg/40">Tick &ldquo;Highlight&rdquo; to show a line in the brand purple.</p>
         </div>
 
-        <div className="rounded-2xl border border-white/[0.08] bg-ink-900 p-4 sm:p-5">
+        <div className="rounded-2xl border border-contrast/[0.08] bg-surface p-4 sm:p-5">
           <Area label="Intro paragraph" value={data.description} onChange={(v) => setData({ ...data, description: v })} rows={4} />
         </div>
 
         {/* Figures */}
         <div className="flex items-center justify-between gap-3">
-          <h2 className="font-display text-lg font-semibold text-white">Figures</h2>
+          <h2 className="font-display text-lg font-semibold text-fg">Figures</h2>
           <AddButton onClick={() => setMetrics([...metrics, { value: '', label: '' }])}>Add figure</AddButton>
         </div>
         <div className="space-y-3">

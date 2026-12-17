@@ -8,8 +8,8 @@ import { AddButton, Area, Block, SaveBar, Text, fieldCls, labelCls, useSection }
 export default function AboutEditor({ supabase }: { supabase: SupabaseClient }) {
   const { data, setData, loading, error, saving, saved, dirty, save, reset } = useSection<AboutContent>(supabase, 'about');
 
-  if (loading) return <p className="text-sm text-white/70">Loading…</p>;
-  if (!data) return <p className="text-sm text-white/70">No data to edit.</p>;
+  if (loading) return <p className="text-sm text-fg/70">Loading…</p>;
+  if (!data) return <p className="text-sm text-fg/70">No data to edit.</p>;
 
   const facts = data.facts ?? [];
   const stats = data.stats ?? [];
@@ -26,10 +26,10 @@ export default function AboutEditor({ supabase }: { supabase: SupabaseClient }) 
   return (
     <div>
       <h1 className="font-display text-2xl font-semibold sm:text-3xl">About</h1>
-      <p className="mt-1 text-sm text-white/72">The About heading and intro, the three fact cards, and the number tiles beside them.</p>
+      <p className="mt-1 text-sm text-fg/72">The About heading and intro, the three fact cards, and the number tiles beside them.</p>
 
       <div className="mt-6 space-y-4">
-        <div className="rounded-2xl border border-white/[0.08] bg-ink-900 p-4 sm:p-5 space-y-3">
+        <div className="rounded-2xl border border-contrast/[0.08] bg-surface p-4 sm:p-5 space-y-3">
           <Text label="Heading" value={data.title} onChange={(v) => setData({ ...data, title: v })} />
           <Text
             label="Highlighted words"
@@ -37,13 +37,13 @@ export default function AboutEditor({ supabase }: { supabase: SupabaseClient }) 
             onChange={(v) => setData({ ...data, highlight: v.split(',').map((x) => x.trim()).filter(Boolean) })}
             placeholder="secure"
           />
-          <p className="-mt-1 text-xs text-white/40">Comma-separated words from the heading to show in brand purple.</p>
+          <p className="-mt-1 text-xs text-fg/40">Comma-separated words from the heading to show in brand purple.</p>
           <Area label="Intro paragraph" value={data.description} onChange={(v) => setData({ ...data, description: v })} rows={5} />
         </div>
 
         {/* Fact cards */}
         <div className="flex items-center justify-between gap-3">
-          <h2 className="font-display text-lg font-semibold text-white">Fact cards</h2>
+          <h2 className="font-display text-lg font-semibold text-fg">Fact cards</h2>
           <AddButton onClick={() => setFacts([...facts, { iconName: 'ShieldCheck', title: '', text: '' }])}>Add card</AddButton>
         </div>
         <div className="space-y-3">
@@ -61,7 +61,7 @@ export default function AboutEditor({ supabase }: { supabase: SupabaseClient }) 
                 <div>
                   <label className={labelCls}>Icon</label>
                   <select className={fieldCls} value={f.iconName} onChange={(e) => setFacts(facts.map((x, j) => (j === i ? { ...x, iconName: e.target.value } : x)))}>
-                    {ABOUT_ICON_NAMES.map((n) => <option key={n} value={n} className="bg-ink-900">{n}</option>)}
+                    {ABOUT_ICON_NAMES.map((n) => <option key={n} value={n} className="bg-surface">{n}</option>)}
                   </select>
                 </div>
                 <Text label="Title" value={f.title} onChange={(v) => setFacts(facts.map((x, j) => (j === i ? { ...x, title: v } : x)))} />
@@ -73,7 +73,7 @@ export default function AboutEditor({ supabase }: { supabase: SupabaseClient }) 
 
         {/* Number tiles */}
         <div className="flex items-center justify-between gap-3">
-          <h2 className="font-display text-lg font-semibold text-white">Number tiles</h2>
+          <h2 className="font-display text-lg font-semibold text-fg">Number tiles</h2>
           <AddButton onClick={() => setStats([...stats, { label: '', value: 0, suffix: '' }])}>Add tile</AddButton>
         </div>
         <div className="space-y-3">
@@ -95,7 +95,7 @@ export default function AboutEditor({ supabase }: { supabase: SupabaseClient }) 
                   </div>
                   <Text label="Suffix" value={s.suffix} onChange={(v) => setStats(stats.map((x, j) => (j === i ? { ...x, suffix: v } : x)))} placeholder="+" />
                 </div>
-                {auto && <p className="text-xs text-white/40">This tile counts your published portfolio items automatically.</p>}
+                {auto && <p className="text-xs text-fg/40">This tile counts your published portfolio items automatically.</p>}
               </Block>
             );
           })}

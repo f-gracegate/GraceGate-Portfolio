@@ -33,7 +33,7 @@ export default function ContentManager({ supabase }: { supabase: SupabaseClient 
             role="tab"
             aria-selected={tab === key}
             onClick={() => setTab(key)}
-            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${tab === key ? 'bg-white text-ink-950' : 'bg-white/[0.06] text-white/75 hover:bg-white/10'}`}
+            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${tab === key ? 'bg-fg text-bg' : 'bg-contrast/[0.06] text-fg/75 hover:bg-contrast/10'}`}
           >
             <Icon size={15} aria-hidden /> {label}
           </button>

@@ -32,7 +32,7 @@ export default function Testimonials({ items }: { items: TestimonialItem[] }) {
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
-          <div className="relative overflow-hidden rounded-[2rem] border border-white/[0.08] bg-ink-900/70 px-6 py-12 backdrop-blur sm:px-16 sm:py-16">
+          <div className="relative overflow-hidden rounded-[2rem] border border-contrast/[0.08] bg-surface/70 px-6 py-12 backdrop-blur sm:px-16 sm:py-16">
             <Quote aria-hidden className="absolute left-6 top-6 text-brand-500/15 sm:left-10 sm:top-10" size={90} strokeWidth={1} />
             <div className="relative min-h-[260px] sm:min-h-[220px]">
               <AnimatePresence mode="wait" custom={dir}>
@@ -69,16 +69,16 @@ export default function Testimonials({ items }: { items: TestimonialItem[] }) {
                       </motion.span>
                     ))}
                   </div>
-                  <blockquote className="mt-7 font-display text-xl font-medium leading-relaxed text-white/90 sm:text-2xl">
+                  <blockquote className="mt-7 font-display text-xl font-medium leading-relaxed text-fg/90 sm:text-2xl">
                     &ldquo;{t.text}&rdquo;
                   </blockquote>
                   <figcaption className="mt-9 flex items-center justify-center gap-4">
-                    <span className="grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-brand-400 to-brand-800 font-display text-sm font-semibold text-white">
+                    <span className="grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-brand-400 to-brand-800 font-display text-sm font-semibold text-fg">
                       {t.initials}
                     </span>
                     <span className="text-left">
-                      <span className="block font-semibold text-white">{t.author}</span>
-                      <span className="block text-sm text-white/70">{t.role}</span>
+                      <span className="block font-semibold text-fg">{t.author}</span>
+                      <span className="block text-sm text-fg/70">{t.role}</span>
                     </span>
                   </figcaption>
                 </motion.figure>
@@ -90,7 +90,7 @@ export default function Testimonials({ items }: { items: TestimonialItem[] }) {
             <button
               onClick={() => go(-1)}
               aria-label="Previous testimonial"
-              className="grid h-11 w-11 place-items-center rounded-full border border-white/10 text-white/70 transition-all hover:border-brand-400/50 hover:bg-brand-500/10 hover:text-white"
+              className="grid h-11 w-11 place-items-center rounded-full border border-contrast/10 text-fg/70 transition-all hover:border-brand-400/50 hover:bg-brand-500/10 hover:text-fg"
             >
               <ChevronLeft size={18} />
             </button>
@@ -100,7 +100,7 @@ export default function Testimonials({ items }: { items: TestimonialItem[] }) {
                   key={x.id}
                   onClick={() => setState([i, i > index ? 1 : -1])}
                   aria-label={`Show testimonial ${i + 1}`}
-                  className="relative h-1.5 w-8 overflow-hidden rounded-full bg-white/10"
+                  className="relative h-1.5 w-8 overflow-hidden rounded-full bg-contrast/10"
                 >
                   {i === index && (
                     <motion.span
@@ -117,7 +117,7 @@ export default function Testimonials({ items }: { items: TestimonialItem[] }) {
             <button
               onClick={() => go(1)}
               aria-label="Next testimonial"
-              className="grid h-11 w-11 place-items-center rounded-full border border-white/10 text-white/70 transition-all hover:border-brand-400/50 hover:bg-brand-500/10 hover:text-white"
+              className="grid h-11 w-11 place-items-center rounded-full border border-contrast/10 text-fg/70 transition-all hover:border-brand-400/50 hover:bg-brand-500/10 hover:text-fg"
             >
               <ChevronRight size={18} />
             </button>

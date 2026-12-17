@@ -86,11 +86,11 @@ function Card({ item, index, onOpen }: { item: PortfolioItem; index: number; onO
         type="button"
         onClick={onOpen}
         aria-label={`View ${item.title}`}
-        className="group flex h-full w-full flex-col overflow-hidden rounded-3xl border border-white/[0.07] bg-ink-900/70 text-left transition-colors hover:border-brand-500/40"
+        className="group flex h-full w-full flex-col overflow-hidden rounded-3xl border border-contrast/[0.07] bg-surface/70 text-left transition-colors hover:border-brand-500/40"
       >
         <motion.div
           layoutId={`portfolio-${item.id}`}
-          className={`relative aspect-[4/3] overflow-hidden ${contain || (item.video && !portrait) ? 'bg-white' : portrait ? (item.video ? 'bg-ink-950' : 'bg-[#eef0ec]') : 'bg-ink-800'}`}
+          className={`relative aspect-[4/3] overflow-hidden ${contain || (item.video && !portrait) ? 'bg-white' : portrait ? (item.video ? 'bg-bg' : 'bg-[#eef0ec]') : 'bg-surface-2'}`}
         >
           {item.video ? (
             <PreviewVideo
@@ -108,12 +108,12 @@ function Card({ item, index, onOpen }: { item: PortfolioItem; index: number; onO
               }`}
             />
           )}
-          <div className="absolute inset-0 bg-ink-950/0 transition-colors duration-500 group-hover:bg-ink-950/25" />
-          <span className="absolute right-4 top-4 grid h-10 w-10 scale-75 place-items-center rounded-full bg-white text-ink-950 opacity-0 shadow-lg transition-all duration-500 group-hover:scale-100 group-hover:opacity-100">
+          <div className="absolute inset-0 bg-bg/0 transition-colors duration-500 group-hover:bg-bg/25" />
+          <span className="absolute right-4 top-4 grid h-10 w-10 scale-75 place-items-center rounded-full bg-fg text-bg opacity-0 shadow-lg transition-all duration-500 group-hover:scale-100 group-hover:opacity-100">
             <Maximize2 size={16} />
           </span>
           {item.video && (
-            <span className="absolute left-4 top-4 flex items-center gap-1.5 rounded-full bg-ink-950/80 px-3 py-1.5 text-[11px] font-medium text-white backdrop-blur-md">
+            <span className="absolute left-4 top-4 flex items-center gap-1.5 rounded-full bg-bg/80 px-3 py-1.5 text-[11px] font-medium text-fg backdrop-blur-md">
               <Play size={11} className="fill-white" /> {item.hasAudio ? 'Play with sound' : 'Motion'}
             </span>
           )}
@@ -121,14 +121,14 @@ function Card({ item, index, onOpen }: { item: PortfolioItem; index: number; onO
 
         <div className={`flex flex-1 flex-col p-5 sm:p-6 ${hasFooterLink ? 'pb-16 sm:pb-[4.25rem]' : ''}`}>
           <div className="flex items-center justify-between gap-3">
-            <span className="text-xs font-medium text-brand-300">{item.tag}</span>
-            <span className="truncate text-[11px] text-white/65">{item.client}</span>
+            <span className="text-xs font-medium text-accent-weak">{item.tag}</span>
+            <span className="truncate text-[11px] text-fg/65">{item.client}</span>
           </div>
-          <h3 className="mt-2 font-display text-lg font-semibold leading-snug text-white">{item.title}</h3>
+          <h3 className="mt-2 font-display text-lg font-semibold leading-snug text-fg">{item.title}</h3>
           {item.technologies && (
             <div className="mt-auto flex flex-wrap gap-1.5 pt-4">
               {item.technologies.map((t) => (
-                <span key={t} className="rounded-md border border-white/[0.07] bg-white/[0.03] px-2 py-1 text-[11px] text-white/70">
+                <span key={t} className="rounded-md border border-contrast/[0.07] bg-contrast/[0.03] px-2 py-1 text-[11px] text-fg/70">
                   {t}
                 </span>
               ))}
@@ -142,7 +142,7 @@ function Card({ item, index, onOpen }: { item: PortfolioItem; index: number; onO
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`View code for ${item.title} on GitHub`}
-          className="absolute bottom-5 left-5 inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-1.5 text-xs font-medium text-white/80 transition-colors hover:border-brand-400/60 hover:bg-brand-600/20 hover:text-white sm:bottom-6 sm:left-6"
+          className="absolute bottom-5 left-5 inline-flex items-center gap-1.5 rounded-full border border-contrast/15 px-3.5 py-1.5 text-xs font-medium text-fg/80 transition-colors hover:border-brand-400/60 hover:bg-brand-600/20 hover:text-fg sm:bottom-6 sm:left-6"
         >
           <Code size={13} /> View code
         </a>
@@ -151,7 +151,7 @@ function Card({ item, index, onOpen }: { item: PortfolioItem; index: number; onO
         <Link
           href={`/work/${caseSlug}`}
           aria-label={`Read the case study for ${item.title}`}
-          className="absolute bottom-5 right-5 inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-1.5 text-xs font-medium text-white/80 transition-colors hover:border-brand-400/60 hover:bg-brand-600/20 hover:text-white sm:bottom-6 sm:right-6"
+          className="absolute bottom-5 right-5 inline-flex items-center gap-1.5 rounded-full border border-contrast/15 px-3.5 py-1.5 text-xs font-medium text-fg/80 transition-colors hover:border-brand-400/60 hover:bg-brand-600/20 hover:text-fg sm:bottom-6 sm:right-6"
         >
           Case study <ArrowUpRight size={13} />
         </Link>
@@ -196,7 +196,7 @@ function Lightbox({
     <motion.div
       ref={dialogRef}
       tabIndex={-1}
-      className="fixed inset-0 z-[80] flex flex-col bg-ink-950/90 backdrop-blur-xl focus:outline-none"
+      className="fixed inset-0 z-[80] flex flex-col bg-bg/90 backdrop-blur-xl focus:outline-none"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -207,13 +207,13 @@ function Lightbox({
       <div className="absolute inset-0" onClick={onClose} aria-hidden />
 
       <div className="relative z-10 flex items-center justify-between px-5 py-4 sm:px-8">
-        <span className="font-mono text-xs text-white/65">
+        <span className="font-mono text-xs text-fg/65">
           {item.category} · {String(index + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
         </span>
         <button
           onClick={onClose}
           aria-label="Close"
-          className="grid h-10 w-10 place-items-center rounded-full border border-white/15 text-white/80 transition-all hover:rotate-90 hover:text-white"
+          className="grid h-10 w-10 place-items-center rounded-full border border-contrast/15 text-fg/80 transition-all hover:rotate-90 hover:text-fg"
         >
           <X size={18} />
         </button>
@@ -264,14 +264,14 @@ function Lightbox({
         <button
           onClick={() => onStep(-1)}
           aria-label="Previous item"
-          className="pointer-events-auto absolute left-3 top-1/2 hidden h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-white/15 bg-ink-900/70 text-white/80 transition-colors hover:bg-brand-600 hover:text-white sm:left-6 sm:grid"
+          className="pointer-events-auto absolute left-3 top-1/2 hidden h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-contrast/15 bg-surface/70 text-fg/80 transition-colors hover:bg-brand-600 hover:text-fg sm:left-6 sm:grid"
         >
           <ChevronLeft size={20} />
         </button>
         <button
           onClick={() => onStep(1)}
           aria-label="Next item"
-          className="pointer-events-auto absolute right-3 top-1/2 hidden h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-white/15 bg-ink-900/70 text-white/80 transition-colors hover:bg-brand-600 hover:text-white sm:right-6 sm:grid"
+          className="pointer-events-auto absolute right-3 top-1/2 hidden h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-contrast/15 bg-surface/70 text-fg/80 transition-colors hover:bg-brand-600 hover:text-fg sm:right-6 sm:grid"
         >
           <ChevronRight size={20} />
         </button>
@@ -287,11 +287,11 @@ function Lightbox({
           className="relative z-10 mx-auto flex w-full max-w-4xl flex-col gap-4 px-5 py-5 sm:flex-row sm:items-end sm:justify-between sm:px-8 sm:py-7"
         >
           <div>
-            <p className="text-sm font-medium text-brand-300">
+            <p className="text-sm font-medium text-accent-weak">
               {item.tag} · {item.client}
             </p>
-            <h3 className="mt-1.5 font-display text-xl font-semibold text-white sm:text-2xl">{item.title}</h3>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/70">{item.description}</p>
+            <h3 className="mt-1.5 font-display text-xl font-semibold text-fg sm:text-2xl">{item.title}</h3>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-fg/70">{item.description}</p>
           </div>
           <div className="flex shrink-0 flex-wrap items-center gap-2 self-start sm:self-auto">
             {item.repoUrl && (
@@ -299,7 +299,7 @@ function Lightbox({
                 href={item.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+                className="inline-flex items-center gap-1.5 rounded-full border border-contrast/20 px-5 py-2.5 text-sm font-semibold text-fg transition-colors hover:bg-contrast/10"
               >
                 <Code size={15} /> View code
               </a>
@@ -309,7 +309,7 @@ function Lightbox({
                 onClose();
                 openContact(CATEGORY_SERVICE[item.category]);
               }}
-              className="group inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-ink-950"
+              className="group inline-flex items-center gap-1.5 rounded-full bg-fg px-5 py-2.5 text-sm font-semibold text-bg"
             >
               {isDesign ? 'Order a design' : 'Start a similar project'}
               <ArrowUpRight size={15} className="transition-transform group-hover:rotate-45" />
@@ -370,8 +370,8 @@ export default function Work({ allItems }: { allItems: PortfolioItem[] }) {
   }, [filter]);
 
   return (
-    <section id="work" className="relative scroll-mt-24 bg-ink-900/30 py-20 sm:py-28">
-      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+    <section id="work" className="relative scroll-mt-24 bg-surface/30 py-20 sm:py-28">
+      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-contrast/10 to-transparent" />
       <div className="container-x">
         <SectionHeading
           index="05" eyebrow="Portfolio"
@@ -386,7 +386,7 @@ export default function Work({ allItems }: { allItems: PortfolioItem[] }) {
               ref={tablistRef}
               role="tablist"
               aria-label="Portfolio categories"
-              className="isolate flex max-w-full gap-1 overflow-x-auto rounded-full border border-white/[0.08] bg-white/[0.02] p-1.5 [scrollbar-width:none]"
+              className="isolate flex max-w-full gap-1 overflow-x-auto rounded-full border border-contrast/[0.08] bg-contrast/[0.02] p-1.5 [scrollbar-width:none]"
             >
               {FILTERS.map((c) => (
                 <button
@@ -398,7 +398,7 @@ export default function Work({ allItems }: { allItems: PortfolioItem[] }) {
                     setShowAll(false);
                   }}
                   className={`relative flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-sm transition-colors ${
-                    filter === c ? 'text-white' : 'text-white/65 hover:text-white/80'
+                    filter === c ? 'text-fg' : 'text-fg/65 hover:text-fg/80'
                   }`}
                 >
                   {filter === c && (
@@ -411,7 +411,7 @@ export default function Work({ allItems }: { allItems: PortfolioItem[] }) {
                   <span className="relative">{c}</span>
                   <span
                     className={`relative rounded-full px-1.5 font-mono text-[10px] ${
-                      filter === c ? 'bg-white/20 text-white' : 'bg-white/[0.06] text-white/70'
+                      filter === c ? 'bg-contrast/20 text-fg' : 'bg-contrast/[0.06] text-fg/70'
                     }`}
                   >
                     {counts[c] ?? 0}
@@ -430,9 +430,9 @@ export default function Work({ allItems }: { allItems: PortfolioItem[] }) {
           </motion.div>
 
           {items.length === 0 && (
-            <p className="mt-12 text-center text-sm text-white/65">
+            <p className="mt-12 text-center text-sm text-fg/65">
               No {filter === 'All' ? '' : `${filter.toLowerCase()} `}pieces here yet — check back soon, or{' '}
-              <button onClick={() => setFilter('All')} className="font-medium text-brand-300 underline-offset-4 hover:underline">
+              <button onClick={() => setFilter('All')} className="font-medium text-accent-weak underline-offset-4 hover:underline">
                 view all work
               </button>
               .
@@ -443,10 +443,10 @@ export default function Work({ allItems }: { allItems: PortfolioItem[] }) {
             <motion.div layout className="mt-10 flex justify-center">
               <button
                 onClick={() => setShowAll(true)}
-                className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:border-brand-400/50 hover:bg-brand-500/10"
+                className="group inline-flex items-center gap-2 rounded-full border border-contrast/15 bg-contrast/[0.03] px-7 py-3.5 text-sm font-semibold text-fg transition-colors hover:border-brand-400/50 hover:bg-brand-500/10"
               >
                 View all {filtered.length} pieces
-                <span className="rounded-full bg-white/10 px-2 py-0.5 font-mono text-[11px] text-white/70">+{hidden}</span>
+                <span className="rounded-full bg-contrast/10 px-2 py-0.5 font-mono text-[11px] text-fg/70">+{hidden}</span>
               </button>
             </motion.div>
           )}

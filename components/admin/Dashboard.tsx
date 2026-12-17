@@ -22,7 +22,7 @@ type Submission = {
 const TABLE: Record<Tab, string> = { requests: 'service_requests', messages: 'contact_messages' };
 const STATUS_LABEL: Record<Status, string> = { new: 'New', in_progress: 'In progress', done: 'Done' };
 const STATUS_STYLE: Record<Status, string> = {
-  new: 'bg-brand-500/20 text-brand-300 border-brand-400/30',
+  new: 'bg-brand-500/20 text-accent-weak border-brand-400/30',
   in_progress: 'bg-amber-400/15 text-amber-200 border-amber-300/30',
   done: 'bg-emerald-400/15 text-emerald-200 border-emerald-300/30',
 };
@@ -116,7 +116,7 @@ export default function Dashboard({ supabase }: { supabase: SupabaseClient }) {
     <div>
       <section>
         <h1 className="font-display text-2xl font-semibold sm:text-3xl">Submissions</h1>
-        <p className="mt-1 text-sm text-white/72">
+        <p className="mt-1 text-sm text-fg/72">
           {newTotal === 0 ? 'Nothing new to review.' : `${newTotal} new ${newTotal === 1 ? 'submission' : 'submissions'} to review.`}
         </p>
       </section>
@@ -131,10 +131,10 @@ export default function Dashboard({ supabase }: { supabase: SupabaseClient }) {
               setTab(t);
               setFilter('all');
             }}
-            className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${tab === t ? 'bg-white text-ink-950' : 'bg-white/[0.06] text-white/75 hover:bg-white/10'}`}
+            className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${tab === t ? 'bg-fg text-bg' : 'bg-contrast/[0.06] text-fg/75 hover:bg-contrast/10'}`}
           >
             {t === 'requests' ? 'Project requests' : 'Messages'}
-            <span className={`ml-2 ${tab === t ? 'text-ink-950/60' : 'text-white/65'}`}>{data[t].length}</span>
+            <span className={`ml-2 ${tab === t ? 'text-bg/60' : 'text-fg/65'}`}>{data[t].length}</span>
           </button>
         ))}
       </div>
@@ -146,30 +146,30 @@ export default function Dashboard({ supabase }: { supabase: SupabaseClient }) {
               key={s}
               onClick={() => setFilter(s)}
               aria-pressed={filter === s}
-              className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${filter === s ? 'border-brand-400 bg-brand-500/20 text-white' : 'border-white/10 text-white/65 hover:border-white/25'}`}
+              className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${filter === s ? 'border-brand-400 bg-brand-500/20 text-fg' : 'border-contrast/10 text-fg/65 hover:border-contrast/25'}`}
             >
-              {s === 'all' ? 'All' : STATUS_LABEL[s]} <span className="text-white/65">{counts[s]}</span>
+              {s === 'all' ? 'All' : STATUS_LABEL[s]} <span className="text-fg/65">{counts[s]}</span>
             </button>
           ))}
         </div>
         <div className="relative ml-auto w-full sm:w-64">
-          <Search size={15} aria-hidden className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-white/40" />
+          <Search size={15} aria-hidden className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-fg/40" />
           <input
             type="search"
             aria-label="Search submissions"
             placeholder="Search name, email or message"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full rounded-full border border-white/10 bg-white/[0.04] py-2 pl-9 pr-4 text-sm placeholder:text-white/40 focus:border-brand-400 focus:outline-none"
+            className="w-full rounded-full border border-contrast/10 bg-contrast/[0.04] py-2 pl-9 pr-4 text-sm placeholder:text-fg/40 focus:border-brand-400 focus:outline-none"
           />
         </div>
-        <button onClick={load} className="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-2 text-xs font-medium text-white/75 hover:border-white/25">
+        <button onClick={load} className="inline-flex items-center gap-1.5 rounded-full border border-contrast/10 px-3 py-2 text-xs font-medium text-fg/75 hover:border-contrast/25">
           <RefreshCw size={14} aria-hidden className={loading ? 'animate-spin' : ''} /> Refresh
         </button>
         <button
           onClick={exportCsv}
           disabled={!visible.length}
-          className="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-2 text-xs font-medium text-white/75 hover:border-white/25 disabled:opacity-40"
+          className="inline-flex items-center gap-1.5 rounded-full border border-contrast/10 px-3 py-2 text-xs font-medium text-fg/75 hover:border-contrast/25 disabled:opacity-40"
         >
           <Download size={14} aria-hidden /> Export CSV
         </button>
@@ -179,7 +179,7 @@ export default function Dashboard({ supabase }: { supabase: SupabaseClient }) {
 
       <ul className="mt-6 space-y-3">
         {!loading && visible.length === 0 && (
-          <li className="rounded-2xl border border-dashed border-white/10 px-6 py-14 text-center text-sm text-white/70">
+          <li className="rounded-2xl border border-dashed border-contrast/10 px-6 py-14 text-center text-sm text-fg/70">
             {rows.length === 0
               ? tab === 'requests' ? 'No project requests yet. They will appear here when someone uses the "Start a project" form.' : 'No messages yet.'
               : 'No submissions match this filter.'}
@@ -200,14 +200,14 @@ function SubmissionCard({ row, tab, onStatus, onDelete }: { row: Submission; tab
   const details = tab === 'requests' ? [row.service_type, row.budget && `Budget: ${row.budget}`, row.timeline && `Timeline: ${row.timeline}`].filter(Boolean) : [];
 
   return (
-    <li className="rounded-2xl border border-white/[0.08] bg-ink-900 p-5">
+    <li className="rounded-2xl border border-contrast/[0.08] bg-surface p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="font-semibold text-white">{row.name}</p>
-          <a href={`mailto:${row.email}`} className="break-all text-sm text-brand-300 hover:underline">{row.email}</a>
+          <p className="font-semibold text-fg">{row.name}</p>
+          <a href={`mailto:${row.email}`} className="break-all text-sm text-accent-weak hover:underline">{row.email}</a>
         </div>
         <div className="flex items-center gap-2">
-          <time dateTime={row.created_at} className="text-xs text-white/65">{dateFmt.format(new Date(row.created_at))}</time>
+          <time dateTime={row.created_at} className="text-xs text-fg/65">{dateFmt.format(new Date(row.created_at))}</time>
           <label className="sr-only" htmlFor={`status-${row.id}`}>Status</label>
           <select
             id={`status-${row.id}`}
@@ -216,7 +216,7 @@ function SubmissionCard({ row, tab, onStatus, onDelete }: { row: Submission; tab
             className={`rounded-full border px-3 py-1 text-xs font-medium focus:outline-none ${STATUS_STYLE[row.status]}`}
           >
             {(Object.keys(STATUS_LABEL) as Status[]).map((s) => (
-              <option key={s} value={s} className="bg-ink-900 text-white">{STATUS_LABEL[s]}</option>
+              <option key={s} value={s} className="bg-surface text-fg">{STATUS_LABEL[s]}</option>
             ))}
           </select>
         </div>
@@ -225,27 +225,27 @@ function SubmissionCard({ row, tab, onStatus, onDelete }: { row: Submission; tab
       {details.length > 0 && (
         <div className="mt-3 flex flex-wrap gap-1.5">
           {details.map((d) => (
-            <span key={d as string} className="rounded-full bg-white/[0.06] px-2.5 py-1 text-xs text-white/75">{d}</span>
+            <span key={d as string} className="rounded-full bg-contrast/[0.06] px-2.5 py-1 text-xs text-fg/75">{d}</span>
           ))}
         </div>
       )}
 
-      <p className={`mt-3 whitespace-pre-wrap break-words text-sm leading-relaxed text-white/80 ${long && !open ? 'line-clamp-4' : ''}`}>{row.message}</p>
+      <p className={`mt-3 whitespace-pre-wrap break-words text-sm leading-relaxed text-fg/80 ${long && !open ? 'line-clamp-4' : ''}`}>{row.message}</p>
       {long && (
-        <button onClick={() => setOpen((o) => !o)} className="mt-1 text-xs font-medium text-white/72 hover:text-white">
+        <button onClick={() => setOpen((o) => !o)} className="mt-1 text-xs font-medium text-fg/72 hover:text-fg">
           {open ? 'Show less' : 'Show full message'}
         </button>
       )}
 
-      <div className="mt-4 flex flex-wrap gap-2 border-t border-white/[0.06] pt-4">
+      <div className="mt-4 flex flex-wrap gap-2 border-t border-contrast/[0.06] pt-4">
         <a
           href={`mailto:${row.email}?subject=${encodeURIComponent(subject)}`}
           onClick={() => row.status === 'new' && onStatus('in_progress')}
-          className="inline-flex items-center gap-1.5 rounded-full bg-brand-600 px-4 py-2 text-xs font-semibold text-white hover:bg-brand-500"
+          className="inline-flex items-center gap-1.5 rounded-full bg-brand-600 px-4 py-2 text-xs font-semibold text-fg hover:bg-brand-500"
         >
           <Mail size={14} aria-hidden /> Reply by email
         </a>
-        <button onClick={onDelete} className="ml-auto inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium text-white/70 hover:bg-red-500/10 hover:text-red-200">
+        <button onClick={onDelete} className="ml-auto inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium text-fg/70 hover:bg-red-500/10 hover:text-red-200">
           <Trash2 size={14} aria-hidden /> Delete
         </button>
       </div>
