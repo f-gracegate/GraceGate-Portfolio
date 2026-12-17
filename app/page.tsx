@@ -1,7 +1,6 @@
 import ScrollProgress from '@/components/ScrollProgress';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
-import ToolMarquee from '@/components/ToolMarquee';
 import About from '@/components/About';
 import Services from '@/components/Services';
 import Capabilities from '@/components/Capabilities';
@@ -29,7 +28,6 @@ export default async function Home() {
         <Hero hero={content.hero} />
         {/* Lead with proof: the work gallery comes first. */}
         <Work allItems={items} />
-        <ToolMarquee />
         <Services services={content.services} />
         <Capabilities />
         <About about={content.about} portfolioCount={items.length} />
