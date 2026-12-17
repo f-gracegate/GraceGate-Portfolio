@@ -113,11 +113,6 @@ export function SectionHeading({
   );
 }
 
-/** Inline wrapper kept for layout compatibility (the cursor-pull effect was removed). */
-export function Magnetic({ children, className }: { children: React.ReactNode; strength?: number; className?: string }) {
-  return <div className={`inline-block ${className ?? ''}`}>{children}</div>;
-}
-
 /** Plain card with a quiet hover state (no tilt, no cursor spotlight). */
 export function SpotlightCard({
   children,

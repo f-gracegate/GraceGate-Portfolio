@@ -62,8 +62,8 @@ export default function PortfolioForm({
 
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [videoFile, setVideoFile] = useState<File | null>(null);
-  const [imageName, setImageName] = useState(row?.src ?? '');
-  const [videoName, setVideoName] = useState(row?.video ?? '');
+  const imageName = row?.src ?? '';
+  const videoName = row?.video ?? '';
 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');

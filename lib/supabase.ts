@@ -79,14 +79,3 @@ function addRequestToLocalStorage(request: ServiceRequest) {
     console.error('Failed to save to localStorage:', e);
   }
 }
-
-export function getLocalRecords() {
-  try {
-    const requestsStr = localStorage.getItem('gracegate_service_requests');
-    return {
-      requests: requestsStr ? JSON.parse(requestsStr) : [],
-    };
-  } catch {
-    return { requests: [] };
-  }
-}

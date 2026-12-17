@@ -2,7 +2,6 @@ import {
   PORTFOLIO_CATEGORIES,
   type ServiceItem,
   type MetricItem,
-  type TestimonialItem,
   type WhyChooseItem,
   type CapabilityGroup,
   type ProjectItem,
@@ -256,35 +255,8 @@ export const WHY_CHOOSE_DATA: WhyChooseItem[] = [
   },
 ];
 
-export const TESTIMONIALS_DATA: TestimonialItem[] = [
-  {
-    id: 't1',
-    rating: 5,
-    text: "Grace Francis supported our vulnerability assessment activities and assisted in configuring active enterprise routing infrastructure during our security simulation cycle. Exceptional, structured work ethic!",
-    author: 'K. Osei-Tutu',
-    role: 'Senior Infrastructure Lead · KNUST IT Center',
-    initials: 'KO'
-  },
-  {
-    id: 't2',
-    rating: 5,
-    text: "Contributed highly reliable documentation, network procedures, and traffic analyses to flag security vulnerabilities. Gained valuable exposure to institutional IT security standards.",
-    author: 'Enterprise Mentor',
-    role: 'SOC Team Director · Network Operations Ghana',
-    initials: 'EM'
-  },
-  {
-    id: 't3',
-    rating: 5,
-    text: "Demonstrated strong cloud hygiene foundations and excellent secure development reviews over our ALX Africa project audits. Enthusiastic about security compliance standards.",
-    author: 'ALX Cloud Lead',
-    role: 'Foundational Cloud Program Evaluator',
-    initials: 'AL'
-  }
-];
-
 /** Development and security projects (design work lives in DESIGN_DATA). */
-export const PORTFOLIO_DATA: ProjectItem[] = [
+const PORTFOLIO_DATA: ProjectItem[] = [
   {
     id: 'w1',
     title: 'GraceGate Store e-commerce website',
@@ -610,7 +582,7 @@ export const PORTFOLIO_DATA: ProjectItem[] = [
   },
 ];
 
-export const DESIGN_DATA: DesignItem[] = [
+const DESIGN_DATA: DesignItem[] = [
   {
     id: 'd1',
     title: 'Good Food, Good Vibes campaign flyer',
@@ -842,8 +814,6 @@ export const PRICING = {
   },
 } as const;
 
-export type PricingKey = keyof typeof PRICING;
-
 /**
  * How a premium e-commerce build is costed, shown as an optional breakdown in
  * the pricing section. Amounts are a representative allocation of the
@@ -897,7 +867,7 @@ export const ECOMMERCE_TIERS = {
   note: 'Proposed freelance pricing tiers, not fixed industry tariffs. Published Ghanaian pricing guides generally place online stores with payment functionality around GHS 7,000–12,000 and above; simpler builds can cost less.',
 } as const;
 
-export interface CaseStudy {
+interface CaseStudy {
   /** Matches a PortfolioItem id, so the screenshot, title and tech come from one source. */
   id: string;
   slug: string;
@@ -973,8 +943,4 @@ export function getCaseStudy(slug: string): { study: CaseStudy; item: PortfolioI
 
 export function caseStudySlugs(): string[] {
   return CASE_STUDIES.map((c) => c.slug);
-}
-
-export function caseStudyIdSet(): Set<string> {
-  return new Set(CASE_STUDIES.map((c) => c.id));
 }
