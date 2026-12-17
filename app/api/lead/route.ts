@@ -90,6 +90,34 @@ export async function POST(req: Request) {
       console.error('Resend send failed:', error);
       return NextResponse.json({ ok: false, error: 'Email not sent.' }, { status: 502 });
     }
+
+    // Best-effort confirmation to the person who enquired. Resend test mode only
+    // delivers to the account owner, so until a domain is verified and
+    // RESEND_FROM is set this won't reach arbitrary visitors — any failure is
+    // logged and never fails the submission (the owner lead above already sent).
+    const serviceLine = service !== 'Not specified' ? ` about ${service}` : '';
+    try {
+      const { error: confirmError } = await resend.emails.send({
+        from,
+        to: email,
+        replyTo: to,
+        subject: 'Thanks for reaching out — GraceGate',
+        html: `
+    <div style="font-family:ui-sans-serif,system-ui,sans-serif;max-width:560px;margin:0 auto;color:#111;font-size:15px;line-height:1.6">
+      <p style="margin:0 0 14px">Hi ${escapeHtml(name)},</p>
+      <p style="margin:0 0 14px">Thanks for reaching out to GraceGate. I&rsquo;ve received your message${escapeHtml(
+        serviceLine,
+      )} and I&rsquo;ll get back to you within one business day.</p>
+      <p style="margin:0 0 14px">If it&rsquo;s urgent, you can also reach me on WhatsApp or by phone from the site.</p>
+      <p style="margin:0">Talk soon,<br/>Francis Amoako &mdash; GraceGate</p>
+    </div>`,
+        text: `Hi ${name},\n\nThanks for reaching out to GraceGate. I've received your message${serviceLine} and I'll get back to you within one business day.\n\nIf it's urgent, you can also reach me on WhatsApp or by phone from the site.\n\nTalk soon,\nFrancis Amoako — GraceGate`,
+      });
+      if (confirmError) console.error('Autoresponder skipped:', confirmError);
+    } catch (confirmErr) {
+      console.error('Autoresponder error:', confirmErr);
+    }
+
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error('Lead email error:', err);
