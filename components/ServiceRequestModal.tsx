@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Check, Loader2, Send, X } from 'lucide-react';
 import { CONTACT, SERVICES_DATA } from '@/lib/data';
 import { saveServiceRequest, type ServiceRequest } from '@/lib/supabase';
+import { useFocusTrap } from './ui/useFocusTrap';
 
 const SERVICES = [...SERVICES_DATA.map((s) => s.title), 'Something else'];
 const BUDGETS = ['Under GHS 1,000', 'GHS 1,000 – 3,000', 'GHS 3,000 – 8,000', 'GHS 8,000 – 15,000', 'GHS 15,000+', 'Not sure yet'];
@@ -17,7 +18,7 @@ interface Props {
 }
 
 const inputCls =
-  'w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white outline-none transition-all placeholder:text-white/25 focus:border-brand-400/60 focus:bg-white/[0.05] focus:ring-4 focus:ring-brand-500/10';
+  'w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white outline-none transition-all placeholder:text-white/25 focus:border-brand-400/60 focus:bg-white/[0.05] focus:ring-4 focus:ring-brand-500/10 aria-[invalid=true]:border-red-500/70 aria-[invalid=true]:ring-4 aria-[invalid=true]:ring-red-500/15';
 
 function Pills({ options, value, onChange, name }: { options: string[]; value: string; onChange: (v: string) => void; name: string }) {
   return (
@@ -60,7 +61,12 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
   // Spam deterrents: a honeypot field real users never see/fill, plus a
   // minimum time-to-submit. Neither is a substitute for real rate limiting.
   const [botTrap, setBotTrap] = useState('');
+  const [invalid, setInvalid] = useState<'name' | 'email' | 'message' | null>(null);
   const openedAt = useRef(0);
+  const dialogRef = useFocusTrap<HTMLDivElement>(isOpen);
+  const nameRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -95,10 +101,16 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
     const n = name.trim().slice(0, 120);
     const em = email.trim().slice(0, 200);
     const msg = message.trim().slice(0, 5000);
-    if (n.length < 2) return setError('Please enter your name.');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return setError('Please enter a valid email address.');
-    if (msg.length < 10) return setError('Tell me a little more about your project (at least 10 characters).');
+    const fail = (field: 'name' | 'email' | 'message', ref: React.RefObject<HTMLElement | null>, msgText: string) => {
+      setInvalid(field);
+      setError(msgText);
+      ref.current?.focus();
+    };
+    if (n.length < 2) return fail('name', nameRef, 'Please enter your name.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return fail('email', emailRef, 'Please enter a valid email address.');
+    if (msg.length < 10) return fail('message', messageRef, 'Tell me a little more about your project (at least 10 characters).');
 
+    setInvalid(null);
     setError('');
     setSubmitting(true);
     const payload: ServiceRequest = { name: n, email: em, service_type: service, message: msg, budget, timeline };
@@ -136,6 +148,8 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
         >
           <motion.div className="absolute inset-0 bg-black/70 backdrop-blur-md" onClick={close} aria-hidden />
           <motion.div
+            ref={dialogRef}
+            tabIndex={-1}
             role="dialog"
             aria-modal="true"
             aria-labelledby="request-title"
@@ -190,18 +204,37 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
                   <div className="grid gap-4 sm:grid-cols-2">
                     <label className="block">
                       <span className="mb-2 block text-xs font-medium text-white/72">Name</span>
-                      <input className={inputCls} value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" autoComplete="name" maxLength={120} />
+                      <input
+                        ref={nameRef}
+                        className={inputCls}
+                        value={name}
+                        onChange={(e) => {
+                          setName(e.target.value);
+                          if (invalid === 'name') setInvalid(null);
+                        }}
+                        placeholder="Your name"
+                        autoComplete="name"
+                        maxLength={120}
+                        aria-invalid={invalid === 'name'}
+                        aria-describedby={invalid === 'name' ? 'request-error' : undefined}
+                      />
                     </label>
                     <label className="block">
                       <span className="mb-2 block text-xs font-medium text-white/72">Email</span>
                       <input
+                        ref={emailRef}
                         type="email"
                         className={inputCls}
                         value={email}
-                        onChange={(e) => setEmail(e.target.value)}
+                        onChange={(e) => {
+                          setEmail(e.target.value);
+                          if (invalid === 'email') setInvalid(null);
+                        }}
                         placeholder="you@company.com"
                         autoComplete="email"
                         maxLength={200}
+                        aria-invalid={invalid === 'email'}
+                        aria-describedby={invalid === 'email' ? 'request-error' : undefined}
                       />
                     </label>
                   </div>
@@ -224,17 +257,23 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
                   <label className="block">
                     <span className="mb-2 flex items-baseline justify-between text-xs font-medium text-white/72">
                       <span>Project details</span>
-                      <span className={`tabular-nums ${message.length > 4800 ? 'text-brand-300' : 'text-white/45'}`} aria-hidden>
+                      <span className={`tabular-nums ${message.length > 4800 ? 'text-brand-300' : 'text-white/60'}`} aria-hidden>
                         {message.length}/5000
                       </span>
                     </span>
                     <textarea
+                      ref={messageRef}
                       rows={4}
                       className={`${inputCls} resize-none`}
                       value={message}
-                      onChange={(e) => setMessage(e.target.value)}
+                      onChange={(e) => {
+                        setMessage(e.target.value);
+                        if (invalid === 'message') setInvalid(null);
+                      }}
                       placeholder="What are you trying to achieve? Any systems, deadlines or constraints I should know about?"
                       maxLength={5000}
+                      aria-invalid={invalid === 'message'}
+                      aria-describedby={invalid === 'message' ? 'request-error' : undefined}
                     />
                   </label>
 
@@ -244,6 +283,7 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
                         exit={{ opacity: 0, height: 0 }}
+                        id="request-error"
                         className="rounded-xl border border-red-500/25 bg-red-500/10 px-4 py-3 text-sm text-red-200"
                         role="alert"
                       >
@@ -269,7 +309,7 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
                     )}
                   </button>
 
-                  <p className="text-center text-xs leading-relaxed text-white/45">
+                  <p className="text-center text-xs leading-relaxed text-white/60">
                     Your details are used only to reply to this request. See the{' '}
                     <a href="/privacy" className="text-white/70 underline-offset-4 hover:text-white hover:underline">
                       privacy policy

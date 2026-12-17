@@ -8,6 +8,7 @@ import { CATEGORY_SERVICE } from '@/lib/data';
 import { PORTFOLIO_CATEGORIES, type PortfolioItem } from '@/lib/types';
 import { useContact } from './Providers';
 import { EASE, SectionHeading } from './ui/motion';
+import { useFocusTrap } from './ui/useFocusTrap';
 
 type Filter = 'All' | (typeof PORTFOLIO_CATEGORIES)[number];
 const FILTERS: Filter[] = ['All', ...PORTFOLIO_CATEGORIES];
@@ -132,6 +133,7 @@ function Lightbox({
 }) {
   const item = items[index];
   const { openContact } = useContact();
+  const dialogRef = useFocusTrap<HTMLDivElement>(true);
   const contain = item.fit === 'contain';
   const isDesign = DESIGN_CATEGORIES.has(item.category);
   const width = `min(88vw, calc((100svh - ${contain ? 340 : 290}px) * ${item.width / item.height}))`;
@@ -152,7 +154,9 @@ function Lightbox({
 
   return (
     <motion.div
-      className="fixed inset-0 z-[80] flex flex-col bg-ink-950/90 backdrop-blur-xl"
+      ref={dialogRef}
+      tabIndex={-1}
+      className="fixed inset-0 z-[80] flex flex-col bg-ink-950/90 backdrop-blur-xl focus:outline-none"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
