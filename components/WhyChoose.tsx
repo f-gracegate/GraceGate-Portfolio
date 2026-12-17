@@ -1,4 +1,3 @@
-'use client';
 
 import { Activity, CheckCircle, Code, Cpu, Layers, Shield, type LucideIcon } from 'lucide-react';
 import { WHY_CHOOSE_DATA } from '@/lib/data';

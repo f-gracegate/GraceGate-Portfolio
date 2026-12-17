@@ -1,5 +1,3 @@
-'use client';
-
 import Image from 'next/image';
 import { Award, BadgeCheck, Briefcase, Globe, GraduationCap, MapPin, ShieldCheck, Sparkles, type LucideIcon } from 'lucide-react';
 import type { AboutContent } from '@/lib/siteContentShared';
