@@ -27,7 +27,7 @@ export default async function Home() {
     <>
       <ScrollProgress />
       <Navbar />
-      <main className="relative">
+      <main id="main-content" tabIndex={-1} className="relative scroll-mt-24 outline-none">
         <Hero hero={content.hero} />
         <DeckShowcase />
         <ToolMarquee />
