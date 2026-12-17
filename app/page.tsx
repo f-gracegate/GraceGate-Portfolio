@@ -11,6 +11,7 @@ import Pricing from '@/components/Pricing';
 import Testimonials from '@/components/Testimonials';
 import CTA from '@/components/CTA';
 import DeckShowcase from '@/components/showcase/DeckShowcase';
+import TiltWorkList from '@/components/showcase/TiltWorkList';
 import FactCards from '@/components/showcase/FactCards';
 import Footer from '@/components/Footer';
 import FloatingActions from '@/components/FloatingActions';
@@ -29,6 +30,8 @@ export default async function Home() {
         <Hero hero={content.hero} />
         {/* Motion showcase: a few things I've made, in motion on scroll. */}
         <DeckShowcase />
+        {/* Recent highlights: three featured pieces that tilt up on scroll. */}
+        <TiltWorkList />
         <Work allItems={items} />
         <Services services={content.services} />
         <Capabilities />
