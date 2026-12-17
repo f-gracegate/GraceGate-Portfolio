@@ -9,6 +9,7 @@ import Process from '@/components/Process';
 import Experience from '@/components/Experience';
 import Pricing from '@/components/Pricing';
 import Testimonials from '@/components/Testimonials';
+import Faq from '@/components/Faq';
 import CTA from '@/components/CTA';
 import DeckShowcase from '@/components/showcase/DeckShowcase';
 import TiltWorkList from '@/components/showcase/TiltWorkList';
@@ -43,6 +44,7 @@ export default async function Home() {
         {content.testimonials.visible && content.testimonials.items.length > 0 && (
           <Testimonials items={content.testimonials.items} />
         )}
+        <Faq />
         <CTA />
       </main>
       <Footer />

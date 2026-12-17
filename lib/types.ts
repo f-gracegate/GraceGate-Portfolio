@@ -20,6 +20,11 @@ export interface TestimonialItem {
   initials: string;
 }
 
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
 export interface WhyChooseItem {
   iconName: string;
   title: string;
