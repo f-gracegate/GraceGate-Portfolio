@@ -4,11 +4,15 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Code, Maximize2, Play, X } from 'lucide-react';
-import { CATEGORY_SERVICE } from '@/lib/data';
+import Link from 'next/link';
+import { CASE_STUDIES, CATEGORY_SERVICE } from '@/lib/data';
 import { PORTFOLIO_CATEGORIES, type PortfolioItem } from '@/lib/types';
 import { useContact } from './Providers';
 import { EASE, SectionHeading } from './ui/motion';
 import { useFocusTrap } from './ui/useFocusTrap';
+
+// Which portfolio items have a full case-study page.
+const CASE_STUDY_SLUG = new Map(CASE_STUDIES.map((c) => [c.id, c.slug]));
 
 type Filter = 'All' | (typeof PORTFOLIO_CATEGORIES)[number];
 const FILTERS: Filter[] = ['All', ...PORTFOLIO_CATEGORIES];
@@ -56,6 +60,8 @@ function PreviewVideo({ item, className }: { item: PortfolioItem; className: str
 function Card({ item, index, onOpen }: { item: PortfolioItem; index: number; onOpen: () => void }) {
   const contain = item.fit === 'contain';
   const portrait = item.height > item.width;
+  const caseSlug = CASE_STUDY_SLUG.get(item.id);
+  const hasFooterLink = Boolean(item.repoUrl || caseSlug);
 
   return (
     <motion.article
@@ -103,7 +109,7 @@ function Card({ item, index, onOpen }: { item: PortfolioItem; index: number; onO
           )}
         </motion.div>
 
-        <div className={`flex flex-1 flex-col p-5 sm:p-6 ${item.repoUrl ? 'pb-16 sm:pb-[4.25rem]' : ''}`}>
+        <div className={`flex flex-1 flex-col p-5 sm:p-6 ${hasFooterLink ? 'pb-16 sm:pb-[4.25rem]' : ''}`}>
           <div className="flex items-center justify-between gap-3">
             <span className="text-xs font-medium text-brand-300">{item.tag}</span>
             <span className="truncate text-[11px] text-white/65">{item.client}</span>
@@ -130,6 +136,15 @@ function Card({ item, index, onOpen }: { item: PortfolioItem; index: number; onO
         >
           <Code size={13} /> View code
         </a>
+      )}
+      {caseSlug && (
+        <Link
+          href={`/work/${caseSlug}`}
+          aria-label={`Read the case study for ${item.title}`}
+          className="absolute bottom-5 right-5 inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-1.5 text-xs font-medium text-white/80 transition-colors hover:border-brand-400/60 hover:bg-brand-600/20 hover:text-white sm:bottom-6 sm:right-6"
+        >
+          Case study <ArrowUpRight size={13} />
+        </Link>
       )}
     </motion.article>
   );
