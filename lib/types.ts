@@ -20,10 +20,6 @@ export interface TestimonialItem {
   initials: string;
 }
 
-export interface TrustPartner {
-  name: string;
-}
-
 export interface WhyChooseItem {
   iconName: string;
   title: string;

@@ -102,7 +102,7 @@ export function StringList({
   );
 }
 
-export function IconBtn({
+function IconBtn({
   label,
   onClick,
   disabled,
