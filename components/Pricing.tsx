@@ -2,8 +2,9 @@
 
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import type { PricingContent } from '@/lib/siteContentShared';
+import { ECOMMERCE_BREAKDOWN } from '@/lib/data';
 import { useContact } from './Providers';
 import { EASE, SectionHeading } from './ui/motion';
 
@@ -11,6 +12,7 @@ export default function Pricing({ pricing }: { pricing: PricingContent }) {
   const { openContact } = useContact();
   const { tiers, cards } = pricing;
   const [tab, setTab] = useState(cards[0]?.id ?? '');
+  const [showBreakdown, setShowBreakdown] = useState(false);
   const card = cards.find((c) => c.id === tab) ?? cards[0];
   if (!card) return null;
 
@@ -125,6 +127,67 @@ export default function Pricing({ pricing }: { pricing: PricingContent }) {
                 </div>
               ))}
             </div>
+
+            {card.id === 'websites' && (
+              <div className="mt-5 overflow-hidden rounded-3xl border border-white/[0.08]">
+                <button
+                  type="button"
+                  onClick={() => setShowBreakdown((v) => !v)}
+                  aria-expanded={showBreakdown}
+                  className="flex w-full items-center justify-between gap-4 p-6 text-left transition-colors hover:bg-white/[0.02]"
+                >
+                  <span>
+                    <span className="font-display text-base font-semibold text-white">{ECOMMERCE_BREAKDOWN.title}</span>
+                    <span className="mt-1 block text-sm text-white/65">See exactly where your budget goes on a full online store.</span>
+                  </span>
+                  <ChevronDown size={18} aria-hidden className={`shrink-0 text-white/60 transition-transform duration-300 ${showBreakdown ? 'rotate-180' : ''}`} />
+                </button>
+                <AnimatePresence initial={false}>
+                  {showBreakdown && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.35, ease: EASE }}
+                      className="overflow-hidden"
+                    >
+                      <div className="border-t border-white/[0.08] p-6">
+                        <p className="max-w-2xl text-sm leading-relaxed text-white/70">{ECOMMERCE_BREAKDOWN.intro}</p>
+                        <ol className="mt-6 space-y-5">
+                          {ECOMMERCE_BREAKDOWN.items.map((it, i) => {
+                            const pct = Math.round((it.cost / ECOMMERCE_BREAKDOWN.total) * 100);
+                            return (
+                              <li key={it.name}>
+                                <div className="flex items-baseline justify-between gap-4">
+                                  <span className="font-medium text-white">
+                                    <span className="mr-2 font-mono text-xs text-brand-300">{String(i + 1).padStart(2, '0')}</span>
+                                    {it.name}
+                                  </span>
+                                  <span className="shrink-0 font-display font-semibold tabular-nums text-white">
+                                    {ECOMMERCE_BREAKDOWN.currency} {it.cost.toLocaleString()}
+                                  </span>
+                                </div>
+                                <div aria-hidden className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.06]">
+                                  <div className="h-full rounded-full bg-gradient-to-r from-brand-500 to-brand-700" style={{ width: `${pct}%` }} />
+                                </div>
+                                <p className="mt-2 text-sm leading-relaxed text-white/65">{it.covers}</p>
+                              </li>
+                            );
+                          })}
+                        </ol>
+                        <div className="mt-6 flex items-baseline justify-between gap-4 border-t border-white/[0.08] pt-4">
+                          <span className="font-display text-base font-semibold text-white">Total</span>
+                          <span className="font-display text-lg font-semibold tabular-nums text-white">
+                            {ECOMMERCE_BREAKDOWN.currency} {ECOMMERCE_BREAKDOWN.total.toLocaleString()}
+                          </span>
+                        </div>
+                        <p className="mt-4 text-xs leading-relaxed text-white/60">{ECOMMERCE_BREAKDOWN.note}</p>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            )}
 
             <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-sm text-white/65">{card.terms.join(' · ')}</p>

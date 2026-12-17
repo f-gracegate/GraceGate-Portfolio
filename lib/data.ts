@@ -842,3 +842,28 @@ export const PRICING = {
 } as const;
 
 export type PricingKey = keyof typeof PRICING;
+
+/**
+ * How a premium e-commerce build is costed, shown as an optional breakdown in
+ * the pricing section. Amounts are a representative allocation of the
+ * development fee (not supplier costs); third-party subscriptions are separate.
+ */
+export const ECOMMERCE_BREAKDOWN = {
+  title: 'Inside a premium e-commerce build',
+  intro: 'Transparency on where the budget goes. This is how a full online store is scoped and built, using a representative GHS 8,000 build as the example.',
+  total: 8000,
+  currency: 'GHS',
+  items: [
+    { name: 'Discovery & project planning', cost: 400, covers: 'Understanding your business and customers, defining requirements, and planning the site structure and roadmap.' },
+    { name: 'UI/UX design & prototyping', cost: 1000, covers: 'Custom homepage, product catalogue and detail pages, cart and checkout layouts, and consistent brand styling for mobile and desktop.' },
+    { name: 'Frontend development', cost: 1400, covers: 'Turning the designs into a responsive site across mobile, tablet and desktop, with interactive navigation and product displays.' },
+    { name: 'Backend & database development', cost: 1200, covers: 'Database architecture, product, customer and order records, authentication where needed, and secure site-to-database communication.' },
+    { name: 'E-commerce functionality', cost: 1200, covers: 'Shopping cart, product variations, categories and filtering, checkout, order management and stock availability checks.' },
+    { name: 'Payment gateway integration', cost: 600, covers: 'An agreed provider with Mobile Money and card support where available, payment verification, status handling and confirmations.' },
+    { name: 'Admin dashboard & inventory', cost: 900, covers: 'Secure admin access to create and edit products, upload images, update prices and stock, manage orders and see basic sales summaries.' },
+    { name: 'SEO & performance optimisation', cost: 400, covers: 'Search-friendly page structure, meta titles and descriptions, image optimisation, sitemap and indexing, and loading-speed improvements.' },
+    { name: 'Security & quality assurance', cost: 400, covers: 'Input validation, authentication and access checks, payment-flow testing, responsiveness and browser testing, and error handling.' },
+    { name: 'Deployment, training & handover', cost: 500, covers: 'Domain and hosting setup, production deployment and launch, admin training, documentation and project handover.' },
+  ],
+  note: 'A proposed allocation of the development fee, not a supplier-cost estimate. Third-party subscriptions and renewals (domain, hosting, payment-provider fees) are separate unless stated.',
+} as const;
