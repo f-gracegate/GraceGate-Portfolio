@@ -320,11 +320,22 @@ export default function Work({ allItems }: { allItems: PortfolioItem[] }) {
     [items.length],
   );
 
-  // Keep the selected category visible in the scrollable tab row on mobile.
+  // Keep the selected category centred in the scrollable tab row. We scroll
+  // only the tab row itself (never the page) and skip the initial mount, so a
+  // page refresh doesn't jump down to this section.
   const tablistRef = useRef<HTMLDivElement>(null);
+  const didMountTabs = useRef(false);
   useEffect(() => {
-    const selected = tablistRef.current?.querySelector<HTMLElement>('[aria-selected="true"]');
-    selected?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    if (!didMountTabs.current) {
+      didMountTabs.current = true;
+      return;
+    }
+    const list = tablistRef.current;
+    const selected = list?.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (!list || !selected) return;
+    const offset = selected.getBoundingClientRect().left - list.getBoundingClientRect().left;
+    const left = list.scrollLeft + offset - (list.clientWidth - selected.clientWidth) / 2;
+    list.scrollTo({ left, behavior: 'smooth' });
   }, [filter]);
 
   return (
