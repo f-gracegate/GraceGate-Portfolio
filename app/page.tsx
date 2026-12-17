@@ -10,6 +10,7 @@ import Experience from '@/components/Experience';
 import Pricing from '@/components/Pricing';
 import Testimonials from '@/components/Testimonials';
 import CTA from '@/components/CTA';
+import DeckShowcase from '@/components/showcase/DeckShowcase';
 import FactCards from '@/components/showcase/FactCards';
 import Footer from '@/components/Footer';
 import FloatingActions from '@/components/FloatingActions';
@@ -26,7 +27,8 @@ export default async function Home() {
       <Navbar />
       <main id="main-content" tabIndex={-1} className="relative scroll-mt-24 outline-none">
         <Hero hero={content.hero} />
-        {/* Lead with proof: the work gallery comes first. */}
+        {/* Motion showcase: a few things I've made, in motion on scroll. */}
+        <DeckShowcase />
         <Work allItems={items} />
         <Services services={content.services} />
         <Capabilities />
