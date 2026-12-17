@@ -896,3 +896,85 @@ export const ECOMMERCE_TIERS = {
   payment: 'Typical payment: 60% to begin, 40% on completion.',
   note: 'Proposed freelance pricing tiers, not fixed industry tariffs. Published Ghanaian pricing guides generally place online stores with payment functionality around GHS 7,000–12,000 and above; simpler builds can cost less.',
 } as const;
+
+export interface CaseStudy {
+  /** Matches a PortfolioItem id, so the screenshot, title and tech come from one source. */
+  id: string;
+  slug: string;
+  summary: string;
+  brief: string;
+  approach: string;
+  built: string[];
+}
+
+/**
+ * Honest case studies, drawn only from each project's existing portfolio
+ * description and technologies. No results, metrics or claims are invented.
+ */
+export const CASE_STUDIES: CaseStudy[] = [
+  {
+    id: 'w2',
+    slug: 'gracegate-portfolio-cms',
+    summary:
+      'An animated Next.js portfolio designed, built and secured end to end, with a custom Supabase CMS so every section is editable without touching code.',
+    brief:
+      "GraceGate needed a portfolio that could be updated without a developer and that practised the security it preaches — the site you are reading now.",
+    approach:
+      'Design, build and security handled by one person, end to end: an animated front end, a custom content system behind it, and security built in from the first commit rather than bolted on afterwards.',
+    built: [
+      'Animated Next.js and React front end',
+      'Custom Supabase CMS and admin dashboard to edit every section without code',
+      'Row-Level Security on the database',
+      'Production Content-Security-Policy and security headers throughout',
+    ],
+  },
+  {
+    id: 'w4',
+    slug: 'pram-store',
+    summary:
+      'An international online store for a trading company, with USD pricing, several checkout options and an admin panel for products and orders.',
+    brief:
+      'PRAM Limited, a trading company operating between Accra and Guangzhou, needed to sell a varied catalogue — cars, perfumes, clothing and tissue — to buyers in Jamaica, the USA, Canada and the UK.',
+    approach:
+      'A storefront built for cross-border buyers: pricing in USD and several familiar checkout options, with an admin panel so the team manages the catalogue and orders themselves.',
+    built: [
+      'Online storefront for a mixed catalogue (cars, perfumes, clothing, tissue)',
+      'Pricing in USD for international buyers',
+      'PayPal, bank transfer and Alipay checkout',
+      'Admin panel for products and orders',
+    ],
+  },
+  {
+    id: 'w7',
+    slug: 'kele-bites-dashboard',
+    summary:
+      'An operations dashboard for a multi-branch food business: sales, stock with reorder alerts, recipe costing, expenses and reports, with role-based access.',
+    brief:
+      'A kelewele food business running several branches needed one place to record sales, keep stock in check and understand costs across locations.',
+    approach:
+      'An operations dashboard with role-based access for admins, managers and staff, so each branch records what it needs while owners see the whole picture.',
+    built: [
+      'Sales recording across branches',
+      'Ingredient stock with reorder alerts',
+      'Recipe costing and expenses',
+      'Daily reports and announcements',
+      'Role-based access for admins, managers and staff',
+    ],
+  },
+];
+
+export function getCaseStudy(slug: string): { study: CaseStudy; item: PortfolioItem } | null {
+  const study = CASE_STUDIES.find((c) => c.slug === slug);
+  if (!study) return null;
+  const item = PORTFOLIO_ITEMS.find((p) => p.id === study.id);
+  if (!item) return null;
+  return { study, item };
+}
+
+export function caseStudySlugs(): string[] {
+  return CASE_STUDIES.map((c) => c.slug);
+}
+
+export function caseStudyIdSet(): Set<string> {
+  return new Set(CASE_STUDIES.map((c) => c.id));
+}
