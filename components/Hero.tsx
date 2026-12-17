@@ -62,21 +62,43 @@ export default function Hero({ hero }: { hero: HeroContent }) {
           </dl>
         </div>
 
-        {/* Real work instead of decoration */}
-        <motion.figure style={{ y: yVisual }} className="relative mx-auto w-full max-w-[520px] lg:max-w-[460px]">
-          <div className="-mx-5 overflow-hidden rounded-2xl border border-white/10 shadow-[0_40px_100px_-30px_rgba(0,0,0,0.9)] sm:mx-0">
-            <Image
-              src="/designs/gracegate-technologies-promo-flyer.webp"
-              alt="Websites & Motion Graphics promo flyer designed for GraceGate Technologies"
-              width={1600}
-              height={1600}
-              priority
-              sizes="(min-width: 1024px) 460px, 90vw"
-              className="h-auto w-full"
-            />
+        {/* Lead with real builds: a browser-framed store with a dashboard behind it. */}
+        <motion.figure style={{ y: yVisual }} className="relative mx-auto w-full max-w-[560px] lg:max-w-[520px]">
+          {/* Secondary build, peeking behind for depth */}
+          <div className="absolute -right-5 top-12 hidden w-[60%] rotate-[3deg] overflow-hidden rounded-xl border border-white/10 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)] sm:block">
+            <div className="relative aspect-[16/10] bg-ink-800">
+              <Image
+                src="/projects/skydrop-dashboard.webp"
+                alt="Operations dashboard built in Next.js"
+                fill
+                sizes="320px"
+                className="object-cover object-top"
+              />
+            </div>
           </div>
+
+          {/* Primary build: e-commerce store in a browser frame */}
+          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-ink-900 shadow-[0_40px_100px_-30px_rgba(0,0,0,0.9)]">
+            <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-3">
+              <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+              <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+              <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+              <span className="ml-3 h-5 flex-1 rounded-full bg-white/[0.06]" />
+            </div>
+            <div className="relative aspect-[16/10]">
+              <Image
+                src="/projects/gracegate-store-homepage.webp"
+                alt="E-commerce store homepage built in Next.js"
+                fill
+                priority
+                sizes="(min-width: 1024px) 520px, 90vw"
+                className="object-cover object-top"
+              />
+            </div>
+          </div>
+
           <figcaption className="mt-4 flex items-center justify-between text-sm text-white/70">
-            <span>Promo flyer · GraceGate Technologies</span>
+            <span>Recent build · e-commerce store</span>
             <a href="#work" className="text-white/70 underline-offset-4 hover:text-white hover:underline">
               See more work
             </a>
