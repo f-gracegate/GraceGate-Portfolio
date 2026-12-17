@@ -867,3 +867,31 @@ export const ECOMMERCE_BREAKDOWN = {
   ],
   note: 'A proposed allocation of the development fee, not a supplier-cost estimate. Third-party subscriptions and renewals (domain, hosting, payment-provider fees) are separate unless stated.',
 } as const;
+
+/** Scope-based e-commerce packages, shown as their own block in the pricing section. */
+export const ECOMMERCE_TIERS = {
+  heading: 'E-commerce stores',
+  subtitle: 'Online shops with real payments, built to the scope your business needs.',
+  packages: [
+    {
+      name: 'Starter Boutique',
+      price: 'GHS 2,500',
+      popular: false,
+      features: ['Premium website', 'Product catalogue', 'WhatsApp ordering', 'Contact & social integration'],
+    },
+    {
+      name: 'Professional E-commerce',
+      price: 'GHS 5,500',
+      popular: true,
+      features: ['Shopping cart & checkout', 'Mobile Money & card payments', 'Product management', 'Order dashboard', 'Basic inventory'],
+    },
+    {
+      name: 'Premium E-commerce',
+      price: 'GHS 8,000–10,000',
+      popular: false,
+      features: ['Everything in Professional', 'Advanced inventory', 'Customer accounts', 'Analytics & promotions', 'Enhanced management'],
+    },
+  ],
+  payment: 'Typical payment: 60% to begin, 40% on completion.',
+  note: 'Proposed freelance pricing tiers, not fixed industry tariffs. Published Ghanaian pricing guides generally place online stores with payment functionality around GHS 7,000–12,000 and above; simpler builds can cost less.',
+} as const;

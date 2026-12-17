@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUpRight, ChevronDown } from 'lucide-react';
+import { ArrowUpRight, Check, ChevronDown } from 'lucide-react';
 import type { PricingContent } from '@/lib/siteContentShared';
-import { ECOMMERCE_BREAKDOWN } from '@/lib/data';
+import { ECOMMERCE_BREAKDOWN, ECOMMERCE_TIERS } from '@/lib/data';
 import { useContact } from './Providers';
 import { EASE, SectionHeading } from './ui/motion';
 
@@ -15,6 +15,9 @@ export default function Pricing({ pricing }: { pricing: PricingContent }) {
   const [showBreakdown, setShowBreakdown] = useState(false);
   const card = cards.find((c) => c.id === tab) ?? cards[0];
   if (!card) return null;
+  // E-commerce has its own dedicated block below the table, so keep it out of
+  // the client-type table on the Websites tab.
+  const tablePackages = card.id === 'websites' ? card.packages.filter((p) => !/e-commerce/i.test(p.name)) : card.packages;
 
   return (
     <section id="pricing" className="relative scroll-mt-24 py-20 sm:py-28">
@@ -70,7 +73,7 @@ export default function Pricing({ pricing }: { pricing: PricingContent }) {
                   </tr>
                 </thead>
                 <tbody>
-                  {card.packages.map((p) => (
+                  {tablePackages.map((p) => (
                     <tr key={p.name} className="border-b border-white/[0.06] last:border-0 transition-colors hover:bg-white/[0.02]">
                       <th scope="row" className="px-6 py-5 font-normal">
                         <span className="block font-display text-lg font-semibold text-white">{p.name}</span>
@@ -94,7 +97,7 @@ export default function Pricing({ pricing }: { pricing: PricingContent }) {
 
             {/* Phones: one card per package */}
             <ul className="space-y-3 md:hidden">
-              {card.packages.map((p) => (
+              {tablePackages.map((p) => (
                 <li key={p.name} className="rounded-2xl border border-white/[0.08] p-5">
                   <p className="font-display text-lg font-semibold text-white">{p.name}</p>
                   <p className="mt-0.5 text-sm text-white/70">{p.detail}</p>
@@ -127,6 +130,52 @@ export default function Pricing({ pricing }: { pricing: PricingContent }) {
                 </div>
               ))}
             </div>
+
+            {card.id === 'websites' && (
+              <div className="mt-10">
+                <h3 className="font-display text-xl font-semibold text-white sm:text-2xl">{ECOMMERCE_TIERS.heading}</h3>
+                <p className="mt-1 max-w-xl text-sm text-white/65">{ECOMMERCE_TIERS.subtitle}</p>
+                <div className="mt-6 grid gap-5 sm:grid-cols-3">
+                  {ECOMMERCE_TIERS.packages.map((pkg) => (
+                    <div
+                      key={pkg.name}
+                      className={`relative flex flex-col rounded-3xl border p-6 ${
+                        pkg.popular ? 'border-brand-500/60 bg-brand-500/[0.06]' : 'border-white/[0.08]'
+                      }`}
+                    >
+                      {pkg.popular && (
+                        <span className="absolute -top-3 left-6 rounded-full bg-gradient-to-r from-brand-500 to-brand-700 px-3 py-1 text-[11px] font-semibold text-white">
+                          Most popular
+                        </span>
+                      )}
+                      <h4 className="font-display text-lg font-semibold text-white">{pkg.name}</h4>
+                      <p className="mt-2 font-display text-2xl font-semibold tabular-nums text-white">{pkg.price}</p>
+                      <ul className="mt-4 flex-1 space-y-2.5 text-sm text-white/72">
+                        {pkg.features.map((f) => (
+                          <li key={f} className="flex gap-2.5">
+                            <Check size={16} className="mt-0.5 shrink-0 text-brand-300" aria-hidden />
+                            <span>{f}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <button
+                        onClick={() => openContact(card.service)}
+                        className={`mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-colors ${
+                          pkg.popular
+                            ? 'bg-brand-600 text-white hover:bg-brand-500'
+                            : 'border border-white/15 text-white hover:bg-white/[0.06]'
+                        }`}
+                      >
+                        Get a quote
+                        <ArrowUpRight size={15} />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+                <p className="mt-5 text-sm text-white/65">{ECOMMERCE_TIERS.payment}</p>
+                <p className="mt-2 max-w-3xl text-xs leading-relaxed text-white/60">{ECOMMERCE_TIERS.note}</p>
+              </div>
+            )}
 
             {card.id === 'websites' && (
               <div className="mt-5 overflow-hidden rounded-3xl border border-white/[0.08]">
