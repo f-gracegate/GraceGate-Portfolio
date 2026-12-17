@@ -30,13 +30,14 @@ export const CONTACT = {
   timezone: 'Remote (GMT)',
 };
 
+// Order follows the page flow so the scroll-spy highlight moves in sequence.
 export const NAV_LINKS = [
-  { id: 'about', label: 'About' },
-  { id: 'services', label: 'Services' },
   { id: 'work', label: 'Work' },
+  { id: 'services', label: 'Services' },
+  { id: 'about', label: 'About' },
   { id: 'pricing', label: 'Pricing' },
-  { id: 'experience', label: 'Experience' },
   { id: 'process', label: 'Process' },
+  { id: 'experience', label: 'Experience' },
 ];
 
 export const PROCESS_STEPS = [

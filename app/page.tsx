@@ -29,20 +29,21 @@ export default async function Home() {
       <Navbar />
       <main id="main-content" tabIndex={-1} className="relative scroll-mt-24 outline-none">
         <Hero hero={content.hero} />
+        {/* Lead with proof: the work showcase and gallery come first. */}
         <DeckShowcase />
+        <Work allItems={items} />
         <ToolMarquee />
-        <About about={content.about} portfolioCount={items.length} />
-        <FactCards />
         <Services services={content.services} />
         <Capabilities />
-        <Work allItems={items} />
+        <About about={content.about} portfolioCount={items.length} />
+        <FactCards />
         <Pricing pricing={content.pricing} />
+        <Process />
+        <WhyChoose />
         <Experience experience={content.experience} />
         {content.testimonials.visible && content.testimonials.items.length > 0 && (
           <Testimonials items={content.testimonials.items} />
         )}
-        <Process />
-        <WhyChoose />
         <CTA />
       </main>
       <Footer />
