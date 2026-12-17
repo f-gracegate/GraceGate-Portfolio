@@ -3,6 +3,7 @@ import {
   type ServiceItem,
   type MetricItem,
   type WhyChooseItem,
+  type FaqItem,
   type CapabilityGroup,
   type ProjectItem,
   type DesignItem,
@@ -944,3 +945,42 @@ export function getCaseStudy(slug: string): { study: CaseStudy; item: PortfolioI
 export function caseStudySlugs(): string[] {
   return CASE_STUDIES.map((c) => c.slug);
 }
+
+/**
+ * Frequently asked questions shown on the homepage and emitted as FAQPage
+ * structured data. Plain policy statements — edit freely to match how you work.
+ */
+export const FAQ_DATA: FaqItem[] = [
+  {
+    q: 'What services do you offer?',
+    a: 'Design, websites and web apps, mobile apps, flyers and branding, motion graphics, and cybersecurity such as vulnerability assessments and security hardening — often handled end to end by one person, so design, build and security stay joined up.',
+  },
+  {
+    q: 'How long does a project take?',
+    a: 'It depends on scope. A flyer or logo is usually a few days, a standard website one to three weeks, and a larger web or mobile app with a dashboard several weeks. You get a specific timeline with your quote before we start.',
+  },
+  {
+    q: 'How much will my project cost?',
+    a: 'It depends on what you need. There are indicative packages in the pricing section above, and every project gets a fixed quote after a short chat so there are no surprises.',
+  },
+  {
+    q: 'How do payments work?',
+    a: 'Typically 60% to begin and the remaining 40% on completion. For larger builds we can split the work into milestones with a payment at each stage.',
+  },
+  {
+    q: 'How many revisions are included?',
+    a: 'Two to three rounds of revisions are included so we can refine the work until it feels right. Anything beyond that is easy to arrange.',
+  },
+  {
+    q: 'Do you offer support after launch?',
+    a: 'Yes. I can handle updates, maintenance and security checks after launch, either as needed or on a simple ongoing arrangement.',
+  },
+  {
+    q: 'Who owns the final files and code?',
+    a: 'You do. Once the project is paid in full, the final designs, source files and code are yours to keep.',
+  },
+  {
+    q: 'How do we get started?',
+    a: 'Tell me about your project through the contact form or on WhatsApp. I reply within one business day with a plan and a quote.',
+  },
+];
