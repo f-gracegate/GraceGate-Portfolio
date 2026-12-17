@@ -109,9 +109,9 @@ export async function POST(req: Request) {
         serviceLine,
       )} and I&rsquo;ll get back to you within one business day.</p>
       <p style="margin:0 0 14px">If it&rsquo;s urgent, you can also reach me on WhatsApp or by phone from the site.</p>
-      <p style="margin:0">Talk soon,<br/>Francis Amoako &mdash; GraceGate</p>
+      <p style="margin:0">Talk soon,<br/>GraceGate</p>
     </div>`,
-        text: `Hi ${name},\n\nThanks for reaching out to GraceGate. I've received your message${serviceLine} and I'll get back to you within one business day.\n\nIf it's urgent, you can also reach me on WhatsApp or by phone from the site.\n\nTalk soon,\nFrancis Amoako — GraceGate`,
+        text: `Hi ${name},\n\nThanks for reaching out to GraceGate. I've received your message${serviceLine} and I'll get back to you within one business day.\n\nIf it's urgent, you can also reach me on WhatsApp or by phone from the site.\n\nTalk soon,\nGraceGate`,
       });
       if (confirmError) console.error('Autoresponder skipped:', confirmError);
     } catch (confirmErr) {
