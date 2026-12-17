@@ -2,7 +2,7 @@
 
 import { motion } from 'motion/react';
 import { Cloud, Code2, Database, Palette, ShieldCheck, type LucideIcon } from 'lucide-react';
-import { CAPABILITIES } from '@/lib/data';
+import { CAPABILITIES, TRUSTED_BRANDS } from '@/lib/data';
 import { EASE, SectionHeading, SpotlightCard } from './ui/motion';
 
 const ICONS: Record<string, LucideIcon> = { Palette, Code2, Database, ShieldCheck, Cloud };
@@ -52,6 +52,28 @@ export default function Capabilities() {
               </motion.div>
             );
           })}
+        </div>
+
+        {/* Tools & platforms (formerly a standalone marquee) */}
+        <div className="mt-14">
+          <p className="mb-5 text-center text-xs font-medium uppercase tracking-wider text-white/60">Tools &amp; platforms</p>
+          <p className="sr-only">Tools and platforms: {TRUSTED_BRANDS.join(', ')}</p>
+          <div
+            className="group flex overflow-hidden rounded-2xl border border-white/[0.06] bg-ink-900/40 py-5 [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]"
+            aria-hidden
+          >
+            <div className="flex shrink-0 animate-marquee items-center gap-14 pr-14 group-hover:[animation-play-state:paused]">
+              {[...TRUSTED_BRANDS, ...TRUSTED_BRANDS].map((b, i) => (
+                <span
+                  key={i}
+                  className="flex items-center gap-14 whitespace-nowrap font-display text-lg font-medium tracking-tight text-white/65 transition-colors hover:text-white sm:text-xl"
+                >
+                  {b}
+                  <span className="h-1 w-1 rounded-full bg-white/20" />
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
