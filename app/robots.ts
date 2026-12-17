@@ -13,6 +13,7 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: `${SITE}/sitemap.xml`,
-    host: SITE,
+    // The host directive expects a bare domain, not a URL with a scheme.
+    host: new URL(SITE).host,
   };
 }

@@ -78,7 +78,7 @@ export default function Pricing({ pricing }: { pricing: PricingContent }) {
                         <td
                           key={i}
                           className={`px-6 py-5 text-right font-display text-lg font-semibold tabular-nums ${
-                            i === 2 ? 'text-brand-300' : 'text-white'
+                            i === tiers.length - 1 ? 'text-brand-300' : 'text-white'
                           } ${price === 'Quote' ? 'text-base font-medium text-brand-300' : ''}`}
                         >
                           {price}
@@ -100,8 +100,8 @@ export default function Pricing({ pricing }: { pricing: PricingContent }) {
                     {tiers.map((t, i) => (
                       <div key={t} className="flex items-baseline justify-between">
                         <dt className="text-white/65">{t}</dt>
-                        <dd className={`font-display font-semibold tabular-nums ${i === 2 ? 'text-brand-300' : 'text-white'}`}>
-                          {p.prices[i]}
+                        <dd className={`font-display font-semibold tabular-nums ${i === tiers.length - 1 ? 'text-brand-300' : 'text-white'}`}>
+                          {p.prices[i] ?? '—'}
                         </dd>
                       </div>
                     ))}

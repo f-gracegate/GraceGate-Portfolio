@@ -29,12 +29,11 @@ export interface ServiceRequest {
  * Saves a service request submission.
  * Falls back to localStorage if Supabase is not configured yet.
  */
-export async function saveServiceRequest(request: ServiceRequest): Promise<{ success: boolean; data?: any; error?: string; isLocalFallback: boolean }> {
-  const payload = {
-    ...request,
-    id: request.id || Math.random().toString(36).substring(2, 11),
-    created_at: new Date().toISOString(),
-  };
+export async function saveServiceRequest(request: ServiceRequest): Promise<{ success: boolean; data?: ServiceRequest; error?: string; isLocalFallback: boolean }> {
+  // The id column has no database default, so we generate one; created_at is
+  // left to the database's own default(now()) rather than trusting the client clock.
+  const id = request.id || (globalThis.crypto?.randomUUID?.() ?? Math.random().toString(36).substring(2, 11));
+  const record: ServiceRequest = { ...request, id };
 
   const supabase = await getSupabase();
   if (supabase) {
@@ -42,35 +41,35 @@ export async function saveServiceRequest(request: ServiceRequest): Promise<{ suc
       // Insert only: visitors are not allowed to read submissions back.
       const { error } = await supabase
         .from('service_requests')
-        .insert([payload]);
+        .insert([record]);
 
       if (error) {
         console.error('Supabase save failed:', error);
-        return { 
-          success: false, 
-          error: 'There was an error submitting your request. Please try again later.', 
-          isLocalFallback: false 
+        return {
+          success: false,
+          error: 'There was an error submitting your request. Please try again later.',
+          isLocalFallback: false
         };
       }
 
-      return { success: true, data: payload, isLocalFallback: false };
-    } catch (err: any) {
+      return { success: true, data: record, isLocalFallback: false };
+    } catch (err: unknown) {
       console.error('Unhandled Supabase error:', err);
-      return { 
-          success: false, 
-          error: 'There was an error submitting your request. Please try again later.', 
-          isLocalFallback: false 
+      return {
+          success: false,
+          error: 'There was an error submitting your request. Please try again later.',
+          isLocalFallback: false
       };
     }
   } else {
-    // Elegant local fallback
-    addRequestToLocalStorage(payload);
-    return { success: true, data: payload, isLocalFallback: true };
+    // Local fallback: keep a client timestamp here only, for display.
+    addRequestToLocalStorage({ ...record, created_at: new Date().toISOString() });
+    return { success: true, data: record, isLocalFallback: true };
   }
 }
 
 // Helper methods for localStorage
-function addRequestToLocalStorage(request: any) {
+function addRequestToLocalStorage(request: ServiceRequest) {
   try {
     const existing = localStorage.getItem('gracegate_service_requests');
     const requests = existing ? JSON.parse(existing) : [];
