@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
@@ -14,6 +14,8 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
+  // True once the scroll observer has reported at least one section.
+  const observed = useRef(false);
 
   useMotionValueEvent(scrollY, 'change', (y) => {
     const prev = scrollY.getPrevious() ?? 0;
@@ -22,15 +24,21 @@ export default function Navbar() {
   });
 
   // Highlight the nav item of the section currently in view. The hero ('top')
-  // is watched too so that scrolling back up clears the active state.
+  // is watched too so that scrolling back up clears the active state. When
+  // several sections cross the band in one callback we pick the most visible
+  // one rather than whichever came last in the list.
   useEffect(() => {
     const ids = ['top', ...NAV_LINKS.map((l) => l.id)];
     const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver(
       (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(e.target.id === 'top' ? '' : e.target.id);
-        });
+        const best = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (best) {
+          observed.current = true;
+          setActive(best.target.id === 'top' ? '' : best.target.id);
+        }
       },
       { rootMargin: '-45% 0px -50% 0px' },
     );
@@ -39,8 +47,11 @@ export default function Navbar() {
   }, []);
 
   // Keep the URL in step with the section in view, without scroll jumps or
-  // flooding the browser history (replaceState, not a new entry).
+  // flooding the browser history (replaceState, not a new entry). We act only
+  // once the observer has reported, so an incoming deep link like /#work isn't
+  // wiped on first mount before the user has scrolled.
   useEffect(() => {
+    if (!observed.current) return;
     const currentHash = window.location.hash;
     if (active) {
       if (currentHash !== `#${active}`) history.replaceState(null, '', `#${active}`);

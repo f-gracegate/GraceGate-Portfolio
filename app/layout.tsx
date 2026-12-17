@@ -17,7 +17,7 @@ const montserrat = Montserrat({ subsets: ['latin'], variable: '--font-montserrat
 const jetbrains = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains', display: 'swap', preload: false });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://gracegateportfolio.vercel.app'),
   title: {
     default: 'GraceGate — Francis Amoako · Design, Development, Motion & Cybersecurity',
     template: '%s · GraceGate',

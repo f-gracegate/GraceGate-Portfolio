@@ -94,7 +94,13 @@ export default function Dashboard({ supabase }: { supabase: SupabaseClient }) {
     const cols = tab === 'requests'
       ? ['created_at', 'status', 'name', 'email', 'service_type', 'budget', 'timeline', 'message']
       : ['created_at', 'status', 'name', 'email', 'message'];
-    const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const esc = (v: unknown) => {
+      let s = String(v ?? '');
+      // Neutralize CSV formula injection: a leading =,+,-,@ (or tab/CR) makes
+      // Excel/Sheets execute the cell. Prefix with a single quote so it's text.
+      if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+      return `"${s.replace(/"/g, '""')}"`;
+    };
     const csv = [cols.join(','), ...visible.map((r) => cols.map((c) => esc(r[c as keyof Submission])).join(','))].join('\n');
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
     const a = document.createElement('a');
