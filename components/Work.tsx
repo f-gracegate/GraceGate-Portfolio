@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Code, Maximize2, Play, X } from 'lucide-react';
@@ -15,24 +15,39 @@ const FILTERS: Filter[] = ['All', ...PORTFOLIO_CATEGORIES];
 
 const DESIGN_CATEGORIES = new Set(['Flyers', 'Logos & Branding', 'Motion Graphics']);
 
-/** Muted, looping preview; React doesn't render `muted` on the server, which can block autoplay. */
+/**
+ * Muted, looping preview that plays only while it is on screen. Autoplaying
+ * every card at once is costly on CPU, battery and mobile data, so we start
+ * playback when the card scrolls into view and pause it when it leaves.
+ */
 function PreviewVideo({ item, className }: { item: PortfolioItem; className: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    video.muted = true; // React doesn't set `muted` server-side; autoplay needs it.
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) video.play().catch(() => {});
+        else video.pause();
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(video);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <video
+      ref={ref}
       src={item.video}
       poster={item.src}
-      autoPlay
       muted
       loop
       playsInline
       preload="metadata"
       aria-label={`${item.title} for ${item.client}`}
-      ref={(el) => {
-        if (el && !el.muted) {
-          el.muted = true;
-          el.play().catch(() => {});
-        }
-      }}
       className={className}
     />
   );
