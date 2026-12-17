@@ -58,6 +58,7 @@ function Card({
   t,
   zoom,
   s,
+  ready,
 }: {
   card: DeckCard;
   i: number;
@@ -65,6 +66,7 @@ function Card({
   t: MotionValue<number>;
   zoom: MotionValue<number>;
   s: number;
+  ready: boolean;
 }) {
   // Deck pose: cards overlap side by side, turned away from the viewer.
   const deckX = (i - (n - 1) / 2) * 34;
@@ -98,13 +100,15 @@ function Card({
         background: card.fit ? '#fff' : '#111',
       }}
     >
-      <Image
-        src={card.src}
-        alt={card.alt}
-        fill
-        sizes="300px"
-        className={card.fit ? 'object-contain p-3' : 'object-cover object-top'}
-      />
+      {ready && (
+        <Image
+          src={card.src}
+          alt={card.alt}
+          fill
+          sizes="300px"
+          className={card.fit ? 'object-contain p-3' : 'object-cover object-top'}
+        />
+      )}
     </motion.div>
   );
 }
@@ -113,6 +117,26 @@ export default function DeckShowcase() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const scale = useDeckScale();
+
+  // The deck sits a full screen below the hero, so its images aren't needed on
+  // first paint. Only mount them once the section is approached, which keeps the
+  // initial load light without affecting the hero.
+  const [cardsReady, setCardsReady] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setCardsReady(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '0px 0px -80px 0px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
   const p = useSpring(scrollYProgress, { stiffness: 120, damping: 28, mass: 0.4 });
 
@@ -156,7 +180,7 @@ export default function DeckShowcase() {
         >
           <div className="absolute inset-0 [transform-style:preserve-3d]">
             {CARDS.map((c, i) => (
-              <Card key={c.src} card={c} i={i} n={CARDS.length} t={t} zoom={zoom} s={scale} />
+              <Card key={c.src} card={c} i={i} n={CARDS.length} t={t} zoom={zoom} s={scale} ready={cardsReady} />
             ))}
           </div>
         </motion.div>
