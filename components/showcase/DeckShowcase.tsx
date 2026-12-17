@@ -85,7 +85,7 @@ function Card({
 
   return (
     <motion.div
-      className="absolute left-1/2 top-1/2 overflow-hidden rounded-xl shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] ring-1 ring-white/10"
+      className="absolute left-1/2 top-1/2 overflow-hidden rounded-xl shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] ring-1 ring-contrast/10"
       style={{
         width: card.w * s,
         height: card.h * s,
@@ -159,14 +159,14 @@ export default function DeckShowcase() {
   const introOpacity = useTransform(p, [0, 0.12], [1, 0]);
 
   return (
-    <section ref={ref} aria-label="Work showcase" className="relative h-[210vh] bg-ink-950">
+    <section ref={ref} aria-label="Work showcase" className="relative h-[210vh] bg-bg">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <div aria-hidden className="absolute left-1/2 top-1/2 h-[60vmin] w-[60vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-700/20 blur-[120px]" />
 
         {/* Intro caption */}
         <motion.p
           style={{ opacity: introOpacity }}
-          className="absolute inset-x-0 top-[14%] z-10 text-center text-sm text-white/70"
+          className="absolute inset-x-0 top-[14%] z-10 text-center text-sm text-fg/70"
         >
           A few things I&apos;ve made
         </motion.p>
@@ -190,26 +190,26 @@ export default function DeckShowcase() {
           style={{ opacity: textOpacity, y: textY }}
           className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center px-6 text-center"
         >
-          <h2 className="max-w-4xl font-display text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl">
+          <h2 className="max-w-4xl font-display text-4xl font-semibold leading-[1.05] tracking-tight text-fg sm:text-6xl lg:text-7xl">
             Security, software <span className="text-shimmer">&amp; design.</span>
           </h2>
-          <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-white/70 sm:text-base">
+          <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-fg/70 sm:text-base">
             One studio for the whole job: designing how it looks, building what you need and testing that it&apos;s
             secure.
           </p>
           <a
             href="#work"
-            className="pointer-events-auto mt-8 inline-flex items-center gap-2 rounded-full border border-brand-400/60 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-500/20"
+            className="pointer-events-auto mt-8 inline-flex items-center gap-2 rounded-full border border-brand-400/60 px-6 py-3 text-sm font-semibold text-fg transition-colors hover:bg-brand-500/20"
           >
             See the work <ArrowDown size={15} />
           </a>
 
           {/* Ruler that draws itself in */}
           <div className="relative mt-16 w-[min(900px,88vw)]">
-            <motion.div style={{ scaleX: ruler }} className="h-px origin-center bg-white/25" />
+            <motion.div style={{ scaleX: ruler }} className="h-px origin-center bg-contrast/25" />
             <motion.div style={{ scaleX: ruler }} className="absolute inset-x-0 top-0 flex origin-center justify-between">
               {Array.from({ length: 9 }).map((_, i) => (
-                <span key={i} className={`-mt-2 block w-px bg-white/30 ${i % 2 ? 'h-2' : 'h-4'}`} />
+                <span key={i} className={`-mt-2 block w-px bg-contrast/30 ${i % 2 ? 'h-2' : 'h-4'}`} />
               ))}
             </motion.div>
             <motion.span style={{ opacity: ruler }} className="absolute -left-1 -top-[3px] h-[7px] w-[7px] rounded-full bg-brand-400 shadow-[0_0_10px_#a970ff]" />

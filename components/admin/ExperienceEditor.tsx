@@ -7,8 +7,8 @@ import { AddButton, Block, SaveBar, StringList, Text, useSection } from './conte
 export default function ExperienceEditor({ supabase }: { supabase: SupabaseClient }) {
   const { data, setData, loading, error, saving, saved, dirty, save, reset } = useSection<ExperienceContent>(supabase, 'experience');
 
-  if (loading) return <p className="text-sm text-white/70">Loading…</p>;
-  if (!data) return <p className="text-sm text-white/70">No data to edit.</p>;
+  if (loading) return <p className="text-sm text-fg/70">Loading…</p>;
+  if (!data) return <p className="text-sm text-fg/70">No data to edit.</p>;
 
   const jobs = data.jobs ?? [];
   const certs = data.certifications ?? [];
@@ -30,11 +30,11 @@ export default function ExperienceEditor({ supabase }: { supabase: SupabaseClien
   return (
     <div>
       <h1 className="font-display text-2xl font-semibold sm:text-3xl">Experience</h1>
-      <p className="mt-1 text-sm text-white/72">Work history, certifications, education and activities.</p>
+      <p className="mt-1 text-sm text-fg/72">Work history, certifications, education and activities.</p>
 
       {/* Work history */}
       <div className="mt-8 flex items-center justify-between gap-3">
-        <h2 className="font-display text-lg font-semibold text-white">Work history</h2>
+        <h2 className="font-display text-lg font-semibold text-fg">Work history</h2>
         <AddButton onClick={() => setJobs([...jobs, { role: '', org: '', period: '', points: [] }])}>Add role</AddButton>
       </div>
       <div className="mt-4 space-y-3">
@@ -60,7 +60,7 @@ export default function ExperienceEditor({ supabase }: { supabase: SupabaseClien
 
       {/* Certifications */}
       <div className="mt-10 flex items-center justify-between gap-3">
-        <h2 className="font-display text-lg font-semibold text-white">Certifications</h2>
+        <h2 className="font-display text-lg font-semibold text-fg">Certifications</h2>
         <AddButton onClick={() => setCerts([...certs, { title: '', issuer: '', year: '', detail: '' }])}>Add certification</AddButton>
       </div>
       <div className="mt-4 space-y-3">
@@ -77,8 +77,8 @@ export default function ExperienceEditor({ supabase }: { supabase: SupabaseClien
       </div>
 
       {/* Education */}
-      <h2 className="mt-10 font-display text-lg font-semibold text-white">Education</h2>
-      <div className="mt-4 rounded-2xl border border-white/[0.08] bg-ink-900 p-4 sm:p-5">
+      <h2 className="mt-10 font-display text-lg font-semibold text-fg">Education</h2>
+      <div className="mt-4 rounded-2xl border border-contrast/[0.08] bg-surface p-4 sm:p-5">
         <div className="space-y-3">
           <Text label="Degree" value={education.degree} onChange={(v) => setData({ ...data, education: { ...education, degree: v } })} />
           <div className="grid gap-3 sm:grid-cols-[1fr_auto]">
@@ -89,8 +89,8 @@ export default function ExperienceEditor({ supabase }: { supabase: SupabaseClien
       </div>
 
       {/* Activities */}
-      <h2 className="mt-10 font-display text-lg font-semibold text-white">Activities</h2>
-      <div className="mt-4 rounded-2xl border border-white/[0.08] bg-ink-900 p-4 sm:p-5">
+      <h2 className="mt-10 font-display text-lg font-semibold text-fg">Activities</h2>
+      <div className="mt-4 rounded-2xl border border-contrast/[0.08] bg-surface p-4 sm:p-5">
         <StringList label="Activities" items={activities} onChange={(v) => setData({ ...data, activities: v })} placeholder="Programme or event" addLabel="Add activity" />
       </div>
 

@@ -15,7 +15,7 @@ export default function Process() {
 
   return (
     <section id="process" className="relative scroll-mt-24 py-20 sm:py-28">
-      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-contrast/10 to-transparent" />
       <div className="container-x">
         {/* Why work with me */}
         <SectionHeading
@@ -31,13 +31,13 @@ export default function Process() {
             const Icon = ICONS[iconName] ?? CheckCircle;
             return (
               <Reveal key={title} delay={(i % 3) * 0.08}>
-                <div className="flex h-full gap-4 rounded-3xl border border-white/[0.07] bg-ink-900/60 p-6 transition-colors duration-500 hover:border-brand-500/30">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-500/10 text-brand-300 ring-1 ring-inset ring-brand-400/20">
+                <div className="flex h-full gap-4 rounded-3xl border border-contrast/[0.07] bg-surface/60 p-6 transition-colors duration-500 hover:border-brand-500/30">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-500/10 text-accent-weak ring-1 ring-inset ring-brand-400/20">
                     <Icon size={19} strokeWidth={1.7} />
                   </span>
                   <div>
-                    <h3 className="font-display text-base font-semibold leading-snug text-white">{title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-white/70">{description}</p>
+                    <h3 className="font-display text-base font-semibold leading-snug text-fg">{title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-fg/70">{description}</p>
                   </div>
                 </div>
               </Reveal>
@@ -58,7 +58,7 @@ export default function Process() {
           </div>
 
           <div ref={ref} className="relative pl-10 sm:pl-14">
-            <div aria-hidden className="absolute bottom-2 left-[11px] top-2 w-px bg-white/[0.08] sm:left-[15px]" />
+            <div aria-hidden className="absolute bottom-2 left-[11px] top-2 w-px bg-contrast/[0.08] sm:left-[15px]" />
             <motion.div
               aria-hidden
               style={{ scaleY }}
@@ -79,16 +79,16 @@ export default function Process() {
                     whileInView={{ scale: 1 }}
                     viewport={{ once: true, margin: '-100px' }}
                     transition={{ type: 'spring', stiffness: 260, damping: 18, delay: 0.2 }}
-                    className="absolute -left-10 top-7 grid h-6 w-6 place-items-center rounded-full border border-brand-400/50 bg-ink-950 sm:-left-14 sm:h-8 sm:w-8"
+                    className="absolute -left-10 top-7 grid h-6 w-6 place-items-center rounded-full border border-brand-400/50 bg-bg sm:-left-14 sm:h-8 sm:w-8"
                   >
                     <span className="h-2 w-2 rounded-full bg-brand-400 shadow-[0_0_10px_#a970ff]" />
                   </motion.span>
-                  <div className="group rounded-3xl border border-white/[0.07] bg-ink-900/60 p-7 transition-all duration-500 hover:-translate-y-1 hover:border-brand-500/30 hover:bg-ink-800/60">
+                  <div className="group rounded-3xl border border-contrast/[0.07] bg-surface/60 p-7 transition-all duration-500 hover:-translate-y-1 hover:border-brand-500/30 hover:bg-surface-2/60">
                     <div className="flex items-baseline gap-4">
-                      <span className="font-mono text-sm text-brand-400">{s.step}</span>
-                      <h3 className="font-display text-2xl font-semibold text-white">{s.title}</h3>
+                      <span className="font-mono text-sm text-accent">{s.step}</span>
+                      <h3 className="font-display text-2xl font-semibold text-fg">{s.title}</h3>
                     </div>
-                    <p className="mt-3 text-[15px] leading-relaxed text-white/65">{s.description}</p>
+                    <p className="mt-3 text-[15px] leading-relaxed text-fg/65">{s.description}</p>
                   </div>
                 </motion.li>
               ))}

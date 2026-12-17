@@ -7,8 +7,8 @@ import { AddButton, Area, Block, SaveBar, Text, fieldCls, labelCls, useSection }
 export default function TestimonialsEditor({ supabase }: { supabase: SupabaseClient }) {
   const { data, setData, loading, error, saving, saved, dirty, save, reset } = useSection<TestimonialsContent>(supabase, 'testimonials');
 
-  if (loading) return <p className="text-sm text-white/70">Loading…</p>;
-  if (!data) return <p className="text-sm text-white/70">No data to edit.</p>;
+  if (loading) return <p className="text-sm text-fg/70">Loading…</p>;
+  if (!data) return <p className="text-sm text-fg/70">No data to edit.</p>;
 
   const items = data.items ?? [];
   const setItems = (next: TestimonialItem[]) => setData({ ...data, items: next });
@@ -26,14 +26,14 @@ export default function TestimonialsEditor({ supabase }: { supabase: SupabaseCli
   return (
     <div>
       <h1 className="font-display text-2xl font-semibold sm:text-3xl">Testimonials</h1>
-      <p className="mt-1 text-sm text-white/72">Quotes from people you&rsquo;ve worked with. Add only real ones.</p>
+      <p className="mt-1 text-sm text-fg/72">Quotes from people you&rsquo;ve worked with. Add only real ones.</p>
 
-      <div className="mt-5 rounded-2xl border border-white/[0.08] bg-ink-900 p-4 sm:p-5">
-        <label className="flex items-center gap-3 text-sm text-white/80">
+      <div className="mt-5 rounded-2xl border border-contrast/[0.08] bg-surface p-4 sm:p-5">
+        <label className="flex items-center gap-3 text-sm text-fg/80">
           <input type="checkbox" checked={data.visible} onChange={(e) => setData({ ...data, visible: e.target.checked })} className="h-4 w-4 accent-brand-500" />
           Show the testimonials section on the site
         </label>
-        <p className="mt-2 text-xs text-white/45">
+        <p className="mt-2 text-xs text-fg/45">
           {data.visible
             ? items.length === 0
               ? 'The section is on, but it stays hidden until you add at least one testimonial.'
@@ -43,7 +43,7 @@ export default function TestimonialsEditor({ supabase }: { supabase: SupabaseCli
       </div>
 
       <div className="mt-5 flex items-center justify-between gap-3">
-        <h2 className="font-display text-lg font-semibold text-white">{items.length} testimonial{items.length === 1 ? '' : 's'}</h2>
+        <h2 className="font-display text-lg font-semibold text-fg">{items.length} testimonial{items.length === 1 ? '' : 's'}</h2>
         <AddButton onClick={() => setItems([...items, { id: `t_${crypto.randomUUID().slice(0, 8)}`, rating: 5, text: '', author: '', role: '', initials: '' }])}>Add testimonial</AddButton>
       </div>
 
@@ -67,7 +67,7 @@ export default function TestimonialsEditor({ supabase }: { supabase: SupabaseCli
               <div>
                 <label className={labelCls}>Rating</label>
                 <select className={fieldCls} value={t.rating} onChange={(e) => update(i, { rating: Number(e.target.value) })}>
-                  {[5, 4, 3, 2, 1].map((r) => <option key={r} value={r} className="bg-ink-900">{r} star{r === 1 ? '' : 's'}</option>)}
+                  {[5, 4, 3, 2, 1].map((r) => <option key={r} value={r} className="bg-surface">{r} star{r === 1 ? '' : 's'}</option>)}
                 </select>
               </div>
               <Text label="Initials (shown in the avatar)" value={t.initials} onChange={(v) => update(i, { initials: v.toUpperCase().slice(0, 2) })} placeholder="KO" />
@@ -75,7 +75,7 @@ export default function TestimonialsEditor({ supabase }: { supabase: SupabaseCli
           </Block>
         ))}
         {items.length === 0 && (
-          <p className="rounded-2xl border border-dashed border-white/10 px-6 py-12 text-center text-sm text-white/70">No testimonials yet. Use &ldquo;Add testimonial&rdquo; to add one.</p>
+          <p className="rounded-2xl border border-dashed border-contrast/10 px-6 py-12 text-center text-sm text-fg/70">No testimonials yet. Use &ldquo;Add testimonial&rdquo; to add one.</p>
         )}
       </div>
 

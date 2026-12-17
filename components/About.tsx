@@ -23,13 +23,13 @@ export default function About({ about, portfolioCount }: { about: AboutContent; 
               const Icon = ICONS[iconName] ?? ShieldCheck;
               return (
               <Reveal key={title} delay={0.1 + i * 0.08}>
-                <div className="flex items-center gap-4 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4 transition-colors hover:border-brand-500/30 hover:bg-brand-500/[0.04]">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-500/25 to-brand-800/25 text-brand-300 ring-1 ring-inset ring-brand-400/20">
+                <div className="flex items-center gap-4 rounded-2xl border border-contrast/[0.06] bg-contrast/[0.02] p-4 transition-colors hover:border-brand-500/30 hover:bg-brand-500/[0.04]">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-500/25 to-brand-800/25 text-accent-weak ring-1 ring-inset ring-brand-400/20">
                     <Icon size={19} />
                   </span>
                   <div>
-                    <p className="font-medium text-white">{title}</p>
-                    <p className="text-sm text-white/70">{text}</p>
+                    <p className="font-medium text-fg">{title}</p>
+                    <p className="text-sm text-fg/70">{text}</p>
                   </div>
                 </div>
               </Reveal>
@@ -46,18 +46,18 @@ export default function About({ about, portfolioCount }: { about: AboutContent; 
                   <Counter
                     to={s.value}
                     suffix={s.suffix}
-                    className="block font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl"
+                    className="block font-display text-4xl font-semibold tracking-tight text-fg sm:text-5xl"
                   />
-                  <p className="mt-3 text-sm text-white/70">{s.label}</p>
+                  <p className="mt-3 text-sm text-fg/70">{s.label}</p>
                 </SpotlightCard>
               </Reveal>
             ))}
           </div>
           <Reveal delay={0.4}>
-            <div className="mt-4 flex items-center justify-between gap-4 rounded-3xl border border-white/[0.07] bg-ink-900/70 p-5 sm:p-6">
+            <div className="mt-4 flex items-center justify-between gap-4 rounded-3xl border border-contrast/[0.07] bg-surface/70 p-5 sm:p-6">
               <div>
-                <p className="text-xs text-white/70">Powered by</p>
-                <p className="mt-1 font-display text-lg font-semibold text-white">GraceGate Technologies</p>
+                <p className="text-xs text-fg/70">Powered by</p>
+                <p className="mt-1 font-display text-lg font-semibold text-fg">GraceGate Technologies</p>
               </div>
               <Image
                 src="/brand/gracegate-technologies-light.png"

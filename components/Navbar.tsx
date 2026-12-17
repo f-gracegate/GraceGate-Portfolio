@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { NAV_LINKS } from '@/lib/data';
 import { useContact } from './Providers';
+import ThemeToggle from './ThemeToggle';
 
 export default function Navbar() {
   const { openContact } = useContact();
@@ -75,7 +76,7 @@ export default function Navbar() {
         <nav
           className={`mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-4 py-2.5 transition-all duration-500 sm:px-5 ${
             scrolled
-              ? 'border border-white/[0.08] bg-ink-900/70 shadow-[0_8px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur-xl'
+              ? 'border border-contrast/[0.08] bg-surface/70 shadow-[0_8px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur-xl'
               : 'border border-transparent'
           }`}
         >
@@ -83,7 +84,7 @@ export default function Navbar() {
             <motion.span whileHover={{ rotate: -12, scale: 1.08 }} transition={{ type: 'spring', stiffness: 300 }}>
               <Image src="/brand/gracegate-mark.png" alt="" width={44} height={28} priority className="h-7 w-auto" />
             </motion.span>
-            <span className="font-display text-lg font-semibold tracking-tight text-white">GraceGate</span>
+            <span className="font-display text-lg font-semibold tracking-tight text-fg">GraceGate</span>
           </a>
 
           <ul className="isolate hidden items-center gap-1 md:flex">
@@ -92,13 +93,13 @@ export default function Navbar() {
                 <a
                   href={`#${l.id}`}
                   className={`relative block rounded-full px-4 py-2 text-sm transition-colors ${
-                    active === l.id ? 'text-white' : 'text-white/70 hover:text-white'
+                    active === l.id ? 'text-fg' : 'text-fg/70 hover:text-fg'
                   }`}
                 >
                   {active === l.id && (
                     <motion.span
                       layoutId="nav-pill"
-                      className="absolute inset-0 -z-10 rounded-full border border-white/10 bg-white/[0.06]"
+                      className="absolute inset-0 -z-10 rounded-full border border-contrast/10 bg-contrast/[0.06]"
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
                   )}
@@ -109,16 +110,17 @@ export default function Navbar() {
           </ul>
 
           <div className="flex items-center gap-2">
+              <ThemeToggle />
               <button
                 onClick={() => openContact()}
-                className="group hidden items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-ink-950 transition-colors hover:bg-white/90 sm:inline-flex"
+                className="group hidden items-center gap-1.5 rounded-full bg-fg px-5 py-2.5 text-sm font-semibold text-bg transition-colors hover:bg-fg/90 sm:inline-flex"
               >
                 <span>Start a project</span>
                 <ArrowUpRight size={16} className="relative transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </button>
             <button
               onClick={() => setMobileOpen((v) => !v)}
-              className="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-white md:hidden"
+              className="grid h-10 w-10 place-items-center rounded-full border border-contrast/10 text-fg md:hidden"
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileOpen}
             >
@@ -145,7 +147,7 @@ export default function Navbar() {
             animate={{ clipPath: 'circle(150% at 100% 0%)' }}
             exit={{ clipPath: 'circle(0% at 100% 0%)' }}
             transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
-            className="fixed inset-0 z-40 flex flex-col justify-center bg-ink-950/95 px-8 backdrop-blur-2xl md:hidden"
+            className="fixed inset-0 z-40 flex flex-col justify-center bg-bg/95 px-8 backdrop-blur-2xl md:hidden"
           >
             <ul className="space-y-2">
               {NAV_LINKS.map((l, i) => (
@@ -158,9 +160,9 @@ export default function Navbar() {
                   <a
                     href={`#${l.id}`}
                     onClick={() => setMobileOpen(false)}
-                    className="flex items-baseline gap-4 py-2 font-display text-4xl font-semibold text-white/90"
+                    className="flex items-baseline gap-4 py-2 font-display text-4xl font-semibold text-fg/90"
                   >
-                    <span className="font-mono text-xs text-brand-400">0{i + 1}</span>
+                    <span className="font-mono text-xs text-accent">0{i + 1}</span>
                     {l.label}
                   </a>
                 </motion.li>
@@ -174,7 +176,7 @@ export default function Navbar() {
                 setMobileOpen(false);
                 openContact();
               }}
-              className="mt-10 inline-flex w-fit items-center gap-2 rounded-full bg-gradient-to-r from-brand-500 to-brand-700 px-6 py-3.5 text-sm font-semibold text-white"
+              className="mt-10 inline-flex w-fit items-center gap-2 rounded-full bg-gradient-to-r from-brand-500 to-brand-700 px-6 py-3.5 text-sm font-semibold text-fg"
             >
               Start a project <ArrowUpRight size={16} />
             </motion.button>

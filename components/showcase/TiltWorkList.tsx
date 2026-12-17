@@ -49,7 +49,7 @@ function TiltItem({ item, i }: { item: Featured; i: number }) {
         />
         <motion.div
           style={{ rotateX, transformOrigin: '50% 100%' }}
-          className={`relative overflow-hidden rounded-2xl shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)] ${contain ? 'bg-white' : 'bg-ink-800'}`}
+          className={`relative overflow-hidden rounded-2xl shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)] ${contain ? 'bg-white' : 'bg-surface-2'}`}
         >
           <Image
             src={item.src}
@@ -63,8 +63,8 @@ function TiltItem({ item, i }: { item: Featured; i: number }) {
       </motion.div>
 
       <motion.div style={{ opacity: captionOpacity, x: captionX }} className="mt-10 text-center">
-        <p className="text-sm font-medium text-brand-300">{item.tag}</p>
-        <p className="mt-2 font-display text-lg font-semibold text-white sm:text-xl">{item.title}</p>
+        <p className="text-sm font-medium text-accent-weak">{item.tag}</p>
+        <p className="mt-2 font-display text-lg font-semibold text-fg sm:text-xl">{item.title}</p>
       </motion.div>
     </div>
   );
@@ -73,7 +73,7 @@ function TiltItem({ item, i }: { item: Featured; i: number }) {
 export default function TiltWorkList() {
   return (
     <section aria-label="Featured work" className="relative overflow-hidden pb-12 pt-20 sm:pt-28">
-      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-contrast/10 to-transparent" />
       <div className="container-x">
         <SectionHeading
           index="04" eyebrow="Featured"

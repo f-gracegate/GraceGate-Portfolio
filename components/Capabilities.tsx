@@ -10,7 +10,7 @@ const ICONS: Record<string, LucideIcon> = { Palette, Code2, Database, ShieldChec
 export default function Capabilities() {
   return (
     <section id="stack" className="relative scroll-mt-24 py-20 sm:py-28">
-      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-contrast/10 to-transparent" />
       <div className="container-x">
         <SectionHeading
           index="04"
@@ -33,16 +33,16 @@ export default function Capabilities() {
               >
                 <SpotlightCard className="h-full p-7">
                   <div className="flex items-center gap-3">
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-500/25 to-brand-800/25 text-brand-300 ring-1 ring-inset ring-brand-400/20">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-500/25 to-brand-800/25 text-accent-weak ring-1 ring-inset ring-brand-400/20">
                       <Icon size={20} strokeWidth={1.7} />
                     </span>
-                    <h3 className="font-display text-lg font-semibold text-white">{group.category}</h3>
+                    <h3 className="font-display text-lg font-semibold text-fg">{group.category}</h3>
                   </div>
                   <ul className="mt-6 flex flex-wrap gap-2">
                     {group.items.map((item) => (
                       <li
                         key={item}
-                        className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[13px] font-medium text-white/70"
+                        className="rounded-full border border-contrast/10 bg-contrast/[0.03] px-3 py-1.5 text-[13px] font-medium text-fg/70"
                       >
                         {item}
                       </li>
@@ -56,20 +56,20 @@ export default function Capabilities() {
 
         {/* Tools & platforms (formerly a standalone marquee) */}
         <div className="mt-14">
-          <p className="mb-5 text-center text-xs font-medium uppercase tracking-wider text-white/60">Tools &amp; platforms</p>
+          <p className="mb-5 text-center text-xs font-medium uppercase tracking-wider text-fg/60">Tools &amp; platforms</p>
           <p className="sr-only">Tools and platforms: {TRUSTED_BRANDS.join(', ')}</p>
           <div
-            className="group flex overflow-hidden rounded-2xl border border-white/[0.06] bg-ink-900/40 py-5 [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]"
+            className="group flex overflow-hidden rounded-2xl border border-contrast/[0.06] bg-surface/40 py-5 [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]"
             aria-hidden
           >
             <div className="flex shrink-0 animate-marquee items-center gap-14 pr-14 group-hover:[animation-play-state:paused]">
               {[...TRUSTED_BRANDS, ...TRUSTED_BRANDS].map((b, i) => (
                 <span
                   key={i}
-                  className="flex items-center gap-14 whitespace-nowrap font-display text-lg font-medium tracking-tight text-white/65 transition-colors hover:text-white sm:text-xl"
+                  className="flex items-center gap-14 whitespace-nowrap font-display text-lg font-medium tracking-tight text-fg/65 transition-colors hover:text-fg sm:text-xl"
                 >
                   {b}
-                  <span className="h-1 w-1 rounded-full bg-white/20" />
+                  <span className="h-1 w-1 rounded-full bg-contrast/20" />
                 </span>
               ))}
             </div>

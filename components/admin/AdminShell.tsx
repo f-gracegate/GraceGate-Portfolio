@@ -30,15 +30,15 @@ export default function AdminShell({
 
   return (
     <div className="mx-auto max-w-5xl px-4 pb-20 sm:px-6">
-      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] py-5">
+      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-contrast/[0.08] py-5">
         <div className="flex items-center gap-2.5">
           <Image src="/brand/gracegate-mark.png" alt="" width={30} height={30} />
           <span className="font-display text-lg font-semibold">GraceGate admin</span>
         </div>
-        <div className="flex items-center gap-4 text-sm text-white/72">
+        <div className="flex items-center gap-4 text-sm text-fg/72">
           <span className="hidden sm:inline">{email}</span>
-          <Link href="/" className="hover:text-white">View site</Link>
-          <button onClick={onSignOut} className="inline-flex items-center gap-1.5 hover:text-white">
+          <Link href="/" className="hover:text-fg">View site</Link>
+          <button onClick={onSignOut} className="inline-flex items-center gap-1.5 hover:text-fg">
             <LogOut size={15} aria-hidden /> Sign out
           </button>
         </div>
@@ -51,7 +51,7 @@ export default function AdminShell({
             onClick={() => setSection(key)}
             aria-current={section === key ? 'page' : undefined}
             className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
-              section === key ? 'bg-white text-ink-950' : 'bg-white/[0.06] text-white/75 hover:bg-white/10'
+              section === key ? 'bg-fg text-bg' : 'bg-contrast/[0.06] text-fg/75 hover:bg-contrast/10'
             }`}
           >
             <Icon size={16} aria-hidden /> {label}

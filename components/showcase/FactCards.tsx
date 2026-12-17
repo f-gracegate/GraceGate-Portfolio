@@ -27,8 +27,8 @@ function DotGridCard() {
   useEffect(() => () => cancelAnimationFrame(frame.current), []);
 
   return (
-    <div className="flex h-full flex-col rounded-3xl border border-white/[0.07] bg-ink-900 p-7">
-      <p className="font-display text-2xl font-semibold leading-snug text-white sm:text-[1.7rem]">
+    <div className="flex h-full flex-col rounded-3xl border border-contrast/[0.07] bg-surface p-7">
+      <p className="font-display text-2xl font-semibold leading-snug text-fg sm:text-[1.7rem]">
         Security is 20% tools, 80% mindset.
       </p>
       <div
@@ -66,7 +66,7 @@ function DotGridCard() {
           );
         })}
       </div>
-      <p className="mt-6 font-display text-xl font-semibold text-white/90">#Fact</p>
+      <p className="mt-6 font-display text-xl font-semibold text-fg/90">#Fact</p>
     </div>
   );
 }
@@ -103,7 +103,7 @@ function RippleCard() {
 
   return (
     <div
-      className="group flex h-full flex-col overflow-hidden rounded-3xl border border-white/[0.07] bg-ink-900"
+      className="group flex h-full flex-col overflow-hidden rounded-3xl border border-contrast/[0.07] bg-surface"
       onPointerEnter={() => {
         run(38);
         drift(true);
@@ -133,15 +133,15 @@ function RippleCard() {
       </div>
       <div className="grid flex-1 grid-cols-2 gap-x-4 gap-y-5 p-7">
         <div>
-          <p className="font-display text-lg font-semibold text-white">Security</p>
-          <p className="mt-1 font-mono text-xs text-white/70">Kali · Burp · Nmap</p>
+          <p className="font-display text-lg font-semibold text-fg">Security</p>
+          <p className="mt-1 font-mono text-xs text-fg/70">Kali · Burp · Nmap</p>
         </div>
         <div>
-          <p className="font-display text-lg font-semibold text-white">Build &amp; design</p>
-          <p className="mt-1 font-mono text-xs text-white/70">Next.js · React · Figma</p>
+          <p className="font-display text-lg font-semibold text-fg">Build &amp; design</p>
+          <p className="mt-1 font-mono text-xs text-fg/70">Next.js · React · Figma</p>
         </div>
-        <p className="col-span-2 self-end font-display text-lg font-semibold text-white">
-          Location: <span className="font-sans text-sm font-normal text-white/65">Accra, Ghana · Remote</span>
+        <p className="col-span-2 self-end font-display text-lg font-semibold text-fg">
+          Location: <span className="font-sans text-sm font-normal text-fg/65">Accra, Ghana · Remote</span>
         </p>
       </div>
     </div>
@@ -182,17 +182,17 @@ function FrameCard() {
         <Image src="/brand/gracegate-mark.png" alt="" width={728} height={469} className="w-[78%] opacity-30 blur-[8px] brightness-0" />
       </div>
       {/* Sharp version revealed inside the frame */}
-      <motion.div className="pointer-events-none absolute inset-0 grid place-items-center bg-white/10" style={{ clipPath: clip }}>
+      <motion.div className="pointer-events-none absolute inset-0 grid place-items-center bg-contrast/10" style={{ clipPath: clip }}>
         <Image src="/brand/gracegate-mark.png" alt="" width={728} height={469} className="w-[78%] brightness-0 invert" />
       </motion.div>
       <motion.div
         aria-hidden
-        className="pointer-events-none absolute left-0 top-0 rounded-[14px] border border-white/80"
+        className="pointer-events-none absolute left-0 top-0 rounded-[14px] border border-contrast/80"
         style={{ x: sx, y: sy, width: box, height: box }}
       >
-        <span className="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_12px_white]" />
+        <span className="absolute left-1/2 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-fg shadow-[0_0_12px_white]" />
       </motion.div>
-      <p className="relative font-display text-2xl font-semibold leading-snug text-white sm:text-[1.7rem]">
+      <p className="relative font-display text-2xl font-semibold leading-snug text-fg sm:text-[1.7rem]">
         What&apos;s a gate without the right key?
       </p>
     </div>

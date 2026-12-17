@@ -23,7 +23,7 @@ export default function FloatingActions() {
             exit={{ opacity: 0, scale: 0.5, y: 20 }}
             whileHover={{ y: -3 }}
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="glass grid h-11 w-11 place-items-center rounded-full text-white/80 hover:text-white"
+            className="glass grid h-11 w-11 place-items-center rounded-full text-fg/80 hover:text-fg"
             aria-label="Back to top"
           >
             <ArrowUp size={17} />
@@ -38,7 +38,7 @@ export default function FloatingActions() {
         aria-label="Message on WhatsApp"
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.95 }}
-        className="relative grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_10px_30px_-6px_rgba(37,211,102,0.6)]"
+        className="relative grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-fg shadow-[0_10px_30px_-6px_rgba(37,211,102,0.6)]"
       >
         <MessageCircle size={24} className="relative" />
       </motion.a>

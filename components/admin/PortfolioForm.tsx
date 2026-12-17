@@ -7,8 +7,8 @@ import { PORTFOLIO_CATEGORIES } from '@/lib/types';
 import type { PortfolioRow } from '@/lib/portfolioShared';
 
 const field =
-  'w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder:text-white/35 focus:border-brand-400 focus:outline-none';
-const label = 'mb-1.5 block text-sm font-medium text-white/75';
+  'w-full rounded-xl border border-contrast/10 bg-contrast/[0.04] px-3.5 py-2.5 text-sm text-fg placeholder:text-fg/35 focus:border-brand-400 focus:outline-none';
+const label = 'mb-1.5 block text-sm font-medium text-fg/75';
 
 function readImageSize(file: File): Promise<{ width: number; height: number }> {
   return new Promise((resolve, reject) => {
@@ -126,10 +126,10 @@ export default function PortfolioForm({
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/70 p-4 backdrop-blur-sm" onMouseDown={(e) => e.target === e.currentTarget && !busy && onClose(false)}>
-      <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={isNew ? 'Add item' : 'Edit item'} className="my-8 w-full max-w-lg rounded-2xl border border-white/10 bg-ink-900 p-6 shadow-2xl">
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={isNew ? 'Add item' : 'Edit item'} className="my-8 w-full max-w-lg rounded-2xl border border-contrast/10 bg-surface p-6 shadow-2xl">
         <div className="flex items-center justify-between">
           <h2 className="font-display text-xl font-semibold">{isNew ? 'Add work' : 'Edit work'}</h2>
-          <button onClick={() => !busy && onClose(false)} aria-label="Close" className="rounded-lg p-1.5 text-white/72 hover:bg-white/10 hover:text-white">
+          <button onClick={() => !busy && onClose(false)} aria-label="Close" className="rounded-lg p-1.5 text-fg/72 hover:bg-contrast/10 hover:text-fg">
             <X size={18} />
           </button>
         </div>
@@ -147,12 +147,12 @@ export default function PortfolioForm({
             <div>
               <label className={label} htmlFor="pf-cat">Category</label>
               <select id="pf-cat" className={field} value={category} onChange={(e) => setCategory(e.target.value)}>
-                {PORTFOLIO_CATEGORIES.map((c) => <option key={c} value={c} className="bg-ink-900">{c}</option>)}
+                {PORTFOLIO_CATEGORIES.map((c) => <option key={c} value={c} className="bg-surface">{c}</option>)}
               </select>
             </div>
           </div>
           <div>
-            <label className={label} htmlFor="pf-tag">Tag <span className="font-normal text-white/40">(short label on the card, e.g. &ldquo;Menu Flyer&rdquo;)</span></label>
+            <label className={label} htmlFor="pf-tag">Tag <span className="font-normal text-fg/40">(short label on the card, e.g. &ldquo;Menu Flyer&rdquo;)</span></label>
             <input id="pf-tag" className={field} value={tag} onChange={(e) => setTag(e.target.value)} />
           </div>
           <div>
@@ -161,19 +161,19 @@ export default function PortfolioForm({
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className={label} htmlFor="pf-tech">Technologies <span className="font-normal text-white/40">(comma separated)</span></label>
+              <label className={label} htmlFor="pf-tech">Technologies <span className="font-normal text-fg/40">(comma separated)</span></label>
               <input id="pf-tech" className={field} value={tech} onChange={(e) => setTech(e.target.value)} placeholder="Next.js, React" />
             </div>
             <div>
-              <label className={label} htmlFor="pf-repo">Repo URL <span className="font-normal text-white/40">(optional)</span></label>
+              <label className={label} htmlFor="pf-repo">Repo URL <span className="font-normal text-fg/40">(optional)</span></label>
               <input id="pf-repo" type="url" className={field} value={repoUrl} onChange={(e) => setRepoUrl(e.target.value)} placeholder="https://github.com/..." />
             </div>
           </div>
 
           {/* Image */}
           <div>
-            <label className={label}>Image {isNew && <span className="text-brand-300">*</span>}</label>
-            <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-white/15 px-3.5 py-2.5 text-sm text-white/70 hover:border-brand-400/50">
+            <label className={label}>Image {isNew && <span className="text-accent-weak">*</span>}</label>
+            <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-contrast/15 px-3.5 py-2.5 text-sm text-fg/70 hover:border-brand-400/50">
               <Upload size={15} />
               <span className="truncate">{imageFile ? imageFile.name : imageName ? `Current: ${imageName.split('/').pop()}` : 'Choose an image (PNG, JPG, WebP)'}</span>
               <input type="file" accept="image/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) { setImageFile(f); } }} />
@@ -182,8 +182,8 @@ export default function PortfolioForm({
 
           {/* Optional video */}
           <div>
-            <label className={label}>Video <span className="font-normal text-white/40">(optional, for motion work — the image above is its poster)</span></label>
-            <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-white/15 px-3.5 py-2.5 text-sm text-white/70 hover:border-brand-400/50">
+            <label className={label}>Video <span className="font-normal text-fg/40">(optional, for motion work — the image above is its poster)</span></label>
+            <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-contrast/15 px-3.5 py-2.5 text-sm text-fg/70 hover:border-brand-400/50">
               <Upload size={15} />
               <span className="truncate">{videoFile ? videoFile.name : videoName ? `Current: ${videoName.split('/').pop()}` : 'Choose an MP4 or WebM'}</span>
               <input type="file" accept="video/mp4,video/webm" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) setVideoFile(f); }} />
@@ -191,14 +191,14 @@ export default function PortfolioForm({
           </div>
 
           <div className="flex flex-wrap gap-5 pt-1">
-            <label className="flex items-center gap-2 text-sm text-white/75">
+            <label className="flex items-center gap-2 text-sm text-fg/75">
               <input type="checkbox" checked={published} onChange={(e) => setPublished(e.target.checked)} className="h-4 w-4 accent-brand-500" /> Published (shown on site)
             </label>
-            <label className="flex items-center gap-2 text-sm text-white/75">
+            <label className="flex items-center gap-2 text-sm text-fg/75">
               <input type="checkbox" checked={fit === 'contain'} onChange={(e) => setFit(e.target.checked ? 'contain' : 'cover')} className="h-4 w-4 accent-brand-500" /> Logo (fit on white)
             </label>
             {(videoFile || videoName) && (
-              <label className="flex items-center gap-2 text-sm text-white/75">
+              <label className="flex items-center gap-2 text-sm text-fg/75">
                 <input type="checkbox" checked={hasAudio} onChange={(e) => setHasAudio(e.target.checked)} className="h-4 w-4 accent-brand-500" /> Video has sound
               </label>
             )}
@@ -207,8 +207,8 @@ export default function PortfolioForm({
           {error && <p role="alert" className="rounded-xl border border-red-400/30 bg-red-500/10 px-3.5 py-2.5 text-sm text-red-200">{error}</p>}
 
           <div className="flex justify-end gap-2 pt-2">
-            <button type="button" onClick={() => !busy && onClose(false)} className="rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-white/80 hover:border-white/30">Cancel</button>
-            <button type="submit" disabled={busy} className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-500 disabled:opacity-60">
+            <button type="button" onClick={() => !busy && onClose(false)} className="rounded-full border border-contrast/15 px-5 py-2.5 text-sm font-semibold text-fg/80 hover:border-contrast/30">Cancel</button>
+            <button type="submit" disabled={busy} className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-2.5 text-sm font-semibold text-fg hover:bg-brand-500 disabled:opacity-60">
               {busy && <Loader2 size={15} className="animate-spin" />}
               {busy ? 'Saving…' : isNew ? 'Add item' : 'Save changes'}
             </button>

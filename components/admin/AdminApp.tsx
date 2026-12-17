@@ -46,7 +46,7 @@ export default function AdminApp() {
   };
 
   return (
-    <main className="min-h-screen bg-ink-950 text-white">
+    <main className="min-h-screen bg-bg text-fg">
       {view === 'loading' && <Centered>Loading…</Centered>}
 
       {view === 'unconfigured' && (
@@ -62,10 +62,10 @@ export default function AdminApp() {
       {view === 'notAdmin' && (
         <Centered>
           <p className="text-lg font-semibold">This account doesn&apos;t have admin access.</p>
-          <p className="mt-2 text-sm text-white/72">
+          <p className="mt-2 text-sm text-fg/72">
             Signed in as {session?.user.email}. If this is your account, ask for it to be added as an admin.
           </p>
-          <button onClick={signOut} className="mt-6 rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold hover:border-white/30">
+          <button onClick={signOut} className="mt-6 rounded-full border border-contrast/15 px-5 py-2.5 text-sm font-semibold hover:border-contrast/30">
             Sign out
           </button>
         </Centered>
@@ -79,5 +79,5 @@ export default function AdminApp() {
 }
 
 function Centered({ children }: { children: React.ReactNode }) {
-  return <div className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center px-6 text-center text-white/80">{children}</div>;
+  return <div className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center px-6 text-center text-fg/80">{children}</div>;
 }

@@ -7,7 +7,7 @@ export default function Loading() {
         className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_55%_at_50%_0%,rgba(116,20,224,0.18),transparent_60%)]"
       />
       <div
-        className="h-9 w-9 animate-spin rounded-full border-2 border-white/15 border-t-brand-400"
+        className="h-9 w-9 animate-spin rounded-full border-2 border-contrast/15 border-t-brand-400"
         role="status"
       >
         <span className="sr-only">Loading…</span>
