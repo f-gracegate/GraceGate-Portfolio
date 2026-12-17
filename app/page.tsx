@@ -10,6 +10,7 @@ import Experience from '@/components/Experience';
 import Pricing from '@/components/Pricing';
 import Testimonials from '@/components/Testimonials';
 import Faq from '@/components/Faq';
+import ChecklistPromo from '@/components/ChecklistPromo';
 import CTA from '@/components/CTA';
 import DeckShowcase from '@/components/showcase/DeckShowcase';
 import TiltWorkList from '@/components/showcase/TiltWorkList';
@@ -36,6 +37,7 @@ export default async function Home() {
         <Work allItems={items} />
         <Services services={content.services} />
         <Capabilities />
+        <ChecklistPromo />
         <About about={content.about} portfolioCount={items.length} />
         <FactCards />
         <Pricing pricing={content.pricing} />

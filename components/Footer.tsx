@@ -54,6 +54,11 @@ export default function Footer() {
                 </a>
               </li>
             ))}
+            <li>
+              <a href="/resources/security-checklist" className="text-accent-weak transition-colors hover:text-fg">
+                Free security checklist
+              </a>
+            </li>
           </ul>
         </div>
 

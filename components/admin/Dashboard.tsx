@@ -5,21 +5,22 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { Download, Mail, RefreshCw, Search, Trash2 } from 'lucide-react';
 
 type Status = 'new' | 'in_progress' | 'done';
-type Tab = 'requests' | 'messages';
+type Tab = 'requests' | 'messages' | 'subscribers';
 
 type Submission = {
   id: string;
   name: string;
   email: string;
-  message: string;
+  message?: string;
   status: Status;
   created_at: string;
   service_type?: string | null;
   budget?: string | null;
   timeline?: string | null;
+  source?: string | null;
 };
 
-const TABLE: Record<Tab, string> = { requests: 'service_requests', messages: 'contact_messages' };
+const TABLE: Record<Tab, string> = { requests: 'service_requests', messages: 'contact_messages', subscribers: 'subscribers' };
 const STATUS_LABEL: Record<Status, string> = { new: 'New', in_progress: 'In progress', done: 'Done' };
 const STATUS_STYLE: Record<Status, string> = {
   new: 'bg-brand-500/20 text-accent-weak border-brand-400/30',
@@ -31,7 +32,7 @@ const dateFmt = new Intl.DateTimeFormat(undefined, { day: 'numeric', month: 'sho
 
 export default function Dashboard({ supabase }: { supabase: SupabaseClient }) {
   const [tab, setTab] = useState<Tab>('requests');
-  const [data, setData] = useState<Record<Tab, Submission[]>>({ requests: [], messages: [] });
+  const [data, setData] = useState<Record<Tab, Submission[]>>({ requests: [], messages: [], subscribers: [] });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [filter, setFilter] = useState<Status | 'all'>('all');
@@ -40,12 +41,17 @@ export default function Dashboard({ supabase }: { supabase: SupabaseClient }) {
   const load = useCallback(async () => {
     setLoading(true);
     setError('');
-    const [r, m] = await Promise.all([
+    const [r, m, s] = await Promise.all([
       supabase.from(TABLE.requests).select('*').order('created_at', { ascending: false }),
       supabase.from(TABLE.messages).select('*').order('created_at', { ascending: false }),
+      supabase.from(TABLE.subscribers).select('*').order('created_at', { ascending: false }),
     ]);
-    if (r.error || m.error) setError('Could not load submissions. Check your connection and try again.');
-    setData({ requests: (r.data as Submission[]) ?? [], messages: (m.data as Submission[]) ?? [] });
+    if (r.error || m.error || s.error) setError('Could not load submissions. Check your connection and try again.');
+    setData({
+      requests: (r.data as Submission[]) ?? [],
+      messages: (m.data as Submission[]) ?? [],
+      subscribers: (s.data as Submission[]) ?? [],
+    });
     setLoading(false);
   }, [supabase]);
 
@@ -80,7 +86,7 @@ export default function Dashboard({ supabase }: { supabase: SupabaseClient }) {
   };
 
   const remove = async (row: Submission) => {
-    if (!window.confirm(`Delete the submission from ${row.name}? This can't be undone.`)) return;
+    if (!window.confirm(`Delete the submission from ${row.name || row.email}? This can't be undone.`)) return;
     const prev = data;
     setData((d) => ({ ...d, [tab]: d[tab].filter((r) => r.id !== row.id) }));
     const { error } = await supabase.from(TABLE[tab]).delete().eq('id', row.id);
@@ -93,6 +99,8 @@ export default function Dashboard({ supabase }: { supabase: SupabaseClient }) {
   const exportCsv = () => {
     const cols = tab === 'requests'
       ? ['created_at', 'status', 'name', 'email', 'service_type', 'budget', 'timeline', 'message']
+      : tab === 'subscribers'
+      ? ['created_at', 'status', 'name', 'email', 'source']
       : ['created_at', 'status', 'name', 'email', 'message'];
     const esc = (v: unknown) => {
       let s = String(v ?? '');
@@ -110,7 +118,10 @@ export default function Dashboard({ supabase }: { supabase: SupabaseClient }) {
     URL.revokeObjectURL(url);
   };
 
-  const newTotal = data.requests.filter((r) => r.status === 'new').length + data.messages.filter((r) => r.status === 'new').length;
+  const newTotal =
+    data.requests.filter((r) => r.status === 'new').length +
+    data.messages.filter((r) => r.status === 'new').length +
+    data.subscribers.filter((r) => r.status === 'new').length;
 
   return (
     <div>
@@ -122,7 +133,7 @@ export default function Dashboard({ supabase }: { supabase: SupabaseClient }) {
       </section>
 
       <div role="tablist" aria-label="Submission type" className="mt-6 flex gap-2">
-        {(['requests', 'messages'] as Tab[]).map((t) => (
+        {(['requests', 'messages', 'subscribers'] as Tab[]).map((t) => (
           <button
             key={t}
             role="tab"
@@ -133,7 +144,7 @@ export default function Dashboard({ supabase }: { supabase: SupabaseClient }) {
             }}
             className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${tab === t ? 'bg-fg text-bg' : 'bg-contrast/[0.06] text-fg/75 hover:bg-contrast/10'}`}
           >
-            {t === 'requests' ? 'Project requests' : 'Messages'}
+            {t === 'requests' ? 'Project requests' : t === 'messages' ? 'Messages' : 'Subscribers'}
             <span className={`ml-2 ${tab === t ? 'text-bg/60' : 'text-fg/65'}`}>{data[t].length}</span>
           </button>
         ))}
@@ -181,7 +192,11 @@ export default function Dashboard({ supabase }: { supabase: SupabaseClient }) {
         {!loading && visible.length === 0 && (
           <li className="rounded-2xl border border-dashed border-contrast/10 px-6 py-14 text-center text-sm text-fg/70">
             {rows.length === 0
-              ? tab === 'requests' ? 'No project requests yet. They will appear here when someone uses the "Start a project" form.' : 'No messages yet.'
+              ? tab === 'requests'
+                ? 'No project requests yet. They will appear here when someone uses the "Start a project" form.'
+                : tab === 'subscribers'
+                ? 'No subscribers yet. Emails appear here when someone downloads the security checklist.'
+                : 'No messages yet.'
               : 'No submissions match this filter.'}
           </li>
         )}
@@ -195,15 +210,26 @@ export default function Dashboard({ supabase }: { supabase: SupabaseClient }) {
 
 function SubmissionCard({ row, tab, onStatus, onDelete }: { row: Submission; tab: Tab; onStatus: (s: Status) => void; onDelete: () => void }) {
   const [open, setOpen] = useState(false);
-  const long = row.message.length > 280;
-  const subject = tab === 'requests' ? `Re: your ${row.service_type || 'project'} request` : 'Re: your message to GraceGate';
-  const details = tab === 'requests' ? [row.service_type, row.budget && `Budget: ${row.budget}`, row.timeline && `Timeline: ${row.timeline}`].filter(Boolean) : [];
+  const msg = row.message ?? '';
+  const long = msg.length > 280;
+  const subject =
+    tab === 'requests'
+      ? `Re: your ${row.service_type || 'project'} request`
+      : tab === 'subscribers'
+      ? 'Your website security checklist'
+      : 'Re: your message to GraceGate';
+  const details =
+    tab === 'requests'
+      ? [row.service_type, row.budget && `Budget: ${row.budget}`, row.timeline && `Timeline: ${row.timeline}`].filter(Boolean)
+      : tab === 'subscribers'
+      ? [row.source && `Source: ${row.source}`].filter(Boolean)
+      : [];
 
   return (
     <li className="rounded-2xl border border-contrast/[0.08] bg-surface p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="font-semibold text-fg">{row.name}</p>
+          <p className="font-semibold text-fg">{row.name || '—'}</p>
           <a href={`mailto:${row.email}`} className="break-all text-sm text-accent-weak hover:underline">{row.email}</a>
         </div>
         <div className="flex items-center gap-2">
@@ -230,7 +256,9 @@ function SubmissionCard({ row, tab, onStatus, onDelete }: { row: Submission; tab
         </div>
       )}
 
-      <p className={`mt-3 whitespace-pre-wrap break-words text-sm leading-relaxed text-fg/80 ${long && !open ? 'line-clamp-4' : ''}`}>{row.message}</p>
+      {msg && (
+        <p className={`mt-3 whitespace-pre-wrap break-words text-sm leading-relaxed text-fg/80 ${long && !open ? 'line-clamp-4' : ''}`}>{msg}</p>
+      )}
       {long && (
         <button onClick={() => setOpen((o) => !o)} className="mt-1 text-xs font-medium text-fg/72 hover:text-fg">
           {open ? 'Show less' : 'Show full message'}
