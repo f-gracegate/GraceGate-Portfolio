@@ -79,3 +79,45 @@ function addRequestToLocalStorage(request: ServiceRequest) {
     console.error('Failed to save to localStorage:', e);
   }
 }
+
+export interface Subscriber {
+  id?: string;
+  email: string;
+  name?: string;
+  source?: string;
+  created_at?: string;
+}
+
+/**
+ * Saves an email sign-up (e.g. the security-checklist lead magnet).
+ * Insert-only, mirroring saveServiceRequest; falls back to localStorage when
+ * Supabase isn't configured so the download still proceeds.
+ */
+export async function saveSubscriber(sub: Subscriber): Promise<{ success: boolean; isLocalFallback: boolean }> {
+  const id = sub.id || (globalThis.crypto?.randomUUID?.() ?? Math.random().toString(36).substring(2, 11));
+  const record: Subscriber = { source: 'security-checklist', ...sub, id };
+
+  const supabase = await getSupabase();
+  if (supabase) {
+    try {
+      const { error } = await supabase.from('subscribers').insert([record]);
+      if (error) {
+        console.error('Supabase subscribe failed:', error);
+        return { success: false, isLocalFallback: false };
+      }
+      return { success: true, isLocalFallback: false };
+    } catch (err) {
+      console.error('Unhandled subscribe error:', err);
+      return { success: false, isLocalFallback: false };
+    }
+  }
+  try {
+    const existing = localStorage.getItem('gracegate_subscribers');
+    const list = existing ? JSON.parse(existing) : [];
+    list.unshift({ ...record, created_at: new Date().toISOString() });
+    localStorage.setItem('gracegate_subscribers', JSON.stringify(list));
+  } catch (e) {
+    console.error('Failed to save subscriber locally:', e);
+  }
+  return { success: true, isLocalFallback: true };
+}
