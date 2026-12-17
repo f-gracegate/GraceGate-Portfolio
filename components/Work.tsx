@@ -320,6 +320,13 @@ export default function Work({ allItems }: { allItems: PortfolioItem[] }) {
     [items.length],
   );
 
+  // Keep the selected category visible in the scrollable tab row on mobile.
+  const tablistRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const selected = tablistRef.current?.querySelector<HTMLElement>('[aria-selected="true"]');
+    selected?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+  }, [filter]);
+
   return (
     <section id="work" className="relative scroll-mt-24 bg-ink-900/30 py-20 sm:py-28">
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
@@ -334,6 +341,7 @@ export default function Work({ allItems }: { allItems: PortfolioItem[] }) {
         <LayoutGroup>
           <div className="mt-12 flex justify-center">
             <div
+              ref={tablistRef}
               role="tablist"
               aria-label="Portfolio categories"
               className="isolate flex max-w-full gap-1 overflow-x-auto rounded-full border border-white/[0.08] bg-white/[0.02] p-1.5 [scrollbar-width:none]"
@@ -378,6 +386,16 @@ export default function Work({ allItems }: { allItems: PortfolioItem[] }) {
               ))}
             </AnimatePresence>
           </motion.div>
+
+          {items.length === 0 && (
+            <p className="mt-12 text-center text-sm text-white/65">
+              No {filter === 'All' ? '' : `${filter.toLowerCase()} `}pieces here yet — check back soon, or{' '}
+              <button onClick={() => setFilter('All')} className="font-medium text-brand-300 underline-offset-4 hover:underline">
+                view all work
+              </button>
+              .
+            </p>
+          )}
 
           {hidden > 0 && (
             <motion.div layout className="mt-10 flex justify-center">
