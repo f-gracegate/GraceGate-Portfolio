@@ -10,7 +10,6 @@ import Process from '@/components/Process';
 import Experience from '@/components/Experience';
 import Pricing from '@/components/Pricing';
 import Testimonials from '@/components/Testimonials';
-import WhyChoose from '@/components/WhyChoose';
 import CTA from '@/components/CTA';
 import FactCards from '@/components/showcase/FactCards';
 import Footer from '@/components/Footer';
@@ -37,7 +36,6 @@ export default async function Home() {
         <FactCards />
         <Pricing pricing={content.pricing} />
         <Process />
-        <WhyChoose />
         <Experience experience={content.experience} />
         {content.testimonials.visible && content.testimonials.items.length > 0 && (
           <Testimonials items={content.testimonials.items} />
