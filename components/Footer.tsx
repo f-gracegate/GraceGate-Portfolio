@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { motion } from 'motion/react';
-import { ArrowUpRight, Ghost, Mail, MessageCircle, Phone } from 'lucide-react';
+import { ArrowUpRight, CalendarClock, Ghost, Mail, MessageCircle, Phone } from 'lucide-react';
 import { CONTACT, NAV_LINKS, SERVICES_DATA } from '@/lib/data';
 import { useContact } from './Providers';
 
@@ -88,6 +88,17 @@ export default function Footer() {
               <a href={CONTACT.phoneHref} className="flex items-center gap-2 text-fg/72 transition-colors hover:text-fg">
                 <Phone size={15} className="shrink-0 text-accent" />
                 {CONTACT.phone}
+              </a>
+            </li>
+            <li>
+              <a
+                href={CONTACT.bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-fg/72 transition-colors hover:text-fg"
+              >
+                <CalendarClock size={15} className="shrink-0 text-accent" />
+                Book a call
               </a>
             </li>
                       <li>

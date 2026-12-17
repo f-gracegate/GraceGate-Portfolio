@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowUpRight, MessageCircle, Phone } from 'lucide-react';
+import { ArrowUpRight, CalendarClock, MessageCircle, Phone } from 'lucide-react';
 import { CONTACT } from '@/lib/data';
 import { useContact } from './Providers';
 import { WordReveal } from './ui/motion';
@@ -30,6 +30,15 @@ export default function CTA() {
                 Get an estimate
                 <ArrowUpRight size={17} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </button>
+              <a
+                href={CONTACT.bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-contrast/15 px-8 py-4 text-sm font-semibold text-fg transition-colors hover:border-contrast/30"
+              >
+                <CalendarClock size={17} />
+                Book a call
+              </a>
               <a
                 href={CONTACT.whatsapp}
                 target="_blank"

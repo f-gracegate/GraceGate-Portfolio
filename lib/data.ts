@@ -24,6 +24,8 @@ export const CONTACT = {
   /** tel: link used by every call button */
   phoneHref: 'tel:+233554057773',
   whatsapp: 'https://wa.me/233554057773',
+  /** Cal.com scheduling page opened by every "Book a call" button */
+  bookingUrl: 'https://cal.com/gracegate-9ies',
   snapchat: 'https://www.snapchat.com/add/gracegate_inc',
   snapchatHandle: 'gracegate_inc',
   location: 'Accra, Ghana',
