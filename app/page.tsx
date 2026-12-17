@@ -12,7 +12,6 @@ import Pricing from '@/components/Pricing';
 import Testimonials from '@/components/Testimonials';
 import WhyChoose from '@/components/WhyChoose';
 import CTA from '@/components/CTA';
-import DeckShowcase from '@/components/showcase/DeckShowcase';
 import FactCards from '@/components/showcase/FactCards';
 import Footer from '@/components/Footer';
 import FloatingActions from '@/components/FloatingActions';
@@ -29,8 +28,7 @@ export default async function Home() {
       <Navbar />
       <main id="main-content" tabIndex={-1} className="relative scroll-mt-24 outline-none">
         <Hero hero={content.hero} />
-        {/* Lead with proof: the work showcase and gallery come first. */}
-        <DeckShowcase />
+        {/* Lead with proof: the work gallery comes first. */}
         <Work allItems={items} />
         <ToolMarquee />
         <Services services={content.services} />
