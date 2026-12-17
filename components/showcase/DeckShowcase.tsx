@@ -159,7 +159,7 @@ export default function DeckShowcase() {
   const introOpacity = useTransform(p, [0, 0.12], [1, 0]);
 
   return (
-    <section ref={ref} aria-label="Work showcase" className="relative h-[300vh] bg-ink-950">
+    <section ref={ref} aria-label="Work showcase" className="relative h-[210vh] bg-ink-950">
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <div aria-hidden className="absolute left-1/2 top-1/2 h-[60vmin] w-[60vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-700/20 blur-[120px]" />
 
