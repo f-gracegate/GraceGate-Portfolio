@@ -66,8 +66,8 @@ export const HERO_DATA = {
 
 export const METRICS_DATA: MetricItem[] = [
   { value: 'Design', label: 'UI/UX, brand & motion' },
-  { value: 'Development', label: 'Web & mobile apps' },
-  { value: 'GMT', label: 'Remote · Accra, Ghana' },
+  { value: 'Build', label: 'Web & mobile apps' },
+  { value: 'Secure', label: 'Pen-testing & hardening' },
 ];
 
 export const TRUSTED_BRANDS = [
