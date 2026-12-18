@@ -77,7 +77,7 @@ export default function Hero({ hero }: { hero: HeroContent }) {
             </div>
           </div>
 
-          {/* Primary build: e-commerce store in a browser frame */}
+          {/* Primary build: the GraceGate portfolio & CMS (this site) in a browser frame */}
           <div className="relative overflow-hidden rounded-2xl border border-contrast/10 bg-surface shadow-[0_40px_100px_-30px_rgba(0,0,0,0.9)]">
             <div className="flex items-center gap-1.5 border-b border-contrast/10 px-4 py-3">
               <span className="h-2.5 w-2.5 rounded-full bg-contrast/20" />
@@ -87,8 +87,8 @@ export default function Hero({ hero }: { hero: HeroContent }) {
             </div>
             <div className="relative aspect-[16/10]">
               <Image
-                src="/projects/gracegate-store-homepage.webp"
-                alt="E-commerce store homepage built in Next.js"
+                src="/projects/gracegate-portfolio-site-v3.webp"
+                alt="GraceGate portfolio and CMS built in Next.js"
                 fill
                 priority
                 sizes="(min-width: 1024px) 520px, 90vw"
@@ -98,7 +98,7 @@ export default function Hero({ hero }: { hero: HeroContent }) {
           </div>
 
           <figcaption className="mt-4 flex items-center justify-between text-sm text-fg/70">
-            <span>Recent build · e-commerce store</span>
+            <span>GraceGate portfolio &amp; CMS</span>
             <a href="#work" className="text-fg/70 underline-offset-4 hover:text-fg hover:underline">
               See more work
             </a>
