@@ -57,7 +57,7 @@ export interface Education {
 export interface ExperienceContent {
   jobs: ExperienceJob[];
   certifications: Certification[];
-  education: Education;
+  education?: Education;
   activities: string[];
 }
 

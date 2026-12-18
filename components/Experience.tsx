@@ -15,7 +15,7 @@ export default function Experience({ experience }: { experience: ExperienceConte
           index="07" eyebrow="Experience"
           title="Experience and credentials."
           highlight={['credentials.']}
-          description="Freelance design and development, security work in national service, and enterprise networking at KNUST."
+          description="Freelance design and development, security work in national service, and enterprise networking."
         />
 
         <div className="mt-16 grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-12">
@@ -79,17 +79,19 @@ export default function Experience({ experience }: { experience: ExperienceConte
               </div>
             </Reveal>
 
-            <Reveal delay={0.1}>
-              <div className="rounded-3xl border border-contrast/[0.07] bg-surface/60 p-6 sm:p-7">
-                <h3 className="flex items-center gap-2.5 font-display text-lg font-semibold text-fg">
-                  <GraduationCap size={19} className="text-accent" /> Education
-                </h3>
-                <p className="mt-4 font-medium text-fg">{education.degree}</p>
-                <p className="text-sm text-fg/70">
-                  {education.school} · {education.year}
-                </p>
-              </div>
-            </Reveal>
+            {education && (
+              <Reveal delay={0.1}>
+                <div className="rounded-3xl border border-contrast/[0.07] bg-surface/60 p-6 sm:p-7">
+                  <h3 className="flex items-center gap-2.5 font-display text-lg font-semibold text-fg">
+                    <GraduationCap size={19} className="text-accent" /> Education
+                  </h3>
+                  <p className="mt-4 font-medium text-fg">{education.degree}</p>
+                  <p className="text-sm text-fg/70">
+                    {education.school} · {education.year}
+                  </p>
+                </div>
+              </Reveal>
+            )}
 
             <Reveal delay={0.2}>
               <div className="rounded-3xl border border-contrast/[0.07] bg-surface/60 p-6 sm:p-7">

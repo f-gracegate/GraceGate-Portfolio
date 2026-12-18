@@ -67,8 +67,8 @@ export default function HeroEditor({ supabase }: { supabase: SupabaseClient }) {
           {metrics.map((m, i) => (
             <Block key={i} title={m.value || `Figure ${i + 1}`} onRemove={() => setMetrics(metrics.filter((_, j) => j !== i))}>
               <div className="grid gap-3 sm:grid-cols-2">
-                <Text label="Value" value={m.value} onChange={(v) => setMetrics(metrics.map((x, j) => (j === i ? { ...x, value: v } : x)))} placeholder="CEHv11" />
-                <Text label="Label" value={m.label} onChange={(v) => setMetrics(metrics.map((x, j) => (j === i ? { ...x, label: v } : x)))} placeholder="Certified ethical hacker" />
+                <Text label="Value" value={m.value} onChange={(v) => setMetrics(metrics.map((x, j) => (j === i ? { ...x, value: v } : x)))} placeholder="Design" />
+                <Text label="Label" value={m.label} onChange={(v) => setMetrics(metrics.map((x, j) => (j === i ? { ...x, label: v } : x)))} placeholder="UI/UX, brand & motion" />
               </div>
             </Block>
           ))}

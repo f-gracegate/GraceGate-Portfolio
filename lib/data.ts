@@ -14,7 +14,7 @@ import {
 export const PROFILE = {
   name: 'Francis Amoako',
   brand: 'GraceGate',
-  role: 'UI/UX & Graphic Designer · Web & Mobile Developer · Motion Designer · Cybersecurity (CEH)',
+  role: 'UI/UX & Graphic Designer · Web & Mobile Developer · Motion Designer · Cybersecurity',
   availability: 'Open to remote full-time, contract & freelance',
 };
 
@@ -58,15 +58,15 @@ export const STATS = [
 
 export const HERO_DATA = {
   name: 'GraceGate',
-  badge: 'Certified Ethical Hacker (CEHv11)',
-  tagline: 'Designer · Developer · Motion Designer · Ethical Hacker',
+  badge: 'Design · Development · Cybersecurity',
+  tagline: 'Designer · Developer · Motion Designer · Cybersecurity',
   description:
-    'I’m Francis Amoako, a KNUST Computer Science graduate and Certified Ethical Hacker. Through GraceGate I turn ideas into clean interfaces, fast websites, mobile apps and scroll-stopping visuals, with security built in from day one.',
+    'I’m Francis Amoako. Through GraceGate I turn ideas into clean interfaces, fast websites, mobile apps and scroll-stopping visuals, with security built in from day one.',
 };
 
 export const METRICS_DATA: MetricItem[] = [
-  { value: 'CEHv11', label: 'Certified ethical hacker' },
-  { value: 'KNUST', label: 'BSc Computer Science' },
+  { value: 'Design', label: 'UI/UX, brand & motion' },
+  { value: 'Development', label: 'Web & mobile apps' },
   { value: 'GMT', label: 'Remote · Accra, Ghana' },
 ];
 
@@ -94,7 +94,7 @@ export const CAPABILITIES: CapabilityGroup[] = [
   { category: 'Design', iconName: 'Palette', items: ['UI/UX & product design', 'Figma', 'Brand identity', 'Flyers & print', 'Motion graphics'] },
   { category: 'Frontend', iconName: 'Code2', items: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Framer Motion'] },
   { category: 'Backend & data', iconName: 'Database', items: ['Supabase', 'PostgreSQL', 'Row-Level Security', 'REST APIs', 'MongoDB', 'Python'] },
-  { category: 'Security', iconName: 'ShieldCheck', items: ['Certified Ethical Hacker (CEH)', 'Penetration testing', 'Burp Suite', 'Kali Linux', 'Nmap & Wireshark', 'CSP & security headers'] },
+  { category: 'Security', iconName: 'ShieldCheck', items: ['Penetration testing', 'Vulnerability assessment', 'Burp Suite', 'Kali Linux', 'Nmap & Wireshark', 'CSP & security headers'] },
   { category: 'Cloud & delivery', iconName: 'Cloud', items: ['Vercel', 'AWS', 'GitHub', 'CI/CD', 'Core Web Vitals'] },
 ];
 
@@ -164,7 +164,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     id: 'cybersecurity',
     title: 'Cybersecurity',
     iconName: 'ShieldCheck',
-    description: 'Penetration testing, vulnerability assessments and hardening from a Certified Ethical Hacker — finding and fixing the weaknesses that put customer data and reputation at risk.',
+    description: 'Penetration testing, vulnerability assessments and hardening — finding and fixing the weaknesses that put customer data and reputation at risk.',
     features: [
       'Web application penetration testing',
       'Vulnerability assessment & remediation guidance',
@@ -198,7 +198,7 @@ export const EXPERIENCE = [
   },
   {
     role: 'Networking Intern',
-    org: 'University Information Technology Services (UITS), KNUST',
+    org: 'University Information Technology Services (UITS)',
     period: '2022 – 2023',
     points: [
       'Configured and maintained enterprise routers, switches and firewalls.',
@@ -209,16 +209,9 @@ export const EXPERIENCE = [
 ];
 
 export const CERTIFICATIONS: { title: string; issuer: string; year?: string; detail?: string }[] = [
-  { title: 'Certified Ethical Hacker (CEHv11)', issuer: 'EC-Council', year: '2022' },
   { title: 'Cybersecurity and Mobility', issuer: 'Kennesaw State University (Coursera)', year: '2020' },
   { title: 'AWS Cloud Computing', issuer: 'ALX Africa' },
 ];
-
-export const EDUCATION = {
-  degree: 'BSc Computer Science',
-  school: 'Kwame Nkrumah University of Science and Technology (KNUST)',
-  year: '2023',
-};
 
 export const ACTIVITIES = [
   'SCISA DigiTech Festival – Google Masterclass (2021)',
@@ -233,13 +226,8 @@ export const WHY_CHOOSE_DATA: WhyChooseItem[] = [
   },
   {
     iconName: 'Shield',
-    title: 'Certified Ethical Hacker (CEHv11)',
-    description: 'EC-Council certified since 2022. The products I build are not just good-looking, but robust and safe.',
-  },
-  {
-    iconName: 'Cpu',
-    title: 'KNUST Computer Science',
-    description: 'A BSc in Computer Science from KNUST, backed by hands-on networking and security work at UITS and in national service.',
+    title: 'Security built in from day one',
+    description: 'A cybersecurity background in penetration testing and vulnerability assessment, so the products I build are not just good-looking, but robust and safe.',
   },
   {
     iconName: 'Activity',
@@ -573,7 +561,7 @@ const PORTFOLIO_DATA: ProjectItem[] = [
   {
     id: 's4',
     title: 'Ethical Brute-Force Decryption Script',
-    client: 'KNUST · Academic project',
+    client: 'Academic project',
     category: 'Cybersecurity',
     tag: 'Python Security',
     description: 'A Python security script demonstrating ethical brute-force decryption concepts, showing why strong, high-entropy passwords matter.',
