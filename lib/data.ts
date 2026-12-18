@@ -92,8 +92,8 @@ export const TRUSTED_BRANDS = [
 /** Skills grouped by discipline, shown in the Capabilities section. */
 export const CAPABILITIES: CapabilityGroup[] = [
   { category: 'Design', iconName: 'Palette', items: ['UI/UX & product design', 'Figma', 'Brand identity', 'Flyers & print', 'Motion graphics'] },
-  { category: 'Frontend', iconName: 'Code2', items: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Framer Motion'] },
-  { category: 'Backend & data', iconName: 'Database', items: ['Supabase', 'PostgreSQL', 'Row-Level Security', 'REST APIs', 'MongoDB', 'Python'] },
+  { category: 'Frontend', iconName: 'Code2', items: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Accessibility (WCAG)', 'QR codes'] },
+  { category: 'Backend & data', iconName: 'Database', items: ['Supabase', 'PostgreSQL', 'Row-Level Security', 'Role-based access', 'REST APIs', 'MongoDB', 'Python', 'Excel/report exports'] },
   { category: 'Security', iconName: 'ShieldCheck', items: ['Penetration testing', 'Vulnerability assessment', 'Burp Suite', 'Kali Linux', 'Nmap & Wireshark', 'CSP & security headers'] },
   { category: 'Cloud & delivery', iconName: 'Cloud', items: ['Vercel', 'AWS', 'GitHub', 'CI/CD', 'Core Web Vitals'] },
 ];
@@ -354,12 +354,13 @@ const PORTFOLIO_DATA: ProjectItem[] = [
   },
   {
     id: 'w9',
-    title: 'TCDA Personnel Portal',
+    title: 'TCDA National Service Portal',
     client: 'Tree Crops Development Authority',
     category: 'Websites & Apps',
-    tag: 'Portal · Demo',
-    description: 'Portal for national service personnel posted to the Tree Crops Development Authority: online registration and document upload for personnel, and a review area where HR approves records. Built as a front-end demo with mock data.',
-    technologies: ['Next.js', 'React', 'Tailwind CSS'],
+    tag: 'NSS portal · Prototype',
+    description:
+      "Front end for the Tree Crops Development Authority's National Service portal. NSS personnel register with email verification, complete a full application with background-check and checklist steps, track HR review on a dashboard and download a QR-coded slip. Separate HR and admin portals add role-based access, a review queue with filtering and bulk actions, task assignment, posting-location and application-period controls, audit logs and Excel report exports — with two-step staff sign-in, idle-session timeout and WCAG 2.2 AA accessibility throughout. Built as a front-end prototype with a mock data layer.",
+    technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'ExcelJS', 'QR codes'],
     src: '/projects/tcda-personnel-portal.webp',
     width: 1200,
     height: 896,
