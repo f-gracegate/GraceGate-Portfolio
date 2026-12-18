@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { Award, BadgeCheck, Briefcase, Globe, GraduationCap, MapPin, ShieldCheck, Sparkles, type LucideIcon } from 'lucide-react';
+import { Award, BadgeCheck, Briefcase, Download, Globe, GraduationCap, MapPin, ShieldCheck, Sparkles, type LucideIcon } from 'lucide-react';
 import type { AboutContent } from '@/lib/siteContentShared';
 import { Counter, Reveal, SectionHeading, SpotlightCard } from './ui/motion';
 
@@ -36,6 +36,16 @@ export default function About({ about, portfolioCount }: { about: AboutContent; 
               );
             })}
           </div>
+          <Reveal delay={0.4}>
+            <a
+              href="/downloads/Francis-Amoako-CV.pdf"
+              download
+              className="group mt-6 inline-flex items-center gap-2 rounded-full border border-contrast/15 px-6 py-3 text-sm font-semibold text-fg transition-colors hover:border-contrast/30 hover:bg-contrast/[0.04]"
+            >
+              <Download size={16} className="transition-transform group-hover:translate-y-0.5" />
+              Download CV
+            </a>
+          </Reveal>
         </div>
 
         <div className="relative">

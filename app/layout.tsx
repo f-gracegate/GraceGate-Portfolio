@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     template: '%s · GraceGate',
   },
   description:
-    'GraceGate is the studio of Francis Amoako, a KNUST Computer Science graduate and Certified Ethical Hacker offering UI/UX design, websites, mobile apps, flyers, branding, motion graphics and cybersecurity.',
+    'GraceGate is the studio of Francis Amoako, offering UI/UX design, websites, mobile apps, flyers, branding, motion graphics and cybersecurity.',
   keywords: [
     'GraceGate',
     'Francis Amoako',
@@ -34,8 +34,6 @@ export const metadata: Metadata = {
     'motion graphics',
     'cybersecurity',
     'penetration testing',
-    'ethical hacker',
-    'CEH',
     'vulnerability assessment',
     'web development',
     'Accra',
