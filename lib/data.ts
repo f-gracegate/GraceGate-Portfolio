@@ -796,6 +796,27 @@ export const CATEGORY_SERVICE: Record<PortfolioCategory, string> = {
 export const PRICING_TIERS = ['Individuals', 'Small business', 'Companies'] as const;
 
 export const PRICING = {
+  uiux: {
+    label: 'UI/UX Design',
+    service: 'UI/UX Design',
+    packages: [
+      { name: 'Wireframes & flows', detail: 'Up to ~5 screens: user flows and wireframes', prices: ['GHS 800', 'GHS 1,500', 'GHS 3,500'] },
+      { name: 'UI design kit', detail: 'High-fidelity screens and reusable components', prices: ['GHS 2,000', 'GHS 3,500', 'GHS 8,000'] },
+      { name: 'Full product design', detail: 'Research, flows, prototype and design system', prices: ['GHS 4,500', 'GHS 8,000', 'GHS 18,000'] },
+      { name: 'Design audit / revamp', detail: 'Review and redesign of an existing product', prices: ['GHS 600', 'GHS 1,200', 'GHS 3,000'] },
+    ],
+    extras: [
+      {
+        title: 'Add-ons',
+        items: [
+          ['Extra screen', 'from GHS 200'],
+          ['Clickable prototype', 'from GHS 500'],
+          ['Design system', 'from GHS 1,500'],
+        ],
+      },
+    ],
+    terms: ['50% deposit to start', '2–3 revisions included', 'Figma files handed over'],
+  },
   websites: {
     label: 'Websites',
     service: 'Website Development',
@@ -824,6 +845,53 @@ export const PRICING = {
       },
     ],
     terms: ['50% deposit to start', '2–3 revisions included', 'Mobile-friendly on all plans'],
+  },
+  mobile: {
+    label: 'Mobile apps',
+    service: 'Mobile App Development',
+    packages: [
+      { name: 'MVP', detail: 'A single core flow, ready to test', prices: ['GHS 6,000', 'GHS 9,000', 'GHS 20,000'] },
+      { name: 'Standard app', detail: 'Auth, database and around five screens', prices: ['GHS 12,000', 'GHS 18,000', 'GHS 40,000'] },
+      { name: 'Advanced', detail: 'Payments, roles and an admin dashboard', prices: ['Quote', 'GHS 30,000', 'GHS 70,000'] },
+    ],
+    extras: [
+      {
+        title: 'Add-ons',
+        items: [
+          ['Push notifications', 'from GHS 1,000'],
+          ['App-store submission', 'from GHS 800'],
+          ['Monthly maintenance', 'from GHS 600/mo'],
+        ],
+      },
+    ],
+    terms: ['50% deposit to start', 'Built on a modern, secure stack', 'iOS & Android where applicable'],
+  },
+  graphic: {
+    label: 'Graphic & branding',
+    service: 'Graphic Design & Branding',
+    packages: [
+      { name: 'Flyer / poster', detail: 'Event, menu or campaign flyer', prices: ['GHS 100', 'GHS 200', 'GHS 500'] },
+      { name: 'Logo design', detail: 'Primary logo with core variations', prices: ['GHS 300', 'GHS 600', 'GHS 1,500'] },
+      { name: 'Brand identity kit', detail: 'Logo, colours, fonts and a usage guide', prices: ['GHS 1,200', 'GHS 2,500', 'GHS 6,000'] },
+      { name: 'Social media kit', detail: 'Reusable templates for your socials', prices: ['GHS 500', 'GHS 1,000', 'GHS 2,500'] },
+    ],
+    extras: [
+      {
+        title: 'Monthly packages',
+        items: [
+          ['Social creatives · 8/mo', 'GHS 800/mo'],
+        ],
+      },
+      {
+        title: 'Extras',
+        items: [
+          ['Business card', 'from GHS 200'],
+          ['Rush delivery', '+30%'],
+          ['Extra revision', 'from GHS 100'],
+        ],
+      },
+    ],
+    terms: ['50% deposit to start', '2–3 revisions included', 'Print- & web-ready files'],
   },
   motion: {
     label: 'Motion graphics',
@@ -855,6 +923,47 @@ export const PRICING = {
       },
     ],
     terms: ['50% deposit to start', '2 revisions included', 'HD files delivered'],
+  },
+  viz: {
+    label: '3D & viz',
+    service: '3D & Product Visualization',
+    packages: [
+      { name: 'Single product render', detail: 'One product, one hero angle', prices: ['GHS 600', 'GHS 1,000', 'GHS 2,500'] },
+      { name: 'Product set', detail: 'Three to five angles of one product', prices: ['GHS 1,500', 'GHS 2,800', 'GHS 6,500'] },
+      { name: 'Architectural still', detail: 'Exterior or interior visual', prices: ['GHS 2,500', 'GHS 4,500', 'GHS 10,000'] },
+      { name: 'Turntable / animation', detail: 'Per 10 seconds of animation', prices: ['GHS 1,500', 'GHS 3,000', 'GHS 7,000'] },
+    ],
+    extras: [
+      {
+        title: 'Add-ons',
+        items: [
+          ['Extra angle', 'from GHS 300'],
+          ['4K export', 'from GHS 300'],
+          ['Rush delivery', '+30%'],
+        ],
+      },
+    ],
+    terms: ['50% deposit to start', '1–2 revisions included', 'High-resolution files delivered'],
+  },
+  cyber: {
+    label: 'Cybersecurity',
+    service: 'Cybersecurity',
+    packages: [
+      { name: 'Website security check', detail: 'Vulnerability assessment and report', prices: ['GHS 1,500', 'GHS 3,000', 'GHS 7,000'] },
+      { name: 'Penetration test', detail: 'Hands-on web application test', prices: ['GHS 4,000', 'GHS 8,000', 'GHS 20,000'] },
+      { name: 'Hardening & monitoring', detail: 'Fixes, headers and monitoring setup', prices: ['GHS 2,000', 'GHS 4,000', 'GHS 9,000'] },
+      { name: 'Retest & report', detail: 'Re-check after fixes, with report', prices: ['GHS 800', 'GHS 1,500', 'GHS 3,500'] },
+    ],
+    extras: [
+      {
+        title: 'Ongoing',
+        items: [
+          ['Monthly monitoring', 'from GHS 800/mo'],
+          ['Incident support', 'from GHS 1,000'],
+        ],
+      },
+    ],
+    terms: ['50% deposit to start', 'Written report with every engagement', 'Authorised testing only'],
   },
 } as const;
 
