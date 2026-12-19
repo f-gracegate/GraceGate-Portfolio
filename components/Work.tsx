@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Code, Maximize2, Play, X } from 'lucide-react';
 import Link from 'next/link';
-import { CASE_STUDIES, CATEGORY_SERVICE } from '@/lib/data';
+import { CASE_STUDIES, CATEGORY_SERVICE, PORTFOLIO_GALLERIES } from '@/lib/data';
 import { PORTFOLIO_CATEGORIES, type PortfolioItem } from '@/lib/types';
 import { useContact } from './Providers';
 import { EASE, SectionHeading } from './ui/motion';
@@ -178,11 +178,26 @@ function Lightbox({
   const isDesign = DESIGN_CATEGORIES.has(item.category);
   const width = `min(88vw, calc((100svh - ${contain ? 340 : 290}px) * ${item.width / item.height}))`;
 
+  // Items with a gallery show multiple swipeable screens inside the lightbox.
+  const gallery = PORTFOLIO_GALLERIES[item.id] ?? null;
+  const inGallery = !!gallery && gallery.length > 0;
+  const [g, setG] = useState(0);
+  // Reset the gallery index when the open item changes (adjust-state-in-render).
+  const [galleryItemId, setGalleryItemId] = useState(item.id);
+  if (galleryItemId !== item.id) {
+    setGalleryItemId(item.id);
+    setG(0);
+  }
+  const nav = (d: number) => {
+    if (inGallery && gallery) setG((v) => Math.min(Math.max(v + d, 0), gallery.length - 1));
+    else onStep(d);
+  };
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
-      if (e.key === 'ArrowRight') onStep(1);
-      if (e.key === 'ArrowLeft') onStep(-1);
+      if (e.key === 'ArrowRight') nav(1);
+      if (e.key === 'ArrowLeft') nav(-1);
     };
     window.addEventListener('keydown', onKey);
     document.body.style.overflow = 'hidden';
@@ -190,7 +205,8 @@ function Lightbox({
       window.removeEventListener('keydown', onKey);
       document.body.style.overflow = '';
     };
-  }, [onClose, onStep]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [onClose, onStep, inGallery, gallery]);
 
   return (
     <motion.div
@@ -208,7 +224,9 @@ function Lightbox({
 
       <div className="relative z-10 flex items-center justify-between px-5 py-4 sm:px-8">
         <span className="font-mono text-xs text-fg/65">
-          {item.category} · {String(index + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
+          {inGallery && gallery
+            ? `${item.title} · ${String(g + 1).padStart(2, '0')} / ${String(gallery.length).padStart(2, '0')}`
+            : `${item.category} · ${String(index + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`}
         </span>
         <button
           onClick={onClose}
@@ -220,62 +238,107 @@ function Lightbox({
       </div>
 
       <div className="pointer-events-none relative z-10 flex min-h-0 flex-1 items-center justify-center px-4 sm:px-20">
-        <motion.div
-          key={item.id}
-          layoutId={`portfolio-${item.id}`}
-          className={`pointer-events-auto relative max-w-full overflow-hidden rounded-2xl shadow-2xl shadow-black/60 ${contain ? 'bg-white p-4 sm:p-8' : ''}`}
-          transition={{ type: 'spring', stiffness: 220, damping: 30 }}
-          drag={item.video ? false : 'x'}
-          dragConstraints={{ left: 0, right: 0 }}
-          dragElastic={0.25}
-          onDragEnd={(_, info) => {
-            if (info.offset.x < -80) onStep(1);
-            else if (info.offset.x > 80) onStep(-1);
-          }}
-        >
-          {item.video ? (
-            <video
-              key={item.video}
-              src={item.video}
-              poster={item.src}
-              autoPlay
-              controls
-              playsInline
-              loop
-              aria-label={`${item.title} for ${item.client}`}
-              className="block h-auto max-w-full bg-white"
-              style={{ width }}
-            />
-          ) : (
+        {inGallery && gallery ? (
+          <motion.div
+            key={`gallery-${item.id}`}
+            className="pointer-events-auto relative h-[60svh] w-[88vw] max-w-5xl overflow-hidden rounded-2xl"
+            drag="x"
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.25}
+            onDragEnd={(_, info) => {
+              if (info.offset.x < -80) nav(1);
+              else if (info.offset.x > 80) nav(-1);
+            }}
+          >
             <Image
-              src={item.src}
-              alt={`${item.title} for ${item.client}`}
-              width={item.width}
-              height={item.height}
+              key={g}
+              src={gallery[g]}
+              alt={`${item.title} — screen ${g + 1}`}
+              fill
               sizes="90vw"
               priority
               draggable={false}
-              className="block h-auto max-w-full select-none"
-              style={{ width }}
+              className="select-none object-contain"
             />
-          )}
-        </motion.div>
+          </motion.div>
+        ) : (
+          <motion.div
+            key={item.id}
+            layoutId={`portfolio-${item.id}`}
+            className={`pointer-events-auto relative max-w-full overflow-hidden rounded-2xl shadow-2xl shadow-black/60 ${contain ? 'bg-white p-4 sm:p-8' : ''}`}
+            transition={{ type: 'spring', stiffness: 220, damping: 30 }}
+            drag={item.video ? false : 'x'}
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.25}
+            onDragEnd={(_, info) => {
+              if (info.offset.x < -80) onStep(1);
+              else if (info.offset.x > 80) onStep(-1);
+            }}
+          >
+            {item.video ? (
+              <video
+                key={item.video}
+                src={item.video}
+                poster={item.src}
+                autoPlay
+                controls
+                playsInline
+                loop
+                aria-label={`${item.title} for ${item.client}`}
+                className="block h-auto max-w-full bg-white"
+                style={{ width }}
+              />
+            ) : (
+              <Image
+                src={item.src}
+                alt={`${item.title} for ${item.client}`}
+                width={item.width}
+                height={item.height}
+                sizes="90vw"
+                priority
+                draggable={false}
+                className="block h-auto max-w-full select-none"
+                style={{ width }}
+              />
+            )}
+          </motion.div>
+        )}
 
         <button
-          onClick={() => onStep(-1)}
-          aria-label="Previous item"
-          className="pointer-events-auto absolute left-3 top-1/2 hidden h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-contrast/15 bg-surface/70 text-fg/80 transition-colors hover:bg-brand-600 hover:text-fg sm:left-6 sm:grid"
+          onClick={() => nav(-1)}
+          disabled={inGallery && g === 0}
+          aria-label={inGallery ? 'Previous screen' : 'Previous item'}
+          className="pointer-events-auto absolute left-3 top-1/2 hidden h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-contrast/15 bg-surface/70 text-fg/80 transition-colors hover:bg-brand-600 hover:text-fg disabled:pointer-events-none disabled:opacity-30 sm:left-6 sm:grid"
         >
           <ChevronLeft size={20} />
         </button>
         <button
-          onClick={() => onStep(1)}
-          aria-label="Next item"
-          className="pointer-events-auto absolute right-3 top-1/2 hidden h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-contrast/15 bg-surface/70 text-fg/80 transition-colors hover:bg-brand-600 hover:text-fg sm:right-6 sm:grid"
+          onClick={() => nav(1)}
+          disabled={inGallery && !!gallery && g === gallery.length - 1}
+          aria-label={inGallery ? 'Next screen' : 'Next item'}
+          className="pointer-events-auto absolute right-3 top-1/2 hidden h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-contrast/15 bg-surface/70 text-fg/80 transition-colors hover:bg-brand-600 hover:text-fg disabled:pointer-events-none disabled:opacity-30 sm:right-6 sm:grid"
         >
           <ChevronRight size={20} />
         </button>
       </div>
+
+      {inGallery && gallery && (
+        <div className="relative z-10 mx-auto flex max-w-full items-center gap-2 overflow-x-auto px-5 py-3 sm:px-8">
+          {gallery.map((src, i) => (
+            <button
+              key={src}
+              onClick={() => setG(i)}
+              aria-label={`Screen ${i + 1}`}
+              aria-current={i === g}
+              className={`relative h-12 w-16 shrink-0 overflow-hidden rounded-lg border transition-all ${
+                i === g ? 'border-brand-500 ring-1 ring-brand-500' : 'border-contrast/15 opacity-55 hover:opacity-100'
+              }`}
+            >
+              <Image src={src} alt="" fill sizes="64px" className="object-cover" />
+            </button>
+          ))}
+        </div>
+      )}
 
       <AnimatePresence mode="wait">
         <motion.div
