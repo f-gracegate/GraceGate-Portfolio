@@ -19,7 +19,7 @@ export default function Services({ services }: { services: ServiceItem[] }) {
           index="03" eyebrow="Services"
           title="What I can do for you."
           highlight={['you.']}
-          description="Six services, one person to talk to: design, development, motion and security."
+          description="One person to talk to for design, development, 3D visualization, motion and security."
         />
 
         <div className="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
