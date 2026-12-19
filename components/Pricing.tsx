@@ -18,6 +18,7 @@ export default function Pricing({ pricing }: { pricing: PricingContent }) {
   // E-commerce has its own dedicated block below the table, so keep it out of
   // the client-type table on the Websites tab.
   const tablePackages = card.id === 'websites' ? card.packages.filter((p) => !/e-commerce/i.test(p.name)) : card.packages;
+  const bd = card.breakdown;
 
   return (
     <section id="pricing" className="relative scroll-mt-24 py-20 sm:py-28">
@@ -58,6 +59,10 @@ export default function Pricing({ pricing }: { pricing: PricingContent }) {
             transition={{ duration: 0.35, ease: EASE }}
             className="mt-12"
           >
+            {card.blurb && (
+              <p className="mb-8 max-w-3xl text-sm leading-relaxed text-fg/70 sm:text-base">{card.blurb}</p>
+            )}
+
             {/* Desktop / tablet: table */}
             <div className="hidden overflow-hidden rounded-3xl border border-contrast/[0.08] md:block">
               <table className="w-full text-left">
@@ -130,6 +135,67 @@ export default function Pricing({ pricing }: { pricing: PricingContent }) {
                 </div>
               ))}
             </div>
+
+            {bd && (
+              <div className="mt-5 overflow-hidden rounded-3xl border border-contrast/[0.08]">
+                <button
+                  type="button"
+                  onClick={() => setShowBreakdown((v) => !v)}
+                  aria-expanded={showBreakdown}
+                  className="flex w-full items-center justify-between gap-4 p-6 text-left transition-colors hover:bg-contrast/[0.02]"
+                >
+                  <span>
+                    <span className="font-display text-base font-semibold text-fg">Where your budget goes</span>
+                    <span className="mt-1 block text-sm text-fg/65">A plain-English breakdown of a {card.label} project, step by step.</span>
+                  </span>
+                  <ChevronDown size={18} aria-hidden className={`shrink-0 text-fg/60 transition-transform duration-300 ${showBreakdown ? 'rotate-180' : ''}`} />
+                </button>
+                <AnimatePresence initial={false}>
+                  {showBreakdown && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.35, ease: EASE }}
+                      className="overflow-hidden"
+                    >
+                      <div className="border-t border-contrast/[0.08] p-6">
+                        <p className="max-w-2xl text-sm leading-relaxed text-fg/70">{bd.intro}</p>
+                        <ol className="mt-6 space-y-5">
+                          {bd.items.map((it, i) => {
+                            const pct = Math.round((it.cost / bd.total) * 100);
+                            return (
+                              <li key={it.name}>
+                                <div className="flex items-baseline justify-between gap-4">
+                                  <span className="font-medium text-fg">
+                                    <span className="mr-2 font-mono text-xs text-accent-weak">{String(i + 1).padStart(2, '0')}</span>
+                                    {it.name}
+                                  </span>
+                                  <span className="shrink-0 font-display font-semibold tabular-nums text-fg">
+                                    {bd.currency} {it.cost.toLocaleString()}
+                                  </span>
+                                </div>
+                                <div aria-hidden className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-contrast/[0.06]">
+                                  <div className="h-full rounded-full bg-gradient-to-r from-brand-500 to-brand-700" style={{ width: `${pct}%` }} />
+                                </div>
+                                <p className="mt-2 text-sm leading-relaxed text-fg/65">{it.covers}</p>
+                              </li>
+                            );
+                          })}
+                        </ol>
+                        <div className="mt-6 flex items-baseline justify-between gap-4 border-t border-contrast/[0.08] pt-4">
+                          <span className="font-display text-base font-semibold text-fg">Total</span>
+                          <span className="font-display text-lg font-semibold tabular-nums text-fg">
+                            {bd.currency} {bd.total.toLocaleString()}
+                          </span>
+                        </div>
+                        {bd.note && <p className="mt-4 max-w-3xl text-xs leading-relaxed text-fg/60">{bd.note}</p>}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            )}
 
             {card.id === 'websites' && (
               <div className="mt-10">

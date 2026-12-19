@@ -799,6 +799,7 @@ export const PRICING = {
   uiux: {
     label: 'UI/UX Design',
     service: 'UI/UX Design',
+    blurb: 'This is how your app or website looks and works, designed before any code is written. Good design helps customers find what they need and trust you. Pick Wireframes for a simple layout, the UI design kit for finished build-ready screens, or Full product design for a brand-new product end to end.',
     packages: [
       { name: 'Wireframes & flows', detail: 'Up to ~5 screens: user flows and wireframes', prices: ['GHS 800', 'GHS 1,500', 'GHS 3,500'] },
       { name: 'UI design kit', detail: 'High-fidelity screens and reusable components', prices: ['GHS 2,000', 'GHS 3,500', 'GHS 8,000'] },
@@ -816,10 +817,25 @@ export const PRICING = {
       },
     ],
     terms: ['50% deposit to start', '2–3 revisions included', 'Figma files handed over'],
+    breakdown: {
+      intro: 'Where the budget goes on a full product design, using the small-business GHS 8,000 package as the example.',
+      total: 8000,
+      currency: 'GHS',
+      items: [
+        { name: 'Research & discovery', cost: 1200, covers: 'Understanding your users, competitors and goals.' },
+        { name: 'User flows & structure', cost: 1000, covers: 'Mapping every screen and how people move between them.' },
+        { name: 'Wireframes', cost: 1200, covers: 'The layout of each screen in simple black-and-white form.' },
+        { name: 'High-fidelity UI design', cost: 2600, covers: 'The polished, on-brand look of every screen.' },
+        { name: 'Interactive prototype', cost: 1000, covers: 'A clickable version you can test before building.' },
+        { name: 'Design system & handover', cost: 1000, covers: 'Reusable components and the files a developer builds from.' },
+      ],
+      note: 'A representative allocation of the fee, not a line-item invoice. Final scope is agreed up front.',
+    },
   },
   websites: {
     label: 'Websites',
     service: 'Website Development',
+    blurb: 'Your website is the online home of your business, where people find you, see what you offer and get in touch or buy. Choose Starter for one strong page, Standard for a full small-business site, or E-commerce to sell and take payment online.',
     packages: [
       { name: 'Starter', detail: '1-page site, portfolio or landing page', prices: ['GHS 1,000', 'GHS 1,500', 'GHS 3,000'] },
       { name: 'Standard', detail: 'Up to 5 pages: Home, About, Services, Gallery, Contact', prices: ['GHS 2,500', 'GHS 3,500', 'GHS 8,000'] },
@@ -849,6 +865,7 @@ export const PRICING = {
   mobile: {
     label: 'Mobile apps',
     service: 'Mobile App Development',
+    blurb: 'A mobile app is software your customers install on their phone. Start with an MVP to test one core idea cheaply, choose Standard for a complete app with accounts and data, or go Advanced for payments, user roles and an admin dashboard.',
     packages: [
       { name: 'MVP', detail: 'A single core flow, ready to test', prices: ['GHS 6,000', 'GHS 9,000', 'GHS 20,000'] },
       { name: 'Standard app', detail: 'Auth, database and around five screens', prices: ['GHS 12,000', 'GHS 18,000', 'GHS 40,000'] },
@@ -865,10 +882,26 @@ export const PRICING = {
       },
     ],
     terms: ['50% deposit to start', 'Built on a modern, secure stack', 'iOS & Android where applicable'],
+    breakdown: {
+      intro: 'Where the budget goes on a standard app build, using the small-business GHS 18,000 package as the example.',
+      total: 18000,
+      currency: 'GHS',
+      items: [
+        { name: 'Planning & app design', cost: 2500, covers: 'Deciding features and designing the screens.' },
+        { name: 'Core app build (frontend)', cost: 5000, covers: 'Building the screens users tap through.' },
+        { name: 'Backend & database', cost: 4000, covers: 'Where accounts and data are stored securely.' },
+        { name: 'Key features & integrations', cost: 3000, covers: 'The main things the app does, such as lists, forms and notifications.' },
+        { name: 'Secure accounts & login', cost: 1500, covers: 'Sign-up, login and protecting user data.' },
+        { name: 'Testing & bug fixing', cost: 1000, covers: 'Making sure it works on real phones.' },
+        { name: 'App-store setup & handover', cost: 1000, covers: 'Publishing and handing it over to you.' },
+      ],
+      note: 'A representative allocation of the fee, not a line-item invoice. Final scope is agreed up front.',
+    },
   },
   graphic: {
     label: 'Graphic & branding',
     service: 'Graphic Design & Branding',
+    blurb: 'This is the visual side of your business: your logo, colours and the flyers and posts people see. Pick a Flyer for a one-off, a Logo or Brand identity kit for a lasting look, or the Social media kit for ready-to-post templates.',
     packages: [
       { name: 'Flyer / poster', detail: 'Event, menu or campaign flyer', prices: ['GHS 100', 'GHS 200', 'GHS 500'] },
       { name: 'Logo design', detail: 'Primary logo with core variations', prices: ['GHS 300', 'GHS 600', 'GHS 1,500'] },
@@ -892,10 +925,25 @@ export const PRICING = {
       },
     ],
     terms: ['50% deposit to start', '2–3 revisions included', 'Print- & web-ready files'],
+    breakdown: {
+      intro: 'Where the budget goes on a brand identity kit, using the small-business GHS 2,500 package as the example.',
+      total: 2500,
+      currency: 'GHS',
+      items: [
+        { name: 'Brand discovery', cost: 300, covers: 'Understanding your business and style.' },
+        { name: 'Logo concepts', cost: 700, covers: 'Several logo directions to choose from.' },
+        { name: 'Final logo & variations', cost: 600, covers: 'The chosen logo in all the versions you will need.' },
+        { name: 'Colours & fonts', cost: 400, covers: 'Your brand palette and typefaces.' },
+        { name: 'Brand guide', cost: 300, covers: 'A simple document showing how to use it all.' },
+        { name: 'Files & handover', cost: 200, covers: 'Every file format for print and web.' },
+      ],
+      note: 'A representative allocation of the fee, not a line-item invoice. Final scope is agreed up front.',
+    },
   },
   motion: {
     label: 'Motion graphics',
     service: 'Motion Graphics',
+    blurb: 'Short animated videos and moving graphics for social media, adverts and events, which grab far more attention than still images. Pick a single piece for a one-off, or a monthly package to keep posting regularly.',
     packages: [
       { name: 'Animated Flyer', detail: 'Animated poster for status & socials', prices: ['GHS 150', 'GHS 250', 'GHS 600'] },
       { name: 'Logo Animation', detail: '5–10 second logo reveal', prices: ['GHS 300', 'GHS 500', 'GHS 1,500'] },
@@ -923,10 +971,25 @@ export const PRICING = {
       },
     ],
     terms: ['50% deposit to start', '2 revisions included', 'HD files delivered'],
+    breakdown: {
+      intro: 'Where the budget goes on an explainer video, using the small-business GHS 3,000 package as the example.',
+      total: 3000,
+      currency: 'GHS',
+      items: [
+        { name: 'Script & storyboard', cost: 600, covers: 'The words and a frame-by-frame plan.' },
+        { name: 'Voice-over & music', cost: 400, covers: 'Narration and a soundtrack.' },
+        { name: 'Illustration & assets', cost: 700, covers: 'The graphics that appear on screen.' },
+        { name: 'Animation', cost: 900, covers: 'Bringing everything to life.' },
+        { name: 'Revisions & sound mix', cost: 250, covers: 'Your changes and the final audio polish.' },
+        { name: 'Final export & formats', cost: 150, covers: 'Delivered sized for every platform.' },
+      ],
+      note: 'A representative allocation of the fee, not a line-item invoice. Final scope is agreed up front.',
+    },
   },
   viz: {
     label: '3D & viz',
     service: '3D & Product Visualization',
+    blurb: 'Photoreal 3D images of a product or building before it physically exists, ideal for shops, ads, pitches and property. Pick a Single render for one shot, a Product set for several angles, an Architectural still for buildings, or Animation for a moving showcase.',
     packages: [
       { name: 'Single product render', detail: 'One product, one hero angle', prices: ['GHS 600', 'GHS 1,000', 'GHS 2,500'] },
       { name: 'Product set', detail: 'Three to five angles of one product', prices: ['GHS 1,500', 'GHS 2,800', 'GHS 6,500'] },
@@ -944,10 +1007,25 @@ export const PRICING = {
       },
     ],
     terms: ['50% deposit to start', '1–2 revisions included', 'High-resolution files delivered'],
+    breakdown: {
+      intro: 'Where the budget goes on an architectural still, using the small-business GHS 4,500 package as the example.',
+      total: 4500,
+      currency: 'GHS',
+      items: [
+        { name: 'Reference & setup', cost: 500, covers: 'Gathering plans and references.' },
+        { name: '3D modelling', cost: 1500, covers: 'Building the structure in 3D.' },
+        { name: 'Materials & textures', cost: 800, covers: 'Surfaces like wood, glass and concrete.' },
+        { name: 'Lighting & camera', cost: 700, covers: 'Setting the mood and the shot.' },
+        { name: 'Rendering', cost: 600, covers: 'The computer producing the final image.' },
+        { name: 'Post-processing & delivery', cost: 400, covers: 'Final touch-ups and high-resolution export.' },
+      ],
+      note: 'A representative allocation of the fee, not a line-item invoice. Final scope is agreed up front.',
+    },
   },
   cyber: {
     label: 'Cybersecurity',
     service: 'Cybersecurity',
+    blurb: 'Checking your website or app for weaknesses before criminals find them, then fixing them. Start with a Security check to see where you stand, add a Penetration test for a deeper hands-on test, or Hardening and monitoring to stay protected over time.',
     packages: [
       { name: 'Website security check', detail: 'Vulnerability assessment and report', prices: ['GHS 1,500', 'GHS 3,000', 'GHS 7,000'] },
       { name: 'Penetration test', detail: 'Hands-on web application test', prices: ['GHS 4,000', 'GHS 8,000', 'GHS 20,000'] },
@@ -964,6 +1042,20 @@ export const PRICING = {
       },
     ],
     terms: ['50% deposit to start', 'Written report with every engagement', 'Authorised testing only'],
+    breakdown: {
+      intro: 'Where the budget goes on a penetration test, using the small-business GHS 8,000 package as the example.',
+      total: 8000,
+      currency: 'GHS',
+      items: [
+        { name: 'Scoping & planning', cost: 1000, covers: 'Agreeing what will be tested, safely and legally.' },
+        { name: 'Reconnaissance & mapping', cost: 1200, covers: 'Finding every part of the system to check.' },
+        { name: 'Vulnerability testing', cost: 2500, covers: 'Actively looking for weaknesses.' },
+        { name: 'Safe exploitation', cost: 1500, covers: 'Confirming which weaknesses are real.' },
+        { name: 'Report & risk ratings', cost: 1200, covers: 'A clear write-up of what was found and how serious it is.' },
+        { name: 'Fix guidance & retest', cost: 600, covers: 'Advice on fixing, and a re-check afterwards.' },
+      ],
+      note: 'A representative allocation of the fee, not a line-item invoice. Final scope is agreed up front.',
+    },
   },
 } as const;
 

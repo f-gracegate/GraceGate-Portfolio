@@ -29,12 +29,20 @@ const STATIC_PRICING: PricingContent = {
     id,
     label: c.label,
     service: c.service,
+    blurb: 'blurb' in c ? c.blurb : undefined,
     packages: c.packages.map((p) => ({ name: p.name, detail: p.detail, prices: [...p.prices] })),
     extras: c.extras.map((e) => ({
       title: e.title,
       items: e.items.map((it) => [it[0], it[1]] as [string, string]),
     })),
     terms: [...c.terms],
+    breakdown: 'breakdown' in c ? {
+      intro: c.breakdown.intro,
+      total: c.breakdown.total,
+      currency: c.breakdown.currency,
+      items: c.breakdown.items.map((it) => ({ name: it.name, cost: it.cost, covers: it.covers })),
+      note: c.breakdown.note,
+    } : undefined,
   })),
 };
 
