@@ -1,12 +1,12 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { ArrowUpRight, Check, Clapperboard, Globe, Palette, PenTool, ShieldCheck, Smartphone, type LucideIcon } from 'lucide-react';
+import { ArrowUpRight, Box, Check, Clapperboard, Globe, Palette, PenTool, ShieldCheck, Smartphone, type LucideIcon } from 'lucide-react';
 import type { ServiceItem } from '@/lib/siteContentShared';
 import { useContact } from './Providers';
 import { EASE, SectionHeading, SpotlightCard } from './ui/motion';
 
-const ICONS: Record<string, LucideIcon> = { PenTool, Globe, Smartphone, Palette, Clapperboard, ShieldCheck };
+const ICONS: Record<string, LucideIcon> = { PenTool, Globe, Smartphone, Palette, Clapperboard, ShieldCheck, Box };
 
 export default function Services({ services }: { services: ServiceItem[] }) {
   const { openContact } = useContact();

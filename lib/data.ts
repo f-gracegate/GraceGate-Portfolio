@@ -92,6 +92,7 @@ export const TRUSTED_BRANDS = [
 /** Skills grouped by discipline, shown in the Capabilities section. */
 export const CAPABILITIES: CapabilityGroup[] = [
   { category: 'Design', iconName: 'Palette', items: ['UI/UX & product design', 'Figma', 'Brand identity', 'Flyers & print', 'Motion graphics'] },
+  { category: '3D & Visualization', iconName: 'Box', items: ['Blender', 'Cycles rendering', 'Hard-surface & product modeling', 'Architectural visualization', 'Lighting, shading & materials'] },
   { category: 'Frontend', iconName: 'Code2', items: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Accessibility (WCAG)', 'QR codes'] },
   { category: 'Backend & data', iconName: 'Database', items: ['Supabase', 'PostgreSQL', 'Row-Level Security', 'Role-based access', 'REST APIs', 'MongoDB', 'Python', 'Excel/report exports'] },
   { category: 'Security', iconName: 'ShieldCheck', items: ['Penetration testing', 'Vulnerability assessment', 'Burp Suite', 'Kali Linux', 'Nmap & Wireshark', 'CSP & security headers'] },
@@ -158,6 +159,18 @@ export const SERVICES_DATA: ServiceItem[] = [
       'Animated promos and ad creatives',
       'Short-form social videos',
       'Formats sized for every platform',
+    ],
+  },
+  {
+    id: '3d-visualization',
+    title: '3D & Product Visualization',
+    iconName: 'Box',
+    description: 'Photoreal 3D renders that show a product or building before it exists — modelled, textured and lit in Blender for store pages, pitch decks, ads and architectural previews.',
+    features: [
+      'Hard-surface and product modelling',
+      'Architectural and interior visualization',
+      'Studio lighting, materials and shading',
+      'High-resolution still renders (Cycles)',
     ],
   },
   {
@@ -248,6 +261,32 @@ export const WHY_CHOOSE_DATA: WhyChooseItem[] = [
 
 /** Development and security projects (design work lives in DESIGN_DATA). */
 const PORTFOLIO_DATA: ProjectItem[] = [
+  {
+    id: 't1',
+    title: 'Waterfront villa visualization',
+    client: 'Personal project',
+    category: '3D & Visualization',
+    tag: 'Architectural render · Blender',
+    description: 'A modern two-storey waterfront villa modelled and rendered in Blender (Cycles). A timber-screened upper floor, glazed living spaces and a landscaped seawall, lit for dusk with a warm interior glow against a soft evening sky.',
+    technologies: ['Blender', 'Cycles', '3D Modeling', 'Lighting', 'Architectural viz'],
+    src: '/projects/villa.webp',
+    width: 1600,
+    height: 936,
+    fit: 'cover',
+  },
+  {
+    id: 't2',
+    title: 'Drone kit product visualization',
+    client: 'Personal study',
+    category: '3D & Visualization',
+    tag: 'Product render · Blender',
+    description: 'A hard-surface product-visualization study of a compact camera drone and its full kit — airframe, controller, spare batteries, ND filters and carry case — modelled and rendered in Blender (Cycles) under studio lighting. A personal study, not affiliated with any brand.',
+    technologies: ['Blender', 'Cycles', 'Hard-surface modeling', 'Product viz', 'Studio lighting'],
+    src: '/projects/drone-kit.webp',
+    width: 1600,
+    height: 1247,
+    fit: 'cover',
+  },
   {
     id: 'w1',
     title: 'GraceGate Store e-commerce website',
@@ -735,6 +774,7 @@ export const CATEGORY_SERVICE: Record<PortfolioCategory, string> = {
   'Logos & Branding': 'Graphic Design & Branding',
   'Websites & Apps': 'Website Development',
   'Motion Graphics': 'Motion Graphics',
+  '3D & Visualization': '3D & Product Visualization',
   Cybersecurity: 'Cybersecurity',
 };
 
@@ -981,6 +1021,18 @@ export const FAQ_DATA: FaqItem[] = [
  * the lightbox. Keyed by item id; desktop and mobile screens.
  */
 export const PORTFOLIO_GALLERIES: Record<string, string[]> = {
+  t1: [
+    '/projects/villa/01-dusk-waterfront.webp',
+    '/projects/villa/02-three-quarter.webp',
+    '/projects/villa/03-garden-side.webp',
+    '/projects/villa/04-evening.webp',
+  ],
+  t2: [
+    '/projects/drone/01-front.webp',
+    '/projects/drone/02-three-quarter.webp',
+    '/projects/drone/03-three-quarter-right.webp',
+    '/projects/drone/04-elevated.webp',
+  ],
   w2: [
     '/projects/ggp/01-hero.webp',
     '/projects/ggp/02-services.webp',
