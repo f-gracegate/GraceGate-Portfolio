@@ -99,7 +99,7 @@ export const CAPABILITIES: CapabilityGroup[] = [
   { category: 'Cloud & delivery', iconName: 'Cloud', items: ['Vercel', 'AWS', 'GitHub', 'CI/CD', 'Core Web Vitals'] },
 ];
 
-/** The six services, in the order they appear on the CV ("What I deliver"). */
+/** The services, in the order they appear on the CV ("What I deliver"). */
 export const SERVICES_DATA: ServiceItem[] = [
   {
     id: 'ui-ux',
