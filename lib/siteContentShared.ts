@@ -17,15 +17,35 @@ export interface PricingExtra {
   items: [string, string][];
 }
 
+export interface PricingBreakdownItem {
+  name: string;
+  cost: number;
+  /** Plain-language explanation of what this step covers */
+  covers: string;
+}
+
+export interface PricingBreakdown {
+  /** Which package this breaks down, e.g. "a standard app build" */
+  intro: string;
+  total: number;
+  currency: string;
+  items: PricingBreakdownItem[];
+  note?: string;
+}
+
 export interface PricingCard {
   id: string;
   /** Tab label, e.g. "Websites" */
   label: string;
   /** Service name used to pre-fill the quote request */
   service: string;
+  /** Plain-language explainer for clients: what it is and how to choose */
+  blurb?: string;
   packages: PricingPackage[];
   extras: PricingExtra[];
   terms: string[];
+  /** Optional "where your budget goes" cost breakdown of a headline package */
+  breakdown?: PricingBreakdown;
 }
 
 export interface PricingContent {
