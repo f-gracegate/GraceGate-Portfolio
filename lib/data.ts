@@ -1065,4 +1065,32 @@ export const PORTFOLIO_GALLERIES: Record<string, string[]> = {
     '/projects/hunter/09-mobile-stay-detail.webp',
     '/projects/hunter/10-mobile-bus.webp',
   ],
+  w11: [
+    '/projects/ce/01-home.webp',
+    '/projects/ce/02-who-we-are.webp',
+    '/projects/ce/03-hope.webp',
+    '/projects/ce/04-grace-hub.webp',
+    '/projects/ce/05-mobile-home.webp',
+    '/projects/ce/06-mobile-hope.webp',
+  ],
+  w13: [
+    '/projects/gghr/01-home.webp',
+    '/projects/gghr/02-features-menu.webp',
+    '/projects/gghr/03-mobile-home.webp',
+  ],
+  w14: [
+    '/projects/gtm/06-desktop.webp',
+    '/projects/gtm/01-board.webp',
+    '/projects/gtm/02-workgroups.webp',
+    '/projects/gtm/03-calendar.webp',
+    '/projects/gtm/04-settings.webp',
+    '/projects/gtm/05-add-task.webp',
+  ],
+  w15: [
+    '/projects/wc/01-builder.webp',
+    '/projects/wc/02-round.webp',
+    '/projects/wc/03-renderer.webp',
+    '/projects/wc/04-mobile-preview.webp',
+    '/projects/wc/05-mobile-controls.webp',
+  ],
 };
