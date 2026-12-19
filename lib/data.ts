@@ -1137,4 +1137,19 @@ export const PORTFOLIO_GALLERIES: Record<string, string[]> = {
     '/projects/vam/08-mobile-findings.webp',
     '/projects/vam/09-mobile-assets.webp',
   ],
+  w1: [
+    '/projects/ggstore/01-home.webp',
+    '/projects/ggstore/02-shop.webp',
+    '/projects/ggstore/03-product.webp',
+    '/projects/ggstore/04-cart.webp',
+    '/projects/ggstore/05-mobile-home.webp',
+    '/projects/ggstore/06-mobile-shop.webp',
+  ],
+  w5: [
+    '/projects/popdaddy/01-home.webp',
+    '/projects/popdaddy/02-shop.webp',
+    '/projects/popdaddy/03-product.webp',
+    '/projects/popdaddy/04-mobile-home.webp',
+    '/projects/popdaddy/05-mobile-shop.webp',
+  ],
 };
