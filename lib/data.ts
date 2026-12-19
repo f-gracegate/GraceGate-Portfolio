@@ -975,3 +975,22 @@ export const FAQ_DATA: FaqItem[] = [
     a: 'Tell me about your project through the contact form or on WhatsApp. I reply within one business day with a plan and a quote.',
   },
 ];
+
+/**
+ * Extra preview images for a portfolio item, shown as a swipeable gallery in
+ * the lightbox. Keyed by item id; desktop and mobile screens.
+ */
+export const PORTFOLIO_GALLERIES: Record<string, string[]> = {
+  w9: [
+    '/projects/tcda/01-landing.webp',
+    '/projects/tcda/02-nss-dashboard.webp',
+    '/projects/tcda/03-nss-application.webp',
+    '/projects/tcda/04-nss-slip.webp',
+    '/projects/tcda/05-hr-applications.webp',
+    '/projects/tcda/06-hr-review.webp',
+    '/projects/tcda/07-admin-dashboard.webp',
+    '/projects/tcda/08-mobile-nss.webp',
+    '/projects/tcda/09-mobile-hr.webp',
+    '/projects/tcda/10-mobile-landing.webp',
+  ],
+};
