@@ -288,6 +288,18 @@ const PORTFOLIO_DATA: ProjectItem[] = [
     fit: 'cover',
   },
   {
+    id: 'l1',
+    title: 'Kele Bites logo',
+    client: 'Kele Bites',
+    category: 'Logos & Branding',
+    tag: 'Logo Design',
+    description: 'Wordmark and logo for Kele Bites, a kelewele food business: a bold gold display cap "Kele" paired with a flowing white script "Bites" on black, with a subtle patterned texture for a premium, appetising feel.',
+    src: '/projects/kele-bites-logo.webp',
+    width: 1600,
+    height: 928,
+    fit: 'cover',
+  },
+  {
     id: 'w1',
     title: 'GraceGate Store e-commerce website',
     client: 'GraceGate Store',
