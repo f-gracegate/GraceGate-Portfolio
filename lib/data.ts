@@ -981,6 +981,18 @@ export const FAQ_DATA: FaqItem[] = [
  * the lightbox. Keyed by item id; desktop and mobile screens.
  */
 export const PORTFOLIO_GALLERIES: Record<string, string[]> = {
+  w6: [
+    '/projects/ggsm/01-overview.webp',
+    '/projects/ggsm/02-point-of-sale.webp',
+    '/projects/ggsm/03-inventory.webp',
+    '/projects/ggsm/04-purchases.webp',
+    '/projects/ggsm/05-finances.webp',
+    '/projects/ggsm/06-places.webp',
+    '/projects/ggsm/07-customers.webp',
+    '/projects/ggsm/08-mobile-overview.webp',
+    '/projects/ggsm/09-mobile-point-of-sale.webp',
+    '/projects/ggsm/10-mobile-finances.webp',
+  ],
   w9: [
     '/projects/tcda/01-landing.webp',
     '/projects/tcda/02-nss-dashboard.webp',
