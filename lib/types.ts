@@ -62,6 +62,7 @@ export const PORTFOLIO_CATEGORIES = [
   'Logos & Branding',
   'Websites & Apps',
   'Motion Graphics',
+  '3D & Visualization',
   'Cybersecurity',
 ] as const;
 

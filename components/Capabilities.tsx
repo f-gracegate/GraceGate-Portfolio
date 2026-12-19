@@ -1,11 +1,11 @@
 'use client';
 
 import { motion } from 'motion/react';
-import { Cloud, Code2, Database, Palette, ShieldCheck, type LucideIcon } from 'lucide-react';
+import { Box, Cloud, Code2, Database, Palette, ShieldCheck, type LucideIcon } from 'lucide-react';
 import { CAPABILITIES, TRUSTED_BRANDS } from '@/lib/data';
 import { EASE, SectionHeading, SpotlightCard } from './ui/motion';
 
-const ICONS: Record<string, LucideIcon> = { Palette, Code2, Database, ShieldCheck, Cloud };
+const ICONS: Record<string, LucideIcon> = { Palette, Code2, Database, ShieldCheck, Cloud, Box };
 
 export default function Capabilities() {
   return (

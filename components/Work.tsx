@@ -440,7 +440,7 @@ export default function Work({ allItems }: { allItems: PortfolioItem[] }) {
           index="05" eyebrow="Portfolio"
           title="Selected work."
           highlight={['work.']}
-          description="Flyers, logos, websites, motion graphics and security work. Pick a category or open any piece to see it full size."
+          description="Flyers, logos, websites, motion graphics, 3D visualization and security work. Pick a category or open any piece to see it full size."
         />
 
         <LayoutGroup>
