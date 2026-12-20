@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, Briefcase, LayoutGrid, Sparkles, Tag, User, Workflow, type LucideIcon } from 'lucide-react';
 import { useContact } from './Providers';
 
@@ -18,9 +19,9 @@ const ITEMS: Item[] = [
 
 const R = 22;
 const C = 2 * Math.PI * R;
-const W = 108; // dock width; its right edge sits flush on the screen bezel
+const W = 108; // dock width; right edge sits flush on the bezel
 const L = 14; // body's left edge
-const K = 78; // vertical span of each ogee (flare + scoop)
+const K = 82; // vertical span of each ogee (flare + scoop)
 
 function Ring({ item, on }: { item: Item; on: boolean }) {
   const Icon = item.icon;
@@ -35,14 +36,21 @@ function Ring({ item, on }: { item: Item; on: boolean }) {
           r={R}
           fill="none"
           stroke={item.color}
-          strokeWidth="3"
+          strokeWidth={on ? 3.5 : 3}
           strokeLinecap="round"
           strokeDasharray={`${frac * C} ${C}`}
-          style={{ opacity: on ? 1 : 0.7, filter: on ? `drop-shadow(0 0 6px ${item.color})` : 'none', transition: 'stroke-dasharray .4s ease, opacity .3s' }}
+          style={{
+            opacity: on ? 1 : 0.65,
+            filter: on ? `drop-shadow(0 0 7px ${item.color})` : 'none',
+            transition: 'stroke-dasharray .45s cubic-bezier(.22,1,.36,1), opacity .3s, stroke-width .3s',
+          }}
         />
       </svg>
-      <span className="grid h-9 w-9 place-items-center rounded-full bg-white/[0.06] transition-colors" style={on ? { backgroundColor: `${item.color}26` } : undefined}>
-        <Icon size={17} style={{ color: on ? item.color : 'rgba(255,255,255,0.65)' }} />
+      <span
+        className="grid h-9 w-9 place-items-center rounded-full bg-white/[0.06] transition-all duration-300 group-hover:bg-white/[0.12]"
+        style={on ? { backgroundColor: `${item.color}26`, boxShadow: `0 0 16px ${item.color}55` } : undefined}
+      >
+        <Icon size={17} style={{ color: on ? item.color : 'rgba(255,255,255,0.65)' }} className="transition-colors duration-300 group-hover:text-white" />
       </span>
     </span>
   );
@@ -50,11 +58,12 @@ function Ring({ item, on }: { item: Item; on: boolean }) {
 
 /**
  * Desktop-only floating vertical dock on the right bezel. An organic ogee
- * silhouette (flares out into the bezel, scoops in toward the page) drawn as an
- * SVG, with ringed icons over it and a detached FAB tucked beneath.
+ * silhouette (flares into the bezel, scoops toward the page) drawn as SVG, with
+ * ringed icons that track the section in view and a detached FAB tucked beneath.
  */
 export default function SideDock() {
   const { openContact } = useContact();
+  const reduce = useReducedMotion();
   const [active, setActive] = useState('');
   const colRef = useRef<HTMLDivElement>(null);
   const [h, setH] = useState(0);
@@ -84,51 +93,71 @@ export default function SideDock() {
 
   const go = (id: string) => {
     const el = document.getElementById(id);
-    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' });
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: reduce ? 'auto' : 'smooth' });
   };
 
-  // Ogee top-right -> body-left-top, straight left edge, ogee body-left-bottom -> bottom-right, flush bezel up.
   const path = h
-    ? `M ${W} 0 C ${W} ${K * 0.6} ${L} ${K * 0.26} ${L} ${K} L ${L} ${h - K} C ${L} ${h - K * 0.26} ${W} ${h - K * 0.6} ${W} ${h} Z`
+    ? `M ${W} 0 C ${W} ${K * 0.58} ${L} ${K * 0.24} ${L} ${K} L ${L} ${h - K} C ${L} ${h - K * 0.24} ${W} ${h - K * 0.58} ${W} ${h} Z`
     : '';
 
   return (
-    <aside aria-label="Section navigation" className="fixed right-0 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center gap-2 lg:flex">
+    <motion.aside
+      aria-label="Section navigation"
+      initial={reduce ? false : { opacity: 0, x: 48 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.4 }}
+      className="fixed right-0 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center gap-2 lg:flex"
+    >
       <div className="relative">
         {h > 0 && (
-          <svg
-            aria-hidden
-            width={W}
-            height={h}
-            viewBox={`0 0 ${W} ${h}`}
-            className="absolute right-0 top-0"
-            style={{ filter: 'drop-shadow(0 16px 34px rgba(0,0,0,0.5))' }}
-          >
+          <svg aria-hidden width={W} height={h} viewBox={`0 0 ${W} ${h}`} className="absolute right-0 top-0" style={{ filter: 'drop-shadow(0 18px 38px rgba(0,0,0,0.5))' }}>
+            <defs>
+              <linearGradient id="dock-sheen" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#ffffff" stopOpacity="0.07" />
+                <stop offset="0.5" stopColor="#ffffff" stopOpacity="0" />
+              </linearGradient>
+            </defs>
             <path d={path} className="dock-fill" />
+            <path d={path} fill="url(#dock-sheen)" />
           </svg>
         )}
-        <div ref={colRef} className="relative flex flex-col items-center gap-3 py-12 pl-4 pr-11">
+        <div ref={colRef} className="relative flex flex-col items-center gap-3 py-[52px] pl-4 pr-11">
           {ITEMS.map((it) => {
             const on = active === it.id;
             return (
-              <button key={it.id} onClick={() => go(it.id)} aria-label={it.label} aria-current={on} className="flex flex-col items-center gap-1 outline-none">
+              <motion.button
+                key={it.id}
+                onClick={() => go(it.id)}
+                aria-label={it.label}
+                aria-current={on}
+                whileHover={reduce ? undefined : { scale: 1.09 }}
+                whileTap={reduce ? undefined : { scale: 0.94 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 26 }}
+                className="group flex flex-col items-center gap-1 outline-none"
+              >
                 <Ring item={it} on={on} />
-                <span className="text-[10px] font-medium leading-none transition-colors" style={{ color: on ? '#fff' : 'rgba(255,255,255,0.5)' }}>
+                <span
+                  className="text-[10px] font-medium leading-none transition-colors duration-300 group-hover:text-white/80"
+                  style={{ color: on ? '#fff' : 'rgba(255,255,255,0.5)' }}
+                >
                   {it.label}
                 </span>
-              </button>
+              </motion.button>
             );
           })}
         </div>
       </div>
 
-      <button
+      <motion.button
         onClick={() => openContact()}
         aria-label="Start a project"
-        className="tabbar-surface -mt-1 grid h-14 w-14 place-items-center rounded-full shadow-[0_14px_40px_-10px_rgba(0,0,0,0.6)] ring-1 ring-white/10 transition-transform hover:scale-105"
+        whileHover={reduce ? undefined : { scale: 1.07 }}
+        whileTap={reduce ? undefined : { scale: 0.94 }}
+        transition={{ type: 'spring', stiffness: 400, damping: 24 }}
+        className="group tabbar-surface -mt-1.5 grid h-14 w-14 place-items-center rounded-full shadow-[0_14px_40px_-10px_rgba(0,0,0,0.6)] ring-1 ring-white/10"
       >
-        <ArrowUpRight size={20} className="text-white" />
-      </button>
-    </aside>
+        <ArrowUpRight size={20} className="text-white transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+      </motion.button>
+    </motion.aside>
   );
 }
