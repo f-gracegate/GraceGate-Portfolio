@@ -24,7 +24,7 @@ export default function Footer() {
         <div className="lg:col-span-5">
           <Image src="/brand/gracegate-logo-light.png" alt="GraceGate" width={1066} height={679} className="h-20 w-auto" />
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-fg/70">
-            The studio of Francis Amoako: UI/UX and graphic design, websites and mobile apps, motion graphics and
+            GraceGate — a studio for UI/UX and graphic design, websites and mobile apps, motion graphics and
             cybersecurity, built with security in from day one.
           </p>
           <div className="mt-6 flex gap-2">
