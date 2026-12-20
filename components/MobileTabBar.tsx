@@ -72,7 +72,7 @@ export default function MobileTabBar() {
   return (
     <nav
       aria-label="Primary"
-      className="fixed inset-x-4 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-50 h-16 md:hidden"
+      className="fixed inset-x-4 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-50 h-[70px] md:hidden"
     >
       <motion.div
         aria-hidden
@@ -106,9 +106,12 @@ export default function MobileTabBar() {
               onClick={() => onTap(it, i)}
               aria-label={it.label}
               aria-current={on}
-              className="flex flex-1 items-center justify-center text-white/60 transition-colors active:text-white"
+              className="flex flex-1 flex-col items-center justify-center gap-1 text-white/60 transition-colors active:text-white"
             >
-              <Icon size={20} className={`transition-opacity duration-200 ${on ? 'opacity-0' : 'opacity-100'}`} />
+              <Icon size={19} className={`transition-opacity duration-200 ${on ? 'opacity-0' : 'opacity-100'}`} />
+              <span className={`text-[10px] font-medium leading-none tracking-tight transition-colors ${on ? 'text-white' : 'text-white/55'}`}>
+                {it.label}
+              </span>
             </button>
           );
         })}
