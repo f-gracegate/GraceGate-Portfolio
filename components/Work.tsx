@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
-import { AnimatePresence, LayoutGroup, motion, useScroll, useTransform } from 'motion/react';
+import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Code, Maximize2, Play, X } from 'lucide-react';
 import Link from 'next/link';
 import { CASE_STUDIES, CATEGORY_SERVICE, PORTFOLIO_GALLERIES, PORTFOLIO_GALLERY_CAPTIONS } from '@/lib/data';
@@ -77,8 +77,7 @@ function Card({ item, index, onOpen }: { item: PortfolioItem; index: number; onO
     <motion.article
       layout
       initial={{ opacity: 0, y: 30, scale: 0.97 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.15 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.2 } }}
       transition={{ duration: 0.55, delay: Math.min(index, 8) * 0.04, ease: EASE }}
       className="relative h-full"
@@ -440,19 +439,6 @@ export default function Work({ allItems }: { allItems: PortfolioItem[] }) {
     list.scrollTo({ left, behavior: 'smooth' });
   }, [filter]);
 
-  // Mobile-only scroll flourishes: the grid gently scales up as it enters view.
-  const gridRef = useRef<HTMLDivElement>(null);
-  const [isMobile, setIsMobile] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia('(max-width: 767px)');
-    const update = () => setIsMobile(mq.matches);
-    update();
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
-  }, []);
-  const { scrollYProgress } = useScroll({ target: gridRef, offset: ['start end', 'start center'] });
-  const gridScale = useTransform(scrollYProgress, [0, 1], [0.94, 1], { clamp: true });
-
   return (
     <section id="work" className="relative scroll-mt-24 bg-surface/30 py-20 sm:py-28">
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-contrast/10 to-transparent" />
@@ -465,12 +451,12 @@ export default function Work({ allItems }: { allItems: PortfolioItem[] }) {
         />
 
         <LayoutGroup>
-          <div className="mt-12 flex justify-center max-md:sticky max-md:top-[4.25rem] max-md:z-30 max-md:py-2">
+          <div className="mt-12 flex justify-center">
             <div
               ref={tablistRef}
               role="tablist"
               aria-label="Portfolio categories"
-              className="isolate flex max-w-full gap-1 overflow-x-auto rounded-full border border-contrast/[0.08] bg-contrast/[0.02] p-1.5 [scrollbar-width:none] max-md:bg-surface/85 max-md:shadow-lg max-md:shadow-black/10 max-md:backdrop-blur-xl"
+              className="isolate flex max-w-full gap-1 overflow-x-auto rounded-full border border-contrast/[0.08] bg-contrast/[0.02] p-1.5 [scrollbar-width:none]"
             >
               {FILTERS.map((c) => (
                 <button
@@ -505,14 +491,12 @@ export default function Work({ allItems }: { allItems: PortfolioItem[] }) {
             </div>
           </div>
 
-          <motion.div ref={gridRef} style={isMobile ? { scale: gridScale } : undefined} className="origin-top">
-            <motion.div layout className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              <AnimatePresence mode="popLayout">
-                {items.map((p, i) => (
-                  <Card key={p.id} item={p} index={i} onOpen={() => setOpen(i)} />
-                ))}
-              </AnimatePresence>
-            </motion.div>
+          <motion.div layout className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <AnimatePresence mode="popLayout">
+              {items.map((p, i) => (
+                <Card key={p.id} item={p} index={i} onOpen={() => setOpen(i)} />
+              ))}
+            </AnimatePresence>
           </motion.div>
 
           {items.length === 0 && (
