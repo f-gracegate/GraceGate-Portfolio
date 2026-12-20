@@ -76,7 +76,7 @@ export default function MobileTabBar() {
     >
       <motion.div
         aria-hidden
-        className="absolute inset-0 rounded-[28px] bg-[#0b0b0f] shadow-[0_14px_40px_-10px_rgba(0,0,0,0.65)] ring-1 ring-white/5"
+        className="tabbar-surface absolute inset-0 rounded-[28px] shadow-[0_14px_40px_-10px_rgba(0,0,0,0.65)] ring-1 ring-white/10"
         style={{ WebkitMaskImage: mask, maskImage: mask }}
       />
 
