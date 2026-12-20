@@ -21,66 +21,7 @@ export default function Hero({ hero }: { hero: HeroContent }) {
         className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_80%_60%_at_15%_0%,rgba(116,20,224,0.28),transparent_60%)]"
       />
 
-      {/* Mobile: app-style feature card. Desktop keeps the full hero below. */}
-      <div className="container-x md:hidden">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="relative overflow-hidden rounded-[28px] tabbar-surface px-6 py-7 text-white shadow-[0_24px_60px_-24px_rgba(0,0,0,0.65)]"
-        >
-          <div aria-hidden className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-brand-500/30 blur-3xl" />
-          <div className="relative z-10 w-[58%]">
-            <span className="inline-flex items-center rounded-full bg-white/10 px-3 py-1 text-[11px] font-medium text-white/80 ring-1 ring-white/10">
-              Available for projects
-            </span>
-            <h1 className="mt-4 font-display text-[1.55rem] font-semibold leading-[1.08] tracking-[-0.02em]">
-              {hero.lines.map((line, i) => (
-                <span key={i} className={`block ${line.highlight ? 'text-accent-weak' : ''}`}>
-                  {line.text}
-                </span>
-              ))}
-            </h1>
-            <button
-              onClick={() => openContact()}
-              className="group mt-5 inline-flex items-center gap-2 rounded-full bg-brand-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-500"
-            >
-              Start a project
-              <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </button>
-          </div>
-          <div className="absolute inset-y-5 right-4 z-0 w-[40%] rotate-2 overflow-hidden rounded-2xl border border-white/10 shadow-2xl">
-            <Image
-              src="/projects/gracegate-portfolio-site-v3.webp"
-              alt="GraceGate portfolio built in Next.js"
-              fill
-              priority
-              sizes="200px"
-              className="object-cover object-top"
-            />
-          </div>
-        </motion.div>
-
-        <p className="mt-6 text-[15px] leading-relaxed text-fg/72">{hero.description}</p>
-
-        <dl className="mt-6 grid grid-cols-3 gap-3">
-          {hero.metrics.map((m) => (
-            <div key={m.label} className="rounded-2xl border border-contrast/[0.08] bg-surface/60 px-3 py-3 text-center">
-              <dt className="font-display text-base font-semibold text-fg">{m.value}</dt>
-              <dd className="mt-1 text-[10px] leading-snug text-fg/65">{m.label}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <a
-          href="#work"
-          className="mt-6 flex items-center justify-center gap-2 rounded-full border border-contrast/15 py-3.5 text-sm font-semibold text-fg/85 transition-colors hover:border-contrast/30 hover:text-fg"
-        >
-          View my work <ArrowDown size={15} />
-        </a>
-      </div>
-
-      <div className="container-x grid items-center gap-14 max-md:hidden lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+      <div className="container-x grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
         <div>
           <h1 className="font-display text-[3.25rem] font-semibold leading-[1.02] tracking-[-0.035em] text-fg sm:text-6xl lg:text-[4.6rem]">
             {hero.lines.map((line, i) => (
