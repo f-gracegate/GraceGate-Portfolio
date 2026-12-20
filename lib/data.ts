@@ -61,7 +61,7 @@ export const HERO_DATA = {
   badge: 'Design · Development · Cybersecurity',
   tagline: 'Designer · Developer · Motion Designer · Cybersecurity',
   description:
-    'I’m Francis Amoako. Through GraceGate I turn ideas into clean interfaces, fast websites, mobile apps and scroll-stopping visuals, with security built in from day one.',
+    'Through GraceGate I turn ideas into clean interfaces, fast websites, mobile apps and scroll-stopping visuals, with security built in from day one.',
 };
 
 export const METRICS_DATA: MetricItem[] = [
