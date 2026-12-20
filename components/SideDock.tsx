@@ -80,9 +80,9 @@ export default function SideDock() {
   return (
     <aside
       aria-label="Section navigation"
-      className="fixed right-5 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center gap-3 lg:flex"
+      className="fixed right-0 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-3 lg:flex"
     >
-      <div className="tabbar-surface flex flex-col items-center gap-3 rounded-[34px] p-3 shadow-[0_18px_50px_-12px_rgba(0,0,0,0.65)] ring-1 ring-white/10">
+      <div className="tabbar-surface flex flex-col items-center gap-3 rounded-l-[36px] rounded-r-none py-4 pl-3.5 pr-2.5 shadow-[0_18px_50px_-12px_rgba(0,0,0,0.65)] ring-1 ring-white/10">
         {ITEMS.map((it) => {
           const on = active === it.id;
           return (
@@ -108,7 +108,7 @@ export default function SideDock() {
       <button
         onClick={() => openContact()}
         aria-label="Start a project"
-        className="tabbar-surface grid h-14 w-14 place-items-center rounded-full shadow-[0_14px_40px_-10px_rgba(0,0,0,0.6)] ring-1 ring-white/10 transition-transform hover:scale-105"
+        className="tabbar-surface mr-3 grid h-14 w-14 place-items-center rounded-full shadow-[0_14px_40px_-10px_rgba(0,0,0,0.6)] ring-1 ring-white/10 transition-transform hover:scale-105"
       >
         <ArrowUpRight size={20} className="text-white" />
       </button>
