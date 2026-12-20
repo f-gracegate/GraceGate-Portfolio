@@ -71,7 +71,7 @@ const STATIC_ABOUT: AboutContent = {
   title: 'I design it, build it, animate it and secure it.',
   highlight: ['secure'],
   description:
-    "I'm Francis Amoako — a designer and developer who designs, builds and secures digital products end to end. Businesses work with me to get one accountable person who takes an idea from brand and interface through to a fast, secure, production-ready website or app — work that would normally need a designer, a developer and a security consultant.",
+    "GraceGate is a one-person design, development and security studio. I design, build and secure digital products end to end — taking an idea from brand and interface through to a fast, secure, production-ready website or app. Businesses get one accountable person for work that would normally need a designer, a developer and a security consultant.",
   facts: [
     { iconName: 'Sparkles', title: 'Design, build & secure', text: 'One accountable partner, concept to launch' },
     { iconName: 'Briefcase', title: 'Freelance & remote', text: 'Open to contract, freelance & full-time' },
