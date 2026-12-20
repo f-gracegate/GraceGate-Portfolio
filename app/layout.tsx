@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import { Poppins, Montserrat, JetBrains_Mono } from 'next/font/google';
 import Providers from '@/components/Providers';
 import StructuredData from '@/components/StructuredData';
+import ContentProtection from '@/components/ContentProtection';
+import { getSiteSettings } from '@/lib/settings';
 import './globals.css';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
@@ -79,11 +81,13 @@ export const viewport: Viewport = {
 // wrong theme. No stored choice falls through to the CSS prefers-color-scheme.
 const themeInit = `(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;}}catch(e){}})();`;
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const settings = await getSiteSettings();
   return (
     <html lang="en" className={`${poppins.variable} ${montserrat.variable} ${jetbrains.variable}`}>
       <body className="font-sans">
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+        <ContentProtection enabled={settings.contentProtection} />
         <a
           href="#main-content"
           className="sr-only rounded-lg bg-fg px-4 py-2 text-sm font-semibold text-bg focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100]"
