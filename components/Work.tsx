@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
-import { ArrowUpRight, ChevronLeft, ChevronRight, Code, Maximize2, Play, X } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Code, Maximize2, Play, Plus, X } from 'lucide-react';
 import Link from 'next/link';
 import { CASE_STUDIES, CATEGORY_SERVICE, PORTFOLIO_GALLERIES, PORTFOLIO_GALLERY_CAPTIONS } from '@/lib/data';
 import { PORTFOLIO_CATEGORIES, type PortfolioItem } from '@/lib/types';
@@ -146,14 +146,14 @@ function Card({ item, index, onOpen }: { item: PortfolioItem; index: number; onO
           )}
         </motion.div>
 
-        <div className={`flex flex-1 flex-col p-5 sm:p-6 ${hasFooterLink ? 'pb-16 sm:pb-[4.25rem]' : ''}`}>
-          <div className="flex items-center justify-between gap-3">
+        <div className={`flex flex-1 flex-col p-3.5 sm:p-6 ${hasFooterLink ? 'sm:pb-[4.25rem]' : ''}`}>
+          <div className="hidden items-center justify-between gap-3 sm:flex">
             <span className="text-xs font-medium text-accent-weak">{item.tag}</span>
             <span className="truncate text-[11px] text-fg/65">{item.client}</span>
           </div>
-          <h3 className="mt-2 font-display text-lg font-semibold leading-snug text-fg">{item.title}</h3>
+          <h3 className="font-display text-sm font-semibold leading-snug text-fg sm:mt-2 sm:text-lg">{item.title}</h3>
           {item.technologies && (
-            <div className="mt-auto flex flex-wrap gap-1.5 pt-4">
+            <div className="mt-auto hidden flex-wrap gap-1.5 pt-4 sm:flex">
               {item.technologies.map((t) => (
                 <span key={t} className="rounded-md border border-contrast/[0.07] bg-contrast/[0.03] px-2 py-1 text-[11px] text-fg/70">
                   {t}
@@ -161,6 +161,13 @@ function Card({ item, index, onOpen }: { item: PortfolioItem; index: number; onO
               ))}
             </div>
           )}
+          {/* Mobile: app-style footer row — label + action button. */}
+          <div className="mt-auto flex items-center justify-between gap-2 pt-3 sm:hidden">
+            <span className="truncate text-[11px] font-medium text-accent-weak">{item.tag}</span>
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-brand-600 text-white">
+              <Plus size={16} />
+            </span>
+          </div>
         </div>
       </button>
       {item.repoUrl && (
@@ -169,7 +176,7 @@ function Card({ item, index, onOpen }: { item: PortfolioItem; index: number; onO
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`View code for ${item.title} on GitHub`}
-          className="absolute bottom-5 left-5 inline-flex items-center gap-1.5 rounded-full border border-contrast/15 px-3.5 py-1.5 text-xs font-medium text-fg/80 transition-colors hover:border-brand-400/60 hover:bg-brand-600/20 hover:text-fg sm:bottom-6 sm:left-6"
+          className="absolute bottom-5 left-5 hidden items-center gap-1.5 rounded-full border border-contrast/15 px-3.5 py-1.5 text-xs font-medium text-fg/80 transition-colors hover:border-brand-400/60 hover:bg-brand-600/20 hover:text-fg sm:bottom-6 sm:left-6 sm:inline-flex"
         >
           <Code size={13} /> View code
         </a>
@@ -178,7 +185,7 @@ function Card({ item, index, onOpen }: { item: PortfolioItem; index: number; onO
         <Link
           href={`/work/${caseSlug}`}
           aria-label={`Read the case study for ${item.title}`}
-          className="absolute bottom-5 right-5 inline-flex items-center gap-1.5 rounded-full border border-contrast/15 px-3.5 py-1.5 text-xs font-medium text-fg/80 transition-colors hover:border-brand-400/60 hover:bg-brand-600/20 hover:text-fg sm:bottom-6 sm:right-6"
+          className="absolute bottom-5 right-5 hidden items-center gap-1.5 rounded-full border border-contrast/15 px-3.5 py-1.5 text-xs font-medium text-fg/80 transition-colors hover:border-brand-400/60 hover:bg-brand-600/20 hover:text-fg sm:bottom-6 sm:right-6 sm:inline-flex"
         >
           Case study <ArrowUpRight size={13} />
         </Link>
@@ -514,7 +521,7 @@ export default function Work({ allItems }: { allItems: PortfolioItem[] }) {
             </div>
           </div>
 
-          <motion.div layout className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <motion.div layout className="mt-12 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
             <AnimatePresence mode="popLayout">
               {items.map((p, i) => (
                 <Card key={p.id} item={p} index={i} onOpen={() => setOpen(i)} />
