@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Code, Maximize2, Play, X } from 'lucide-react';
 import Link from 'next/link';
-import { CASE_STUDIES, CATEGORY_SERVICE, PORTFOLIO_GALLERIES } from '@/lib/data';
+import { CASE_STUDIES, CATEGORY_SERVICE, PORTFOLIO_GALLERIES, PORTFOLIO_GALLERY_CAPTIONS } from '@/lib/data';
 import { PORTFOLIO_CATEGORIES, type PortfolioItem } from '@/lib/types';
 import { useContact } from './Providers';
 import { EASE, SectionHeading } from './ui/motion';
@@ -181,7 +181,9 @@ function Lightbox({
   // Items with a gallery show multiple swipeable screens inside the lightbox.
   const gallery = PORTFOLIO_GALLERIES[item.id] ?? null;
   const inGallery = !!gallery && gallery.length > 0;
+  const captions = PORTFOLIO_GALLERY_CAPTIONS[item.id] ?? null;
   const [g, setG] = useState(0);
+  const caption = captions && captions[g] ? captions[g] : null;
   // Reset the gallery index when the open item changes (adjust-state-in-render).
   const [galleryItemId, setGalleryItemId] = useState(item.id);
   if (galleryItemId !== item.id) {
@@ -225,7 +227,7 @@ function Lightbox({
       <div className="relative z-10 flex items-center justify-between px-5 py-4 sm:px-8">
         <span className="font-mono text-xs text-fg/65">
           {inGallery && gallery
-            ? `${item.title} · ${String(g + 1).padStart(2, '0')} / ${String(gallery.length).padStart(2, '0')}`
+            ? `${item.title}${caption ? ` · ${caption}` : ''} · ${String(g + 1).padStart(2, '0')} / ${String(gallery.length).padStart(2, '0')}`
             : `${item.category} · ${String(index + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`}
         </span>
         <button
@@ -253,13 +255,18 @@ function Lightbox({
             <Image
               key={g}
               src={gallery[g]}
-              alt={`${item.title} — screen ${g + 1}`}
+              alt={caption ? `${item.title} — ${caption}` : `${item.title} — screen ${g + 1}`}
               fill
               sizes="90vw"
               priority
               draggable={false}
               className="select-none object-contain"
             />
+            {caption && (
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-4 pb-4 pt-10 text-center">
+                <span className="text-sm font-medium text-white sm:text-base">{caption}</span>
+              </div>
+            )}
           </motion.div>
         ) : (
           <motion.div

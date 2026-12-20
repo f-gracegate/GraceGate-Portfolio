@@ -288,6 +288,33 @@ const PORTFOLIO_DATA: ProjectItem[] = [
     fit: 'cover',
   },
   {
+    id: 'b1',
+    title: 'Santiago Bernabéu — cinematic tour',
+    client: 'Personal project',
+    category: '3D & Visualization',
+    tag: 'Stadium film · Blender',
+    description: 'A cinematic fly-through of a Santiago Bernabéu-inspired stadium, modelled, lit and animated in Blender (Cycles). The 30-second tour sweeps from an aerial exterior into the bowl, moves through the retractable roof opening and closing, and ends under the floodlights at night.',
+    technologies: ['Blender', 'Cycles', '3D Modeling', 'Animation', 'Lighting'],
+    src: '/projects/bernabeu/01-exterior.webp',
+    video: '/projects/bernabeu/tour.mp4',
+    width: 1600,
+    height: 900,
+    fit: 'cover',
+  },
+  {
+    id: 'b2',
+    title: 'Santiago Bernabéu — render stills',
+    client: 'Personal project',
+    category: '3D & Visualization',
+    tag: 'Stadium renders · Blender',
+    description: 'Still renders of the same Santiago Bernabéu-inspired stadium built in Blender (Cycles), showing four moments: the exterior by day with the retractable roof open, the interior bowl at pitch level, the lit bowl from above at night, and the retractable roof closing over the pitch.',
+    technologies: ['Blender', 'Cycles', 'Architectural viz', 'Lighting'],
+    src: '/projects/bernabeu/02-interior-bowl.webp',
+    width: 1600,
+    height: 900,
+    fit: 'cover',
+  },
+  {
     id: 'l1',
     title: 'Kele Bites logo',
     client: 'Kele Bites',
@@ -1233,7 +1260,26 @@ export const FAQ_DATA: FaqItem[] = [
  * Extra preview images for a portfolio item, shown as a swipeable gallery in
  * the lightbox. Keyed by item id; desktop and mobile screens.
  */
+/**
+ * Per-image captions for a gallery, so viewers can tell the screens apart.
+ * Keyed by item id; same order and length as the matching PORTFOLIO_GALLERIES entry.
+ */
+export const PORTFOLIO_GALLERY_CAPTIONS: Record<string, string[]> = {
+  b2: [
+    'Exterior by day — retractable roof open',
+    'Interior bowl at pitch level',
+    'Night exterior — lit bowl, roof open',
+    'Retractable roof closing, from the pitch',
+  ],
+};
+
 export const PORTFOLIO_GALLERIES: Record<string, string[]> = {
+  b2: [
+    '/projects/bernabeu/01-exterior.webp',
+    '/projects/bernabeu/02-interior-bowl.webp',
+    '/projects/bernabeu/03-open-roof.webp',
+    '/projects/bernabeu/04-roof-closing.webp',
+  ],
   t1: [
     '/projects/villa/01-dusk-waterfront.webp',
     '/projects/villa/02-three-quarter.webp',
