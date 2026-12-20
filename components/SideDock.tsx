@@ -121,7 +121,7 @@ export default function SideDock() {
             <path d={path} fill="url(#dock-sheen)" />
           </svg>
         )}
-        <div ref={colRef} className="relative flex flex-col items-center gap-3.5 py-[54px] pl-[37px] pr-[25px]">
+        <div ref={colRef} className="relative flex flex-col items-center gap-3.5 pt-[54px] pb-[70px] pl-[37px] pr-[25px]">
           {ITEMS.map((it) => {
             const on = active === it.id;
             return (
@@ -137,7 +137,7 @@ export default function SideDock() {
               >
                 <Ring item={it} on={on} />
                 <span
-                  className="text-[10px] font-medium leading-none transition-colors duration-300 group-hover:text-white/80"
+                  className="text-[9px] font-medium leading-none tracking-tight transition-colors duration-300 group-hover:text-white/80"
                   style={{ color: on ? '#fff' : 'rgba(255,255,255,0.5)' }}
                 >
                   {it.label}
