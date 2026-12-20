@@ -115,18 +115,14 @@ export default function ContentProtection({ enabled }: { enabled: boolean }) {
 
   if (!active) return null;
 
+  if (!veiled) return null;
+
   return (
-    <>
-      {/* Faint repeating watermark so any screenshot that slips through is marked. */}
-      <div aria-hidden className="cp-watermark" />
-      {veiled && (
-        <div aria-hidden className="cp-veil">
-          <div className="cp-veil-inner">
-            <span className="cp-veil-badge">Protected content</span>
-            <p>This page is hidden while it isn&rsquo;t in focus.</p>
-          </div>
-        </div>
-      )}
-    </>
+    <div aria-hidden className="cp-veil">
+      <div className="cp-veil-inner">
+        <span className="cp-veil-badge">Protected content</span>
+        <p>This page is hidden while it isn&rsquo;t in focus.</p>
+      </div>
+    </div>
   );
 }
