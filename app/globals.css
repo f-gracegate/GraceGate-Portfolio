@@ -290,7 +290,12 @@ html.cp-on a {
   z-index: 2147483647;
   display: grid;
   place-items: center;
-  background: var(--color-bg, #05030a);
+  /* Solid cover + a repeating watermark, so a capture taken while the page is
+     veiled is clearly marked. The watermark only ever shows on this veil, never
+     during normal viewing. */
+  background-color: var(--color-bg, #05030a);
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='300'%20height='190'%3E%3Ctext%20x='16'%20y='110'%20transform='rotate(-30%2016%20110)'%20font-family='Arial,%20sans-serif'%20font-size='22'%20font-weight='700'%20fill='%238a8a8a'%20fill-opacity='0.18'%3EGraceGate%3C/text%3E%3C/svg%3E");
+  background-repeat: repeat;
   text-align: center;
   padding: 2rem;
 }
