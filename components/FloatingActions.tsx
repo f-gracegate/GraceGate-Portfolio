@@ -13,7 +13,7 @@ export default function FloatingActions() {
   return (
     <aside
       aria-label="Quick actions"
-      className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-[calc(1.25rem+env(safe-area-inset-right))] z-40 flex flex-col items-center gap-2.5 max-md:hidden"
+      className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] left-[calc(1.25rem+env(safe-area-inset-left))] z-40 flex flex-col items-center gap-2.5 max-md:hidden"
     >
       <AnimatePresence>
         {show && (
@@ -38,7 +38,7 @@ export default function FloatingActions() {
         aria-label="Message on WhatsApp"
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.95 }}
-        className="relative hidden h-14 w-14 place-items-center rounded-full bg-[#25D366] text-fg shadow-[0_10px_30px_-6px_rgba(37,211,102,0.6)] md:grid"
+        className="relative hidden h-14 w-14 place-items-center rounded-full bg-[linear-gradient(145deg,#a970ff,#7414e0)] text-white shadow-[0_10px_30px_-6px_rgba(139,44,245,0.6)] md:grid"
       >
         <MessageCircle size={24} className="relative" />
       </motion.a>
