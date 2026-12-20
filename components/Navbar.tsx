@@ -120,7 +120,7 @@ export default function Navbar() {
               </button>
             <button
               onClick={() => setMobileOpen((v) => !v)}
-              className="grid h-10 w-10 place-items-center rounded-full border border-contrast/10 text-fg md:hidden"
+              className="hidden h-10 w-10 place-items-center rounded-full border border-contrast/10 text-fg"
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileOpen}
             >

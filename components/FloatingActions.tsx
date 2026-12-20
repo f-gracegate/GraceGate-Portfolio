@@ -13,7 +13,7 @@ export default function FloatingActions() {
   return (
     <aside
       aria-label="Quick actions"
-      className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-[calc(1.25rem+env(safe-area-inset-right))] z-40 flex flex-col items-center gap-2.5"
+      className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-[calc(1.25rem+env(safe-area-inset-right))] z-40 flex flex-col items-center gap-2.5 max-md:hidden"
     >
       <AnimatePresence>
         {show && (

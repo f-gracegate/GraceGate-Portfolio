@@ -17,6 +17,7 @@ import TiltWorkList from '@/components/showcase/TiltWorkList';
 import FactCards from '@/components/showcase/FactCards';
 import Footer from '@/components/Footer';
 import FloatingActions from '@/components/FloatingActions';
+import MobileTabBar from '@/components/MobileTabBar';
 import { getPortfolioItems } from '@/lib/portfolio';
 import { getSiteContent } from '@/lib/siteContent';
 
@@ -50,7 +51,10 @@ export default async function Home() {
         <CTA />
       </main>
       <Footer />
+      {/* Clearance so the fixed mobile tab bar never covers footer content. */}
+      <div aria-hidden className="h-24 md:hidden" />
       <FloatingActions />
+      <MobileTabBar />
     </>
   );
 }
