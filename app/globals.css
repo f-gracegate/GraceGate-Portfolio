@@ -125,18 +125,13 @@
 }
 :root[data-theme="light"] .tabbar-surface { background: #0b0b0f; }
 
-/* Side dock silhouette: concave scoops at the inner-top and inner-bottom so the
-   panel reads as flowing out of the screen edge (inverse corners). */
-.edge-dock {
-  -webkit-mask:
-    radial-gradient(50px 50px at 74px -20px, transparent 0 49px, #000 50px),
-    radial-gradient(50px 50px at 74px calc(100% + 20px), transparent 0 49px, #000 50px);
-  -webkit-mask-composite: source-in;
-  mask:
-    radial-gradient(50px 50px at 74px -20px, transparent 0 49px, #000 50px),
-    radial-gradient(50px 50px at 74px calc(100% + 20px), transparent 0 49px, #000 50px);
-  mask-composite: intersect;
+/* Side dock: SVG silhouette fill, theme-aware (elevated dark in dark mode,
+   near-black in light mode) to match the bars. */
+.dock-fill { fill: #1c1536; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .dock-fill { fill: #0b0b0f; }
 }
+:root[data-theme="light"] .dock-fill { fill: #0b0b0f; }
 
 html {
   overflow-x: clip;
