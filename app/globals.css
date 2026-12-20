@@ -125,6 +125,19 @@
 }
 :root[data-theme="light"] .tabbar-surface { background: #0b0b0f; }
 
+/* Side dock silhouette: concave scoops at the inner-top and inner-bottom so the
+   panel reads as flowing out of the screen edge (inverse corners). */
+.edge-dock {
+  -webkit-mask:
+    radial-gradient(50px 50px at 74px -20px, transparent 0 49px, #000 50px),
+    radial-gradient(50px 50px at 74px calc(100% + 20px), transparent 0 49px, #000 50px);
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(50px 50px at 74px -20px, transparent 0 49px, #000 50px),
+    radial-gradient(50px 50px at 74px calc(100% + 20px), transparent 0 49px, #000 50px);
+  mask-composite: intersect;
+}
+
 html {
   overflow-x: clip;
   scroll-behavior: smooth;
