@@ -27,7 +27,7 @@ function Ring({ item, on }: { item: Item; on: boolean }) {
   const Icon = item.icon;
   const frac = on ? 1 : item.arc;
   return (
-    <span className="relative grid h-[52px] w-[52px] place-items-center">
+    <span className="relative grid h-11 w-11 place-items-center">
       <svg viewBox="0 0 52 52" className="absolute inset-0 h-full w-full -rotate-90">
         <circle cx="26" cy="26" r={R} fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="3" />
         <circle
@@ -47,10 +47,10 @@ function Ring({ item, on }: { item: Item; on: boolean }) {
         />
       </svg>
       <span
-        className="grid h-9 w-9 place-items-center rounded-full bg-white/[0.06] transition-all duration-300 group-hover:bg-white/[0.12]"
+        className="grid h-8 w-8 place-items-center rounded-full bg-white/[0.06] transition-all duration-300 group-hover:bg-white/[0.12]"
         style={on ? { backgroundColor: `${item.color}26`, boxShadow: `0 0 16px ${item.color}55` } : undefined}
       >
-        <Icon size={17} style={{ color: on ? item.color : 'rgba(255,255,255,0.65)' }} className="transition-colors duration-300 group-hover:text-white" />
+        <Icon size={15} style={{ color: on ? item.color : 'rgba(255,255,255,0.65)' }} className="transition-colors duration-300 group-hover:text-white" />
       </span>
     </span>
   );
@@ -121,7 +121,7 @@ export default function SideDock() {
             <path d={path} fill="url(#dock-sheen)" />
           </svg>
         )}
-        <div ref={colRef} className="relative flex flex-col items-center gap-3.5 py-[54px] pl-[33px] pr-[21px]">
+        <div ref={colRef} className="relative flex flex-col items-center gap-3.5 py-[54px] pl-[37px] pr-[25px]">
           {ITEMS.map((it) => {
             const on = active === it.id;
             return (
