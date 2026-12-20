@@ -4,12 +4,13 @@ import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { Inbox, LayoutGrid, LogOut, SlidersHorizontal } from 'lucide-react';
+import { Inbox, LayoutGrid, LogOut, ShieldCheck, SlidersHorizontal } from 'lucide-react';
 import Dashboard from './Dashboard';
 import PortfolioManager from './PortfolioManager';
 import ContentManager from './ContentManager';
+import SettingsEditor from './SettingsEditor';
 
-type Section = 'submissions' | 'portfolio' | 'content';
+type Section = 'submissions' | 'portfolio' | 'content' | 'settings';
 
 export default function AdminShell({
   supabase,
@@ -26,6 +27,7 @@ export default function AdminShell({
     { key: 'submissions', label: 'Submissions', icon: Inbox },
     { key: 'portfolio', label: 'Portfolio', icon: LayoutGrid },
     { key: 'content', label: 'Content', icon: SlidersHorizontal },
+    { key: 'settings', label: 'Settings', icon: ShieldCheck },
   ];
 
   return (
@@ -63,6 +65,7 @@ export default function AdminShell({
         {section === 'submissions' && <Dashboard supabase={supabase} />}
         {section === 'portfolio' && <PortfolioManager supabase={supabase} />}
         {section === 'content' && <ContentManager supabase={supabase} />}
+        {section === 'settings' && <SettingsEditor supabase={supabase} />}
       </div>
     </div>
   );
