@@ -19,8 +19,8 @@ const ITEMS: Item[] = [
 
 const R = 22;
 const C = 2 * Math.PI * R;
-const W = 108; // dock width; right edge sits flush on the bezel
-const L = 14; // body's left edge
+const W = 106; // dock width; right edge sits flush on the bezel
+const L = 14; // body's left edge (straight section)
 const K = 82; // vertical span of each ogee (flare + scoop)
 
 function Ring({ item, on }: { item: Item; on: boolean }) {
@@ -121,7 +121,7 @@ export default function SideDock() {
             <path d={path} fill="url(#dock-sheen)" />
           </svg>
         )}
-        <div ref={colRef} className="relative flex flex-col items-center gap-3 py-[52px] pl-4 pr-11">
+        <div ref={colRef} className="relative flex flex-col items-center gap-3.5 py-[54px] pl-[33px] pr-[21px]">
           {ITEMS.map((it) => {
             const on = active === it.id;
             return (
