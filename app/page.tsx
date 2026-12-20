@@ -18,6 +18,7 @@ import FactCards from '@/components/showcase/FactCards';
 import Footer from '@/components/Footer';
 import FloatingActions from '@/components/FloatingActions';
 import MobileTabBar from '@/components/MobileTabBar';
+import SideDock from '@/components/SideDock';
 import { getPortfolioItems } from '@/lib/portfolio';
 import { getSiteContent } from '@/lib/siteContent';
 
@@ -55,6 +56,7 @@ export default async function Home() {
       <div aria-hidden className="h-24 md:hidden" />
       <FloatingActions />
       <MobileTabBar />
+      <SideDock />
     </>
   );
 }
