@@ -82,7 +82,7 @@ export default function SideDock() {
       aria-label="Section navigation"
       className="fixed right-0 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-3 lg:flex"
     >
-      <div className="tabbar-surface -mr-8 flex flex-col items-center gap-3 rounded-[44px] py-6 pl-4 pr-12 shadow-[0_18px_50px_-12px_rgba(0,0,0,0.65)] ring-1 ring-white/10">
+      <div className="tabbar-surface edge-dock -mr-8 flex flex-col items-center gap-3 rounded-[44px] pb-11 pl-5 pr-12 pt-11 [filter:drop-shadow(0_16px_34px_rgba(0,0,0,0.5))]">
         {ITEMS.map((it) => {
           const on = active === it.id;
           return (
