@@ -18,14 +18,41 @@ type Filter = 'All' | (typeof PORTFOLIO_CATEGORIES)[number];
 const FILTERS: Filter[] = ['All', ...PORTFOLIO_CATEGORIES];
 
 // Category order for the "All" view only (the filter tabs keep their own order).
-// Leads with product work; the rest follow in their original relative order.
+// Leads with the strongest, most visual work; items within each category keep
+// their curated order (sort_order), so each category's best piece comes first.
 const ALL_VIEW_ORDER: (typeof PORTFOLIO_CATEGORIES)[number][] = [
   'Websites & Apps',
-  'Flyers',
-  'Logos & Branding',
+  '3D & Visualization',
   'Motion Graphics',
+  'Logos & Branding',
+  'Flyers',
   'Cybersecurity',
 ];
+
+// Interleave the categories one at a time ("round-robin") so the All view opens
+// with the best piece from each category in turn, instead of a solid block of
+// one category, and keeps cycling until every piece is placed.
+function interleaveByCategory(all: PortfolioItem[]): PortfolioItem[] {
+  const buckets = new Map<string, PortfolioItem[]>();
+  for (const item of all) {
+    const list = buckets.get(item.category);
+    if (list) list.push(item);
+    else buckets.set(item.category, [item]);
+  }
+  // Order the buckets: known categories by ALL_VIEW_ORDER, any others after.
+  const rank = new Map(ALL_VIEW_ORDER.map((c, i) => [c, i]));
+  const ordered = [...buckets.entries()].sort(
+    (a, b) => (rank.get(a[0] as (typeof PORTFOLIO_CATEGORIES)[number]) ?? 99) - (rank.get(b[0] as (typeof PORTFOLIO_CATEGORIES)[number]) ?? 99),
+  );
+  const result: PortfolioItem[] = [];
+  const max = Math.max(0, ...ordered.map(([, list]) => list.length));
+  for (let round = 0; round < max; round++) {
+    for (const [, list] of ordered) {
+      if (round < list.length) result.push(list[round]);
+    }
+  }
+  return result;
+}
 
 const DESIGN_CATEGORIES = new Set(['Flyers', 'Logos & Branding', 'Motion Graphics']);
 
@@ -399,13 +426,9 @@ export default function Work({ allItems }: { allItems: PortfolioItem[] }) {
 
   const filtered = useMemo(() => {
     if (filter !== 'All') return allItems.filter((p) => p.category === filter);
-    // In the "All" view, lead with websites & apps (real product work) rather
-    // than flyers. Other categories keep their existing relative order, and the
-    // sort is stable so items stay in order within each category.
-    const rank = new Map(ALL_VIEW_ORDER.map((c, i) => [c, i]));
-    return [...allItems].sort(
-      (a, b) => (rank.get(a.category) ?? 99) - (rank.get(b.category) ?? 99),
-    );
+    // In the "All" view, interleave the categories round-robin so the grid opens
+    // with the best piece from each category in turn (see interleaveByCategory).
+    return interleaveByCategory(allItems);
   }, [filter, allItems]);
   const items = showAll || filtered.length <= INITIAL ? filtered : filtered.slice(0, INITIAL);
   const hidden = filtered.length - items.length;
