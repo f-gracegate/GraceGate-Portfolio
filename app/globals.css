@@ -133,6 +133,12 @@
 }
 :root[data-theme="light"] .dock-fill { fill: #0b0b0f; }
 
+/* Reserve clearance on the right for the floating side dock, from the tablet
+   breakpoint up to where the page's own margins are wide enough to clear it. */
+@media (min-width: 768px) and (max-width: 1535px) {
+  .container-x { padding-right: 136px; }
+}
+
 html {
   overflow-x: clip;
   scroll-behavior: smooth;
