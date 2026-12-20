@@ -32,6 +32,16 @@ export default function ContentProtection({ enabled }: { enabled: boolean }) {
       return !!n?.closest?.('input, textarea, select, [contenteditable=""], [contenteditable="true"]');
     };
 
+    let unveilTimer = 0;
+    const veil = () => setVeiled(true);
+    const unveil = () => setVeiled(false);
+    // Flash the veil on, then let the normal focus/mouse logic bring it back.
+    const flashVeil = (ms = 1200) => {
+      veil();
+      window.clearTimeout(unveilTimer);
+      unveilTimer = window.setTimeout(unveil, ms);
+    };
+
     // Block copy/cut/context-menu/drag/selection everywhere except form fields.
     const block = (e: Event) => {
       if (!inField(e.target)) e.preventDefault();
@@ -46,18 +56,25 @@ export default function ContentProtection({ enabled }: { enabled: boolean }) {
       if ((e.ctrlKey || e.metaKey) && ['u', 's', 'p'].includes(k)) return e.preventDefault();
       // Copy / cut / select-all — blocked outside form fields.
       if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'a'].includes(k) && !field) e.preventDefault();
+      // Screenshot shortcuts — flash the veil (best effort; the OS often
+      // intercepts these before the page sees them, so this is not reliable).
+      if (k === 'printscreen' || (e.metaKey && e.shiftKey && ['3', '4', '5', '6'].includes(e.key))) flashVeil();
     };
 
     // Best-effort: wipe the clipboard after a Print Screen press.
     const onKeyUp = (e: KeyboardEvent) => {
       if (e.key === 'PrintScreen') {
         navigator.clipboard?.writeText('').catch(() => {});
+        flashVeil();
       }
     };
 
-    const veil = () => setVeiled(true);
-    const unveil = () => setVeiled(false);
     const onVis = () => (document.hidden ? veil() : unveil());
+    // Veil when the pointer leaves the page (e.g. reaching for a capture tool).
+    const onMouseOut = (e: MouseEvent) => {
+      if (!e.relatedTarget) veil();
+    };
+    const onMouseOver = () => unveil();
 
     document.addEventListener('copy', block);
     document.addEventListener('cut', block);
@@ -69,6 +86,8 @@ export default function ContentProtection({ enabled }: { enabled: boolean }) {
     window.addEventListener('blur', veil);
     window.addEventListener('focus', unveil);
     document.addEventListener('visibilitychange', onVis);
+    document.addEventListener('mouseout', onMouseOut);
+    document.addEventListener('mouseover', onMouseOver);
     window.addEventListener('beforeprint', veil);
     window.addEventListener('afterprint', unveil);
     document.documentElement.classList.add('cp-on');
@@ -84,21 +103,30 @@ export default function ContentProtection({ enabled }: { enabled: boolean }) {
       window.removeEventListener('blur', veil);
       window.removeEventListener('focus', unveil);
       document.removeEventListener('visibilitychange', onVis);
+      document.removeEventListener('mouseout', onMouseOut);
+      document.removeEventListener('mouseover', onMouseOver);
       window.removeEventListener('beforeprint', veil);
       window.removeEventListener('afterprint', unveil);
+      window.clearTimeout(unveilTimer);
       document.documentElement.classList.remove('cp-on');
       setVeiled(false);
     };
   }, [active]);
 
-  if (!active || !veiled) return null;
+  if (!active) return null;
 
   return (
-    <div aria-hidden className="cp-veil">
-      <div className="cp-veil-inner">
-        <span className="cp-veil-badge">Protected content</span>
-        <p>This page is hidden while it isn&rsquo;t in focus.</p>
-      </div>
-    </div>
+    <>
+      {/* Faint repeating watermark so any screenshot that slips through is marked. */}
+      <div aria-hidden className="cp-watermark" />
+      {veiled && (
+        <div aria-hidden className="cp-veil">
+          <div className="cp-veil-inner">
+            <span className="cp-veil-badge">Protected content</span>
+            <p>This page is hidden while it isn&rsquo;t in focus.</p>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

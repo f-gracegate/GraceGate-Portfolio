@@ -320,3 +320,15 @@ html.cp-on a {
 @media print {
   html.cp-on body { visibility: hidden !important; }
 }
+
+/* Content-protection watermark: a faint repeating wordmark shown across the
+   whole site while protection is on, so any screenshot that gets through is
+   visibly marked. Non-interactive; sits above content but below the veil. */
+.cp-watermark {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  background-repeat: repeat;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='300'%20height='190'%3E%3Ctext%20x='16'%20y='110'%20transform='rotate(-30%2016%20110)'%20font-family='Arial,%20sans-serif'%20font-size='22'%20font-weight='700'%20fill='%238a8a8a'%20fill-opacity='0.11'%3EGraceGate%3C/text%3E%3C/svg%3E");
+}
