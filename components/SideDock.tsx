@@ -106,7 +106,7 @@ export default function SideDock() {
       initial={reduce ? false : { opacity: 0, x: 48 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.4 }}
-      className="fixed right-0 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center gap-2 lg:flex"
+      className="fixed right-0 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center gap-2 md:flex"
     >
       <div className="relative">
         {h > 0 && (
