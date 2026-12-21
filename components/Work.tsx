@@ -438,6 +438,20 @@ export default function Work({ allItems }: { allItems: PortfolioItem[] }) {
     return c;
   }, [allItems]);
 
+  // Let other sections (e.g. the Graphic Design service card) jump here and
+  // pre-select a category.
+  useEffect(() => {
+    const onFilter = (e: Event) => {
+      const cat = (e as CustomEvent).detail;
+      if (typeof cat === 'string' && (cat === 'All' || (PORTFOLIO_CATEGORIES as readonly string[]).includes(cat))) {
+        setFilter(cat as Filter);
+        setShowAll(false);
+      }
+    };
+    window.addEventListener('work:filter', onFilter);
+    return () => window.removeEventListener('work:filter', onFilter);
+  }, []);
+
   const close = useCallback(() => setOpen(null), []);
   const step = useCallback(
     (d: number) => setOpen((i) => (i === null ? i : (i + d + items.length) % items.length)),
