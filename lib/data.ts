@@ -1274,6 +1274,22 @@ export const PORTFOLIO_GALLERY_CAPTIONS: Record<string, string[]> = {
 };
 
 export const PORTFOLIO_GALLERIES: Record<string, string[]> = {
+  d1: [
+    '/designs/chez-amis/01.webp',
+    '/designs/chez-amis/02.webp',
+    '/designs/chez-amis/03.webp',
+    '/designs/chez-amis/04.webp',
+    '/designs/chez-amis/05.webp',
+    '/designs/chez-amis/06.webp',
+    '/designs/chez-amis/07.webp',
+    '/designs/chez-amis/08.webp',
+    '/designs/chez-amis/09.webp',
+    '/designs/chez-amis/10.webp',
+    '/designs/chez-amis/11.webp',
+    '/designs/chez-amis/12.webp',
+    '/designs/chez-amis/13.webp',
+    '/designs/chez-amis/14.webp',
+  ],
   b2: [
     '/projects/bernabeu/01-exterior.webp',
     '/projects/bernabeu/02-interior-bowl.webp',
