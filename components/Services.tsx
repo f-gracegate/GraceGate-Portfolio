@@ -11,6 +11,12 @@ const ICONS: Record<string, LucideIcon> = { PenTool, Globe, Smartphone, Palette,
 export default function Services({ services }: { services: ServiceItem[] }) {
   const { openContact } = useContact();
 
+  // Jump to the Work section and filter it to Flyers (Work listens for this).
+  const showFlyerWork = () => {
+    window.dispatchEvent(new CustomEvent('work:filter', { detail: 'Flyers' }));
+    document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <section id="services" className="relative scroll-mt-24 py-20 sm:py-28">
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-contrast/10 to-transparent" />
@@ -55,10 +61,10 @@ export default function Services({ services }: { services: ServiceItem[] }) {
                       ))}
                     </ul>
                     <button
-                      onClick={() => openContact(s.title)}
+                      onClick={s.id === 'graphic-design' ? showFlyerWork : () => openContact(s.title)}
                       className="mt-auto flex items-center gap-1.5 pt-8 text-sm font-semibold text-accent-weak transition-colors hover:text-fg"
                     >
-                      Request this service
+                      {s.id === 'graphic-design' ? 'See flyer & design work' : 'Request this service'}
                       <ArrowUpRight size={15} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </button>
                   </div>
