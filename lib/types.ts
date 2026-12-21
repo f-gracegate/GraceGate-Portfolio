@@ -43,7 +43,7 @@ export interface DesignItem {
   id: string;
   title: string;
   client: string;
-  type: 'Flyer' | 'Logo' | 'Brand identity' | 'Motion graphic';
+  type: 'Flyer' | 'Logo' | 'Brand identity' | 'Motion graphic' | 'UI/UX';
   description: string;
   /** Image, or the poster frame when `video` is set */
   src: string;
@@ -61,6 +61,7 @@ export const PORTFOLIO_CATEGORIES = [
   'Flyers',
   'Logos & Branding',
   'Websites & Apps',
+  'UI/UX Design',
   'Motion Graphics',
   '3D & Visualization',
   'Cybersecurity',

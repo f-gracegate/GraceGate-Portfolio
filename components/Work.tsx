@@ -22,6 +22,7 @@ const FILTERS: Filter[] = ['All', ...PORTFOLIO_CATEGORIES];
 // their curated order (sort_order), so each category's best piece comes first.
 const ALL_VIEW_ORDER: (typeof PORTFOLIO_CATEGORIES)[number][] = [
   'Websites & Apps',
+  'UI/UX Design',
   '3D & Visualization',
   'Motion Graphics',
   'Logos & Branding',
