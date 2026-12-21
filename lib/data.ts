@@ -767,6 +767,28 @@ const DESIGN_DATA: DesignItem[] = [
     height: 1350,
     fit: 'cover',
   },
+  {
+    id: 'd11',
+    title: 'GrandCrest Events brand identity',
+    client: 'GrandCrest Events',
+    type: 'Brand identity',
+    description: 'Identity for a premium events company: a gold GC crown monogram alongside a navy diamond-and-chevron mark, carried through to a branded invoice template.',
+    src: '/designs/grandcrest/01.jpg',
+    width: 1408,
+    height: 768,
+    fit: 'cover',
+  },
+  {
+    id: 'd12',
+    title: 'Micrestmark Enterprise logo',
+    client: 'Micrestmark Enterprise',
+    type: 'Logo',
+    description: 'Logo concepts for a trading enterprise built on an isometric cube “M”, explored in a solid blue-and-orange treatment and a lighter line style, on light and dark backgrounds.',
+    src: '/designs/micrestmark/01.jpg',
+    width: 1408,
+    height: 768,
+    fit: 'cover',
+  },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -780,6 +802,8 @@ const DESIGN_META: Record<string, { category: PortfolioCategory; tag: string }> 
   d3: { category: 'Logos & Branding', tag: 'Logo Design' },
   d4: { category: 'Logos & Branding', tag: 'Logo Design' },
   d5: { category: 'Logos & Branding', tag: 'Brand Identity' },
+  d11: { category: 'Logos & Branding', tag: 'Brand Identity' },
+  d12: { category: 'Logos & Branding', tag: 'Logo Design' },
   d6: { category: 'Motion Graphics', tag: 'Logo Animation' },
   d9: { category: 'Motion Graphics', tag: 'Animated Rate Card' },
   d10: { category: 'Motion Graphics', tag: 'Animated Rate Card' },
@@ -1274,6 +1298,30 @@ export const PORTFOLIO_GALLERY_CAPTIONS: Record<string, string[]> = {
 };
 
 export const PORTFOLIO_GALLERIES: Record<string, string[]> = {
+  d5: [
+    '/designs/mtcrestmark/01.webp',
+    '/designs/mtcrestmark/02.png',
+    '/designs/mtcrestmark/03.webp',
+    '/designs/mtcrestmark/04.png',
+    '/designs/mtcrestmark/05.png',
+    '/designs/mtcrestmark/06.png',
+    '/designs/mtcrestmark/07.webp',
+    '/designs/mtcrestmark/08.webp',
+    '/designs/mtcrestmark/09.webp',
+  ],
+  d11: [
+    '/designs/grandcrest/01.jpg',
+    '/designs/grandcrest/02.png',
+    '/designs/grandcrest/03.png',
+    '/designs/grandcrest/04.webp',
+  ],
+  d12: [
+    '/designs/micrestmark/01.jpg',
+    '/designs/micrestmark/02.webp',
+    '/designs/micrestmark/03.webp',
+    '/designs/micrestmark/04.webp',
+    '/designs/micrestmark/05.png',
+  ],
   d1: [
     '/designs/chez-amis/01.webp',
     '/designs/chez-amis/02.webp',
