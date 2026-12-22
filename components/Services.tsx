@@ -11,9 +11,14 @@ const ICONS: Record<string, LucideIcon> = { PenTool, Globe, Smartphone, Palette,
 export default function Services({ services }: { services: ServiceItem[] }) {
   const { openContact } = useContact();
 
-  // Jump to the Work section and filter it to Flyers (Work listens for this).
-  const showFlyerWork = () => {
-    window.dispatchEvent(new CustomEvent('work:filter', { detail: 'Flyers' }));
+  // Service cards that link into the Work section with a category pre-selected
+  // (Work listens for the 'work:filter' event), instead of opening the contact form.
+  const SERVICE_LINK: Record<string, { category: string; label: string }> = {
+    'graphic-design': { category: 'Flyers', label: 'See flyer & design work' },
+    'ui-ux': { category: 'UI/UX Design', label: 'See UI/UX work' },
+  };
+  const showWork = (category: string) => {
+    window.dispatchEvent(new CustomEvent('work:filter', { detail: category }));
     document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
   };
 
@@ -61,10 +66,10 @@ export default function Services({ services }: { services: ServiceItem[] }) {
                       ))}
                     </ul>
                     <button
-                      onClick={s.id === 'graphic-design' ? showFlyerWork : () => openContact(s.title)}
+                      onClick={SERVICE_LINK[s.id] ? () => showWork(SERVICE_LINK[s.id].category) : () => openContact(s.title)}
                       className="mt-auto flex items-center gap-1.5 pt-8 text-sm font-semibold text-accent-weak transition-colors hover:text-fg"
                     >
-                      {s.id === 'graphic-design' ? 'See flyer & design work' : 'Request this service'}
+                      {SERVICE_LINK[s.id]?.label ?? 'Request this service'}
                       <ArrowUpRight size={15} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </button>
                   </div>
