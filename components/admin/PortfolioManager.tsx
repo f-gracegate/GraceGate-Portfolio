@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { ArrowDown, ArrowUp, Eye, EyeOff, Pencil, Plus, RefreshCw, Trash2 } from 'lucide-react';
+import * as Sentry from '@sentry/nextjs';
 import { PORTFOLIO_CATEGORIES } from '@/lib/types';
 import type { PortfolioRow } from '@/lib/portfolioShared';
 import PortfolioForm from './PortfolioForm';
@@ -27,7 +28,10 @@ export default function PortfolioManager({ supabase }: { supabase: SupabaseClien
     setLoading(true);
     setError('');
     const { data, error } = await supabase.from('portfolio_items').select('*').order('sort_order', { ascending: true });
-    if (error) setError('Could not load items. Please try again.');
+    if (error) {
+      setError('Could not load items. Please try again.');
+      Sentry.captureException(error, { tags: { area: 'admin', action: 'portfolio-load' } });
+    }
     setRows((data as PortfolioRow[]) ?? []);
     setLoading(false);
   }, [supabase]);
@@ -48,6 +52,7 @@ export default function PortfolioManager({ supabase }: { supabase: SupabaseClien
     if (error) {
       setRows(prev);
       setError('Could not update. Please try again.');
+      Sentry.captureException(error, { tags: { area: 'admin', action: 'portfolio-toggle-publish' }, extra: { id: row.id } });
     }
   };
 
@@ -70,6 +75,7 @@ export default function PortfolioManager({ supabase }: { supabase: SupabaseClien
     ]);
     if (u1.error || u2.error) {
       setError('Could not reorder. Refreshing.');
+      Sentry.captureException(u1.error ?? u2.error, { tags: { area: 'admin', action: 'portfolio-reorder' }, extra: { id: row.id } });
       load();
     }
   };
@@ -82,6 +88,7 @@ export default function PortfolioManager({ supabase }: { supabase: SupabaseClien
     if (error) {
       setRows(prev);
       setError('Could not delete. Please try again.');
+      Sentry.captureException(error, { tags: { area: 'admin', action: 'portfolio-delete' }, extra: { id: row.id } });
       return;
     }
     // Best effort: remove uploaded files that belonged only to this item.
