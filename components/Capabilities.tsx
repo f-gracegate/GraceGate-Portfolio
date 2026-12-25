@@ -1,6 +1,9 @@
+'use client';
+
+import { motion } from 'motion/react';
 import { Box, Cloud, Code2, Database, Palette, ShieldCheck, type LucideIcon } from 'lucide-react';
 import { CAPABILITIES, TRUSTED_BRANDS } from '@/lib/data';
-import { Reveal, SectionHeading, SpotlightCard } from './ui/motion';
+import { EASE, SectionHeading, SpotlightCard } from './ui/motion';
 
 const ICONS: Record<string, LucideIcon> = { Palette, Code2, Database, ShieldCheck, Cloud, Box };
 
@@ -21,7 +24,13 @@ export default function Capabilities() {
           {CAPABILITIES.map((group, i) => {
             const Icon = ICONS[group.iconName] ?? Code2;
             return (
-              <Reveal key={group.category} y={40} delay={(i % 3) * 0.08} className="h-full">
+              <motion.div
+                key={group.category}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.7, delay: (i % 3) * 0.08, ease: EASE }}
+              >
                 <SpotlightCard className="h-full p-7">
                   <div className="flex items-center gap-3">
                     <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-500/25 to-brand-800/25 text-accent-weak ring-1 ring-inset ring-brand-400/20">
@@ -40,7 +49,7 @@ export default function Capabilities() {
                     ))}
                   </ul>
                 </SpotlightCard>
-              </Reveal>
+              </motion.div>
             );
           })}
         </div>

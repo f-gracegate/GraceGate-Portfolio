@@ -1,7 +1,9 @@
-import type { CSSProperties } from 'react';
+'use client';
+
+import { motion } from 'motion/react';
 import { Award, BadgeCheck, GraduationCap, Sparkles } from 'lucide-react';
 import type { ExperienceContent } from '@/lib/siteContentShared';
-import { Reveal, SectionHeading } from './ui/motion';
+import { EASE, Reveal, SectionHeading } from './ui/motion';
 
 export default function Experience({ experience }: { experience: ExperienceContent }) {
   const { jobs, certifications, education, activities } = experience;
@@ -20,11 +22,13 @@ export default function Experience({ experience }: { experience: ExperienceConte
           {/* Timeline */}
           <ol className="relative space-y-5 border-l border-contrast/[0.08] pl-8 sm:pl-10">
             {jobs.map((job, i) => (
-              <li
+              <motion.li
                 key={job.role}
-                className="reveal relative"
-                data-reveal
-                style={{ '--reveal-delay': `${i * 0.08}s` } as CSSProperties}
+                initial={{ opacity: 0, x: 30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: '-80px' }}
+                transition={{ duration: 0.8, delay: i * 0.08, ease: EASE }}
+                className="relative"
               >
                 <span className="absolute -left-[41px] top-7 grid h-5 w-5 place-items-center rounded-full border border-brand-400/50 bg-bg sm:-left-[49px]">
                   <span className="h-2 w-2 rounded-full bg-brand-400 shadow-[0_0_10px_#a970ff]" />
@@ -44,7 +48,7 @@ export default function Experience({ experience }: { experience: ExperienceConte
                     ))}
                   </ul>
                 </div>
-              </li>
+              </motion.li>
             ))}
           </ol>
 
