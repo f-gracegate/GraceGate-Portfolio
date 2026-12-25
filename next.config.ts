@@ -9,7 +9,12 @@ const nextConfig: NextConfig = {
     inlineCss: true,
   },
   images: {
-    formats: ['image/avif', 'image/webp'],
+    // WebP only (no AVIF): AVIF roughly doubles Vercel image transformations for
+    // quality that's imperceptible here, and WebP is universally supported.
+    formats: ['image/webp'],
+    // Cache each optimized image for ~31 days so it's reused instead of
+    // re-generated (and survives deploys), keeping transformation counts down.
+    minimumCacheTTL: 2678400,
     remotePatterns: [
       { protocol: 'https', hostname: 'xqrkxotqhteepramfydu.supabase.co', pathname: '/storage/v1/object/public/**' },
     ],
