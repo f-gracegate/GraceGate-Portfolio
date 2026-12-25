@@ -1,18 +1,13 @@
-'use client';
-
 import Link from 'next/link';
-import { motion } from 'motion/react';
 import { ArrowRight, ShieldCheck } from 'lucide-react';
+import { Reveal } from './ui/motion';
 
 export default function ChecklistPromo() {
   return (
     <section className="relative py-12 sm:py-16">
       <div className="container-x">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+        <Reveal
+          y={24}
           className="flex flex-col items-start gap-6 overflow-hidden rounded-3xl border border-contrast/[0.08] bg-surface/60 p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9"
         >
           <div className="flex items-start gap-4">
@@ -36,7 +31,7 @@ export default function ChecklistPromo() {
             Get the checklist
             <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
           </Link>
-        </motion.div>
+        </Reveal>
       </div>
     </section>
   );
