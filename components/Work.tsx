@@ -58,40 +58,61 @@ function interleaveByCategory(all: PortfolioItem[]): PortfolioItem[] {
 const DESIGN_CATEGORIES = new Set(['Flyers', 'Logos & Branding', 'Motion Graphics']);
 
 /**
- * Muted, looping preview that plays only while it is on screen. Autoplaying
- * every card at once is costly on CPU, battery and mobile data, so we start
- * playback when the card scrolls into view and pause it when it leaves.
+ * Muted, looping preview that plays only while it is on screen. To avoid
+ * unnecessary downloads, nothing about the video is fetched up front: the
+ * poster is an optimized, lazy-loaded image, the <video> uses `preload="none"`,
+ * and its source is attached only when the card nears the viewport. Playback
+ * starts on intersection and pauses when it leaves. The video fades in over the
+ * thumbnail once it begins playing.
  */
 function PreviewVideo({ item, className }: { item: PortfolioItem; className: string }) {
   const ref = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     const video = ref.current;
-    if (!video) return;
+    if (!video || !item.video) return;
     video.muted = true; // React doesn't set `muted` server-side; autoplay needs it.
+    let attached = false;
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) video.play().catch(() => {});
-        else video.pause();
+        if (entry.isIntersecting) {
+          if (!attached) {
+            video.src = item.video as string; // attach the source only when needed
+            attached = true;
+          }
+          video.play().then(() => setPlaying(true)).catch(() => {});
+        } else {
+          video.pause();
+        }
       },
-      { threshold: 0.4 },
+      // Attach/play a little before the card is fully visible for smooth playback,
+      // while still skipping videos the visitor never scrolls near.
+      { threshold: 0.4, rootMargin: '150px 0px' },
     );
     io.observe(video);
     return () => io.disconnect();
-  }, []);
+  }, [item.video]);
 
   return (
-    <video
-      ref={ref}
-      src={item.video}
-      poster={item.src}
-      muted
-      loop
-      playsInline
-      preload="metadata"
-      aria-label={`${item.title} for ${item.client}`}
-      className={className}
-    />
+    <div className={`relative ${className}`}>
+      <Image
+        src={item.src}
+        alt={`${item.title} for ${item.client}`}
+        fill
+        sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+        className="object-contain"
+      />
+      <video
+        ref={ref}
+        muted
+        loop
+        playsInline
+        preload="none"
+        aria-label={`${item.title} for ${item.client}`}
+        className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-500 ${playing ? 'opacity-100' : 'opacity-0'}`}
+      />
+    </div>
   );
 }
 
@@ -123,7 +144,7 @@ function Card({ item, index, onOpen }: { item: PortfolioItem; index: number; onO
           {item.video ? (
             <PreviewVideo
               item={item}
-              className="h-full w-full object-contain transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
+              className="h-full w-full transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
             />
           ) : (
             <Image
