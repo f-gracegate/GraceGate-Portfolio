@@ -1,11 +1,13 @@
 'use client';
 
 import { useEffect } from 'react';
+import * as Sentry from '@sentry/nextjs';
 
 // Catches errors thrown in the root layout itself. Must render its own <html>/<body>.
 // Uses inline styles so it renders even if the stylesheet failed to load.
 export default function GlobalError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
+    Sentry.captureException(error);
     console.error(error);
   }, [error]);
 
