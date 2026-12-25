@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { withSentryConfig } from '@sentry/nextjs/config';
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -15,4 +16,13 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default withSentryConfig(nextConfig, {
+  org: 'gracegateportfolio',
+  project: 'gracegate-portfolio',
+  // Only print source-map upload logs in CI.
+  silent: !process.env.CI,
+  // Set SENTRY_AUTH_TOKEN in the build env to upload source maps for readable
+  // stack traces; builds still succeed without it.
+  authToken: process.env.SENTRY_AUTH_TOKEN,
+  widenClientFileUpload: true,
+});
