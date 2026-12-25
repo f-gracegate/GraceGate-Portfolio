@@ -4,8 +4,12 @@ import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { SupabaseClient } from '@supabase/supabase-js';
+import * as Sentry from '@sentry/nextjs';
 
 type Mode = 'signin' | 'signup' | 'forgot';
+
+// Expected auth rejections (wrong password, etc.) — not worth reporting to Sentry.
+const BENIGN_AUTH_ERROR = /invalid login credentials|email not confirmed|already registered|password should be|for security purposes|rate limit/i;
 
 const field =
   'w-full rounded-xl border border-contrast/10 bg-contrast/[0.04] px-4 py-3 text-sm text-fg placeholder:text-fg/40 focus:border-brand-400 focus:outline-none';
@@ -52,6 +56,9 @@ export default function AuthForm({
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
+      if (!(err instanceof Error) || !BENIGN_AUTH_ERROR.test(err.message)) {
+        Sentry.captureException(err, { tags: { area: 'admin', action: `auth-${recovery ? 'recovery' : mode}` } });
+      }
     } finally {
       setBusy(false);
     }

@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { Loader2, Upload, X } from 'lucide-react';
+import * as Sentry from '@sentry/nextjs';
 import { PORTFOLIO_CATEGORIES } from '@/lib/types';
 import type { PortfolioRow } from '@/lib/portfolioShared';
 
@@ -120,6 +121,7 @@ export default function PortfolioForm({
       onClose(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not save. Please try again.');
+      Sentry.captureException(err, { tags: { area: 'admin', action: isNew ? 'portfolio-create' : 'portfolio-update' } });
       setBusy(false);
     }
   };

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import type { Session, SupabaseClient } from '@supabase/supabase-js';
+import * as Sentry from '@sentry/nextjs';
 import { getSupabase } from '@/lib/supabase';
 import AuthForm from './AuthForm';
 import AdminShell from './AdminShell';
@@ -17,6 +18,7 @@ export default function AdminApp() {
     setSession(s);
     if (!s) return setView('signedOut');
     const { data, error } = await sb.rpc('am_i_admin');
+    if (error) Sentry.captureException(error, { tags: { area: 'admin', action: 'admin-check' } });
     setView(!error && data === true ? 'admin' : 'notAdmin');
   }, []);
 

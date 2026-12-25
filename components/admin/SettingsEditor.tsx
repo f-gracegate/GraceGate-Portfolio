@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { Check, Loader2, ShieldCheck } from 'lucide-react';
+import * as Sentry from '@sentry/nextjs';
 
 /**
  * Content-protection switch. Writes to the `settings` row of site_content, read
@@ -39,6 +40,7 @@ export default function SettingsEditor({ supabase }: { supabase: SupabaseClient 
     if (error) {
       setEnabled(!next);
       setError('Could not save. Please try again.');
+      Sentry.captureException(error, { tags: { area: 'admin', action: 'settings-save' } });
       return;
     }
     setSaved(true);

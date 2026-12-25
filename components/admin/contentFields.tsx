@@ -3,6 +3,7 @@
 import { useEffect, useId, useState } from 'react';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { ArrowDown, ArrowUp, Check, Loader2, Plus, Trash2 } from 'lucide-react';
+import * as Sentry from '@sentry/nextjs';
 
 export const fieldCls =
   'w-full rounded-xl border border-contrast/10 bg-contrast/[0.04] px-3.5 py-2.5 text-sm text-fg placeholder:text-fg/35 focus:border-brand-400 focus:outline-none';
@@ -219,7 +220,10 @@ export function useSection<T>(supabase: SupabaseClient, key: string) {
       setError('');
       const { data: row, error } = await supabase.from('site_content').select('data').eq('key', key).maybeSingle();
       if (!on) return;
-      if (error) setError('Could not load this section. Please refresh.');
+      if (error) {
+        setError('Could not load this section. Please refresh.');
+        Sentry.captureException(error, { tags: { area: 'admin', action: 'content-load' }, extra: { key } });
+      }
       const d = (row?.data as T) ?? null;
       setLoaded(d);
       setData(d);
@@ -241,6 +245,7 @@ export function useSection<T>(supabase: SupabaseClient, key: string) {
     setSaving(false);
     if (error) {
       setError('Could not save. Please try again.');
+      Sentry.captureException(error, { tags: { area: 'admin', action: 'content-save' }, extra: { key } });
       return;
     }
     setLoaded(data);
