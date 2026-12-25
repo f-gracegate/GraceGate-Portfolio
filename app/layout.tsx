@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Poppins, Montserrat, JetBrains_Mono } from 'next/font/google';
 import Providers from '@/components/Providers';
-import RevealObserver from '@/components/RevealObserver';
 import StructuredData from '@/components/StructuredData';
 import ContentProtection from '@/components/ContentProtection';
 import { getSiteSettings } from '@/lib/settings';
@@ -96,7 +95,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           Skip to content
         </a>
         <StructuredData />
-        <RevealObserver />
         <Providers>{children}</Providers>
         {/* Privacy-friendly, cookieless analytics (aggregate traffic + Core Web Vitals). */}
         <Analytics />

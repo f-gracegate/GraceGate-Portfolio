@@ -1,38 +1,40 @@
-import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import {
+  animate,
+  motion,
+  useInView,
+  useReducedMotion,
+  type HTMLMotionProps,
+} from 'motion/react';
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
 
-// Count-up number lives in its own client island (it needs JS); re-exported
-// here so existing imports from './ui/motion' keep working.
-export { Counter } from './Counter';
-
-/**
- * Fades + lifts content in when it scrolls into view — framer-free.
- * Renders plain markup tagged `data-reveal`; the shared RevealObserver and the
- * CSS in globals.css do the animation. Content is visible by default, so no-JS
- * and reduced-motion visitors see it immediately (no layout shift).
- */
+/** Fades + lifts content in when it scrolls into view. Honours prefers-reduced-motion. */
 export function Reveal({
   children,
   delay = 0,
   y = 28,
   className,
-  style,
   ...rest
-}: { delay?: number; y?: number; children?: ReactNode } & HTMLAttributes<HTMLDivElement>) {
+}: { delay?: number; y?: number } & HTMLMotionProps<'div'>) {
+  const reduce = useReducedMotion();
   return (
-    <div
-      data-reveal
-      className={`reveal${className ? ` ${className}` : ''}`}
-      style={{ '--reveal-delay': `${delay}s`, '--reveal-y': `${y}px`, ...style } as CSSProperties}
+    <motion.div
+      initial={reduce ? false : { opacity: 0, y, filter: 'blur(6px)' }}
+      whileInView={reduce ? undefined : { opacity: 1, y: 0, filter: 'blur(0px)' }}
+      viewport={{ once: true, margin: '-80px' }}
+      transition={reduce ? { duration: 0 } : { duration: 0.8, delay, ease: EASE }}
+      className={className}
       {...rest}
     >
       {children}
-    </div>
+    </motion.div>
   );
 }
 
-/** Splits a heading into words that rise in one after another — framer-free. */
+/** Splits a heading into words that rise in one after another. */
 export function WordReveal({
   text,
   className,
@@ -44,24 +46,26 @@ export function WordReveal({
   delay?: number;
   highlight?: string[];
 }) {
+  const reduce = useReducedMotion();
   const words = text.split(' ');
   return (
     <span className={className}>
       {/* Read as one phrase by screen readers and AI agents; the animated words are hidden from them. */}
       <span className="sr-only">{text}</span>
-      <span className="reveal-words" data-reveal aria-hidden style={{ '--reveal-delay': `${delay}s` } as CSSProperties}>
-        {words.map((w, i) => (
-          <span key={i} className="inline-block overflow-hidden pb-[0.12em] align-bottom">
-            <span
-              className={`reveal-word inline-block ${highlight.some((h) => h.replace(/[.,?]/g, '') === w.replace(/[.,?]/g, '')) ? 'text-shimmer' : ''}`}
-              style={{ '--i': i } as CSSProperties}
-            >
-              {w}
-              {i < words.length - 1 ? ' ' : ''}
-            </span>
-          </span>
-        ))}
-      </span>
+      {words.map((w, i) => (
+        <span key={i} className="inline-block overflow-hidden pb-[0.12em] align-bottom" aria-hidden>
+          <motion.span
+            className={`inline-block ${highlight.some((h) => h.replace(/[.,?]/g, '') === w.replace(/[.,?]/g, '')) ? 'text-shimmer' : ''}`}
+            initial={reduce ? false : { y: '110%' }}
+            whileInView={reduce ? undefined : { y: 0 }}
+            viewport={{ once: true }}
+            transition={reduce ? { duration: 0 } : { duration: 0.9, delay: delay + i * 0.06, ease: EASE }}
+          >
+            {w}
+            {i < words.length - 1 ? ' ' : ''}
+          </motion.span>
+        </span>
+      ))}
     </span>
   );
 }
@@ -124,5 +128,36 @@ export function SpotlightCard({
     >
       <div className="relative h-full">{children}</div>
     </div>
+  );
+}
+
+/** Number that counts up the first time it enters the viewport. */
+export function Counter({ to, suffix = '', className }: { to: number; suffix?: string; className?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: '-40px' });
+  const reduce = useReducedMotion();
+  const [val, setVal] = useState(0);
+
+  useEffect(() => {
+    if (!inView) return;
+    if (reduce) {
+      setVal(to);
+      return;
+    }
+    // Years shouldn't count from zero — start close to the target.
+    const from = to > 1000 ? to - 25 : 0;
+    const controls = animate(from, to, {
+      duration: 1.8,
+      ease: EASE,
+      onUpdate: (v) => setVal(Math.round(v)),
+    });
+    return () => controls.stop();
+  }, [inView, to, reduce]);
+
+  return (
+    <span ref={ref} className={className}>
+      {val}
+      {suffix}
+    </span>
   );
 }
