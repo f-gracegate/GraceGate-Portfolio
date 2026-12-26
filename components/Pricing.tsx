@@ -2,9 +2,10 @@
 
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUpRight, Check, ChevronDown } from 'lucide-react';
+import { ArrowUpRight, Check, ChevronDown, MessageCircle } from 'lucide-react';
 import type { PricingContent } from '@/lib/siteContentShared';
 import { ECOMMERCE_BREAKDOWN, ECOMMERCE_TIERS } from '@/lib/data';
+import { whatsappLink, composePackageMessage } from '@/lib/whatsapp';
 import { useContact } from './Providers';
 import { EASE, SectionHeading } from './ui/motion';
 
@@ -224,17 +225,19 @@ export default function Pricing({ pricing }: { pricing: PricingContent }) {
                           </li>
                         ))}
                       </ul>
-                      <button
-                        onClick={() => openContact(card.service)}
+                      <a
+                        href={whatsappLink(composePackageMessage({ service: card.service, packageName: pkg.name, price: pkg.price }))}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className={`mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-colors ${
                           pkg.popular
                             ? 'bg-brand-600 text-fg hover:bg-brand-500'
                             : 'border border-contrast/15 text-fg hover:bg-contrast/[0.06]'
                         }`}
                       >
-                        Get a quote
-                        <ArrowUpRight size={15} />
-                      </button>
+                        <MessageCircle size={15} />
+                        Order on WhatsApp
+                      </a>
                     </div>
                   ))}
                 </div>
