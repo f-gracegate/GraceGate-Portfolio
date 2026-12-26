@@ -30,4 +30,7 @@ export default withSentryConfig(nextConfig, {
   // stack traces; builds still succeed without it.
   authToken: process.env.SENTRY_AUTH_TOKEN,
   widenClientFileUpload: true,
+  // Route browser events through a same-origin path so ad/tracker blockers
+  // (which block ingest.sentry.io) don't drop client-side error reports.
+  tunnelRoute: '/monitoring',
 });
