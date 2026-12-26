@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Check, Loader2, Send, X } from 'lucide-react';
+import { MessageCircle, X } from 'lucide-react';
 import { CONTACT, SERVICES_DATA } from '@/lib/data';
 import { saveServiceRequest, type ServiceRequest } from '@/lib/supabase';
+import { whatsappLink, composeProjectMessage } from '@/lib/whatsapp';
 import { useFocusTrap } from './ui/useFocusTrap';
 
 const SERVICES = [...SERVICES_DATA.map((s) => s.title), 'Something else'];
@@ -55,8 +56,8 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
   const [budget, setBudget] = useState('Not sure yet');
   const [timeline, setTimeline] = useState(TIMELINES[1]);
   const [message, setMessage] = useState('');
-  const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [waLink, setWaLink] = useState('');
   const [error, setError] = useState('');
   // Spam deterrents: a honeypot field real users never see/fill, plus a
   // minimum time-to-submit. Neither is a substitute for real rate limiting.
@@ -91,9 +92,9 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
     setTimeout(() => setSuccess(false), 400);
   };
 
-  const submit = async (e: React.FormEvent) => {
+  const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Bot caught by the honeypot or an instant submit: show success but don't save.
+    // Bot caught by the honeypot or an instant submit: show success but don't save or hand off.
     if (botTrap || Date.now() - openedAt.current < 1500) {
       setSuccess(true);
       return;
@@ -108,33 +109,33 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
     };
     if (n.length < 2) return fail('name', nameRef, 'Please enter your name.');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return fail('email', emailRef, 'Please enter a valid email address.');
-    if (msg.length < 10) return fail('message', messageRef, 'Tell me a little more about your project (at least 10 characters).');
 
     setInvalid(null);
     setError('');
-    setSubmitting(true);
+
+    // Keep a record of the lead (best-effort) — never blocks the WhatsApp hand-off.
     const payload: ServiceRequest = { name: n, email: em, service_type: service, message: msg, budget, timeline };
-    try {
-      const res = await saveServiceRequest(payload);
-      if (res.success) {
-        setSuccess(true);
-        // Best-effort email notification; never blocks or fails the submission.
-        void fetch('/api/lead', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...payload, company: botTrap, elapsedMs: Date.now() - openedAt.current }),
-        }).catch(() => {});
-        setName('');
-        setEmail('');
-        setMessage('');
-      } else {
-        setError(res.error || 'Something went wrong. Please try again.');
-      }
-    } catch {
-      setError('Something went wrong. Please try again.');
-    } finally {
-      setSubmitting(false);
-    }
+    void saveServiceRequest(payload)
+      .then((res) => {
+        if (res.success) {
+          void fetch('/api/lead', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ...payload, company: botTrap, elapsedMs: Date.now() - openedAt.current }),
+          }).catch(() => {});
+        }
+      })
+      .catch(() => {});
+
+    // Hand off to WhatsApp with the selections pre-filled. Opened synchronously
+    // inside the submit gesture so the browser doesn't block it as a popup.
+    const link = whatsappLink(composeProjectMessage({ name: n, service, budget, timeline, message: msg }));
+    setWaLink(link);
+    window.open(link, '_blank', 'noopener');
+    setName('');
+    setEmail('');
+    setMessage('');
+    setSuccess(true);
   };
 
   return (
@@ -194,7 +195,7 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
                       Tell me about your project
                     </h3>
                     <p className="mt-2 text-sm text-fg/70">
-                      I reply to every request quickly. Prefer to talk?{' '}
+                      Pick what you need and continue to WhatsApp — I&apos;ll take it from there. Prefer to talk?{' '}
                       <a href={CONTACT.phoneHref} className="font-medium text-accent-weak underline-offset-4 hover:underline">
                         Call {CONTACT.phone}
                       </a>
@@ -294,19 +295,10 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
 
                   <button
                     type="submit"
-                    disabled={submitting}
-                    className="group flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-500 to-brand-700 px-6 py-4 text-sm font-semibold text-fg shadow-[0_10px_40px_-10px_rgba(139,44,245,0.9)] transition-all hover:brightness-110 disabled:opacity-60"
+                    className="group flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-500 to-brand-700 px-6 py-4 text-sm font-semibold text-fg shadow-[0_10px_40px_-10px_rgba(139,44,245,0.9)] transition-all hover:brightness-110"
                   >
-                    {submitting ? (
-                      <>
-                        <Loader2 size={16} className="animate-spin" /> Sending…
-                      </>
-                    ) : (
-                      <>
-                        Send request
-                        <Send size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </>
-                    )}
+                    <MessageCircle size={17} />
+                    Continue on WhatsApp
                   </button>
 
                   <p className="text-center text-xs leading-relaxed text-fg/60">
@@ -330,18 +322,31 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
                     transition={{ type: 'spring', stiffness: 220, damping: 14, delay: 0.1 }}
                     className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-brand-400 to-brand-700 text-fg shadow-[0_0_40px_rgba(139,44,245,0.6)]"
                   >
-                    <Check size={30} />
+                    <MessageCircle size={28} />
                   </motion.div>
-                  <h3 className="mt-6 font-display text-2xl font-semibold text-fg">Request received</h3>
+                  <h3 className="mt-6 font-display text-2xl font-semibold text-fg">Opening WhatsApp…</h3>
                   <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-fg/70">
-                    Thanks for reaching out. I&apos;ll review the details and get back to you shortly.
+                    I&apos;m opening a WhatsApp chat with your details filled in. If it didn&apos;t open, use the button below.
                   </p>
-                  <button
-                    onClick={close}
-                    className="mt-8 rounded-full border border-contrast/15 px-7 py-3 text-sm font-semibold text-fg transition-colors hover:bg-contrast/[0.06]"
-                  >
-                    Back to site
-                  </button>
+                  <div className="mt-8 flex flex-col items-center gap-3">
+                    {waLink && (
+                      <a
+                        href={waLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-500 to-brand-700 px-7 py-3.5 text-sm font-semibold text-fg shadow-[0_10px_40px_-10px_rgba(139,44,245,0.9)] transition-all hover:brightness-110"
+                      >
+                        <MessageCircle size={16} />
+                        Open WhatsApp
+                      </a>
+                    )}
+                    <button
+                      onClick={close}
+                      className="rounded-full border border-contrast/15 px-7 py-3 text-sm font-semibold text-fg transition-colors hover:bg-contrast/[0.06]"
+                    >
+                      Back to site
+                    </button>
+                  </div>
                 </motion.div>
               )}
             </AnimatePresence>
