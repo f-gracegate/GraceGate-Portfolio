@@ -76,6 +76,13 @@ export default function ContentProtection({ enabled }: { enabled: boolean }) {
     };
     const onMouseOver = () => unveil();
 
+    // On touch devices a tap emits synthetic mouse events (incl. mouseout with
+    // no relatedTarget), which would flash the full-screen veil over whatever
+    // the user tapped — e.g. a modal's close button — and swallow the tap. The
+    // "pointer left the page" heuristic only makes sense with a real mouse, so
+    // skip it on coarse/touch pointers and rely on visibilitychange + blur there.
+    const coarsePointer = window.matchMedia?.('(pointer: coarse)')?.matches ?? false;
+
     document.addEventListener('copy', block);
     document.addEventListener('cut', block);
     document.addEventListener('contextmenu', block);
@@ -86,8 +93,10 @@ export default function ContentProtection({ enabled }: { enabled: boolean }) {
     window.addEventListener('blur', veil);
     window.addEventListener('focus', unveil);
     document.addEventListener('visibilitychange', onVis);
-    document.addEventListener('mouseout', onMouseOut);
-    document.addEventListener('mouseover', onMouseOver);
+    if (!coarsePointer) {
+      document.addEventListener('mouseout', onMouseOut);
+      document.addEventListener('mouseover', onMouseOver);
+    }
     window.addEventListener('beforeprint', veil);
     window.addEventListener('afterprint', unveil);
     document.documentElement.classList.add('cp-on');

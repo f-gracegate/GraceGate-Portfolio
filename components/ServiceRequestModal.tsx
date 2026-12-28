@@ -164,7 +164,7 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
             <button
               onClick={close}
               aria-label="Close"
-              className="absolute right-5 top-5 grid h-9 w-9 place-items-center rounded-full border border-contrast/10 text-fg/72 transition-all hover:rotate-90 hover:text-fg"
+              className="absolute right-5 top-5 z-10 grid h-9 w-9 place-items-center rounded-full border border-contrast/10 bg-surface text-fg/72 transition-all hover:rotate-90 hover:text-fg"
             >
               <X size={16} />
             </button>
