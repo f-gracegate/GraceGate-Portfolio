@@ -170,10 +170,10 @@ function Card({ item, index, onOpen }: { item: PortfolioItem; index: number; onO
 
         <div className={`flex flex-1 flex-col p-5 sm:p-6 ${hasFooterLink ? 'pb-16 sm:pb-[4.25rem]' : ''}`}>
           <div className="flex items-center justify-between gap-3">
-            <span className="text-xs font-medium text-accent-weak">{item.tag}</span>
-            <span className="truncate text-[11px] text-fg/65">{item.client}</span>
+            <span className="shrink-0 text-xs font-medium text-accent-weak">{item.tag}</span>
+            <span className="min-w-0 truncate text-[11px] text-fg/65">{item.client}</span>
           </div>
-          <h3 className="mt-2 font-display text-lg font-semibold leading-snug text-fg">{item.title}</h3>
+          <h3 className="mt-2 break-words hyphens-auto font-display text-lg font-semibold leading-snug text-fg">{item.title}</h3>
           {item.technologies && (
             <div className="mt-auto flex flex-wrap gap-1.5 pt-4">
               {item.technologies.map((t) => (
