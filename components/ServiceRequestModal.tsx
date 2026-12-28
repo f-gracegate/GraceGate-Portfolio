@@ -189,7 +189,7 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
                     onChange={(e) => setBotTrap(e.target.value)}
                     className="absolute left-[-9999px] top-0 h-0 w-0 opacity-0"
                   />
-                  <div>
+                  <div className="pr-12 sm:pr-0">
                     <p className="text-sm font-medium text-accent-weak">Start a project</p>
                     <h3 id="request-title" className="mt-2 font-display text-2xl font-semibold text-fg sm:text-3xl">
                       Tell me about your project
