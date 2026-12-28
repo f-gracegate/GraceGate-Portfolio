@@ -73,7 +73,7 @@ export default function Testimonials({ items }: { items: TestimonialItem[] }) {
                     &ldquo;{t.text}&rdquo;
                   </blockquote>
                   <figcaption className="mt-9 flex items-center justify-center gap-4">
-                    <span className="grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-brand-400 to-brand-800 font-display text-sm font-semibold text-fg">
+                    <span className="grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-brand-400 to-brand-800 font-display text-sm font-semibold text-white">
                       {t.initials}
                     </span>
                     <span className="text-left">

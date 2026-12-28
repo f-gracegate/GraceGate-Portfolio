@@ -378,7 +378,7 @@ function Lightbox({
           onClick={() => nav(-1)}
           disabled={inGallery && g === 0}
           aria-label={inGallery ? 'Previous screen' : 'Previous item'}
-          className="pointer-events-auto absolute left-3 top-1/2 hidden h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-contrast/15 bg-surface/70 text-fg/80 transition-colors hover:bg-brand-600 hover:text-fg disabled:pointer-events-none disabled:opacity-30 sm:left-6 sm:grid"
+          className="pointer-events-auto absolute left-3 top-1/2 hidden h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-contrast/15 bg-surface/70 text-fg/80 transition-colors hover:bg-brand-600 hover:text-white disabled:pointer-events-none disabled:opacity-30 sm:left-6 sm:grid"
         >
           <ChevronLeft size={20} />
         </button>
@@ -386,7 +386,7 @@ function Lightbox({
           onClick={() => nav(1)}
           disabled={inGallery && !!gallery && g === gallery.length - 1}
           aria-label={inGallery ? 'Next screen' : 'Next item'}
-          className="pointer-events-auto absolute right-3 top-1/2 hidden h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-contrast/15 bg-surface/70 text-fg/80 transition-colors hover:bg-brand-600 hover:text-fg disabled:pointer-events-none disabled:opacity-30 sm:right-6 sm:grid"
+          className="pointer-events-auto absolute right-3 top-1/2 hidden h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-contrast/15 bg-surface/70 text-fg/80 transition-colors hover:bg-brand-600 hover:text-white disabled:pointer-events-none disabled:opacity-30 sm:right-6 sm:grid"
         >
           <ChevronRight size={20} />
         </button>
@@ -567,7 +567,7 @@ export default function Work({ allItems }: { allItems: PortfolioItem[] }) {
                     setShowAll(false);
                   }}
                   className={`relative flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-sm transition-colors ${
-                    filter === c ? 'text-fg' : 'text-fg/65 hover:text-fg/80'
+                    filter === c ? 'text-white' : 'text-fg/65 hover:text-fg/80'
                   }`}
                 >
                   {filter === c && (

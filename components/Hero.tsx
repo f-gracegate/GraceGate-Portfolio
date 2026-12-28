@@ -38,7 +38,7 @@ export default function Hero({ hero }: { hero: HeroContent }) {
           <div className="mt-10 flex flex-wrap items-center gap-3">
             <button
               onClick={() => openContact()}
-              className="group inline-flex items-center gap-2 rounded-full bg-brand-600 px-7 py-4 text-sm font-semibold text-fg transition-colors hover:bg-brand-500"
+              className="group inline-flex items-center gap-2 rounded-full bg-brand-600 px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-brand-500"
             >
               Start a project
               <ArrowUpRight size={17} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

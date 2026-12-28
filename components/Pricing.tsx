@@ -211,7 +211,7 @@ export default function Pricing({ pricing }: { pricing: PricingContent }) {
                       }`}
                     >
                       {pkg.popular && (
-                        <span className="absolute -top-3 left-6 rounded-full bg-gradient-to-r from-brand-500 to-brand-700 px-3 py-1 text-[11px] font-semibold text-fg">
+                        <span className="absolute -top-3 left-6 rounded-full bg-gradient-to-r from-brand-500 to-brand-700 px-3 py-1 text-[11px] font-semibold text-white">
                           Most popular
                         </span>
                       )}
@@ -231,7 +231,7 @@ export default function Pricing({ pricing }: { pricing: PricingContent }) {
                         rel="noopener noreferrer"
                         className={`mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-colors ${
                           pkg.popular
-                            ? 'bg-brand-600 text-fg hover:bg-brand-500'
+                            ? 'bg-brand-600 text-white hover:bg-brand-500'
                             : 'border border-contrast/15 text-fg hover:bg-contrast/[0.06]'
                         }`}
                       >
@@ -311,7 +311,7 @@ export default function Pricing({ pricing }: { pricing: PricingContent }) {
               <p className="text-sm text-fg/65">{card.terms.join(' · ')}</p>
               <button
                 onClick={() => openContact(card.service)}
-                className="group inline-flex w-fit items-center gap-2 rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-fg transition-colors hover:bg-brand-500"
+                className="group inline-flex w-fit items-center gap-2 rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-500"
               >
                 Get a free quote
                 <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

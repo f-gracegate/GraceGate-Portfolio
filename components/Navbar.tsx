@@ -176,7 +176,7 @@ export default function Navbar() {
                 setMobileOpen(false);
                 openContact();
               }}
-              className="mt-10 inline-flex w-fit items-center gap-2 rounded-full bg-gradient-to-r from-brand-500 to-brand-700 px-6 py-3.5 text-sm font-semibold text-fg"
+              className="mt-10 inline-flex w-fit items-center gap-2 rounded-full bg-gradient-to-r from-brand-500 to-brand-700 px-6 py-3.5 text-sm font-semibold text-white"
             >
               Start a project <ArrowUpRight size={16} />
             </motion.button>
