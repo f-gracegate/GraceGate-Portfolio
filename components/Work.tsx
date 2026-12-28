@@ -512,12 +512,37 @@ export default function Work({ allItems }: { allItems: PortfolioItem[] }) {
     list.scrollTo({ left, behavior: 'smooth' });
   }, [filter]);
 
+  // Soft edge-fade on the category row when more categories can be scrolled to
+  // (mainly on mobile), so they're discoverable instead of hidden off-screen.
+  const [tabEdges, setTabEdges] = useState({ l: false, r: false });
+  useEffect(() => {
+    const el = tablistRef.current;
+    if (!el) return;
+    const update = () => setTabEdges({ l: el.scrollLeft > 4, r: el.scrollLeft + el.clientWidth < el.scrollWidth - 4 });
+    update();
+    el.addEventListener('scroll', update, { passive: true });
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => {
+      el.removeEventListener('scroll', update);
+      ro.disconnect();
+    };
+  }, []);
+  const tabFade =
+    tabEdges.l && tabEdges.r
+      ? 'linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent)'
+      : tabEdges.r
+        ? 'linear-gradient(to right, #000 calc(100% - 28px), transparent)'
+        : tabEdges.l
+          ? 'linear-gradient(to right, transparent, #000 28px)'
+          : undefined;
+
   return (
     <section id="work" className="relative scroll-mt-24 bg-surface/30 py-20 sm:py-28">
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-contrast/10 to-transparent" />
       <div className="container-x">
         <SectionHeading
-          index="05" eyebrow="Portfolio"
+          index="01" eyebrow="Portfolio"
           title="Selected work."
           highlight={['work.']}
           description="Flyers, logos, websites, motion graphics, 3D visualization and security work. Pick a category or open any piece to see it full size."
@@ -530,6 +555,7 @@ export default function Work({ allItems }: { allItems: PortfolioItem[] }) {
               role="tablist"
               aria-label="Portfolio categories"
               className="isolate flex max-w-full gap-1 overflow-x-auto rounded-full border border-contrast/[0.08] bg-contrast/[0.02] p-1.5 [scrollbar-width:none]"
+              style={{ WebkitMaskImage: tabFade, maskImage: tabFade }}
             >
               {FILTERS.map((c) => (
                 <button

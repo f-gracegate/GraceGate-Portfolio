@@ -13,7 +13,7 @@ export default function About({ about, portfolioCount }: { about: AboutContent; 
         <div>
           <SectionHeading
             align="left"
-            index="01" eyebrow="About"
+            index="04" eyebrow="About"
             title={about.title}
             highlight={about.highlight}
             description={about.description}

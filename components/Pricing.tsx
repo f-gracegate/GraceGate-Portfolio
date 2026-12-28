@@ -28,7 +28,7 @@ export default function Pricing({ pricing }: { pricing: PricingContent }) {
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             align="left"
-            index="06"
+            index="05"
             eyebrow="Pricing"
             title="Rate card 2026."
             highlight={['2026.']}

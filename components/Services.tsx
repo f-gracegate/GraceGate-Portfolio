@@ -27,7 +27,7 @@ export default function Services({ services }: { services: ServiceItem[] }) {
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-contrast/10 to-transparent" />
       <div className="container-x">
         <SectionHeading
-          index="03" eyebrow="Services"
+          index="02" eyebrow="Services"
           title="What I can do for you."
           highlight={['you.']}
           description="One person to talk to for design, development, 3D visualization, motion and security."

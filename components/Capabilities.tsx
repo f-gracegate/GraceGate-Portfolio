@@ -13,7 +13,7 @@ export default function Capabilities() {
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-contrast/10 to-transparent" />
       <div className="container-x">
         <SectionHeading
-          index="04"
+          index="03"
           eyebrow="Capabilities"
           title="The full stack behind the work."
           highlight={['stack']}

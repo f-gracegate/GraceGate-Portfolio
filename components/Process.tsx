@@ -19,7 +19,7 @@ export default function Process() {
       <div className="container-x">
         {/* Why work with me */}
         <SectionHeading
-          index="07"
+          index="06"
           eyebrow="Working with me"
           title="One partner for design, engineering and security."
           highlight={['security.']}
