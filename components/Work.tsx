@@ -223,6 +223,9 @@ function Lightbox({
   const item = items[index];
   const { openContact } = useContact();
   const dialogRef = useFocusTrap<HTMLDivElement>(true);
+  // Close on a genuine tap of the backdrop, but not when a swipe (to navigate)
+  // happens to start over it — otherwise swiping near the image dismisses it.
+  const backdropDown = useRef<{ x: number; y: number } | null>(null);
   const contain = item.fit === 'contain';
   const isDesign = DESIGN_CATEGORIES.has(item.category);
   const width = `min(88vw, calc((100svh - ${contain ? 340 : 290}px) * ${item.width / item.height}))`;
@@ -271,9 +274,20 @@ function Lightbox({
       aria-modal="true"
       aria-label={item.title}
     >
-      <div className="absolute inset-0" onClick={onClose} aria-hidden />
+      <div
+        className="absolute inset-0"
+        aria-hidden
+        onPointerDown={(e) => {
+          backdropDown.current = { x: e.clientX, y: e.clientY };
+        }}
+        onPointerUp={(e) => {
+          const d = backdropDown.current;
+          backdropDown.current = null;
+          if (d && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 10) onClose();
+        }}
+      />
 
-      <div className="relative z-10 flex items-center justify-between px-5 py-4 sm:px-8">
+      <div className="relative z-20 flex items-center justify-between px-5 py-4 sm:px-8">
         <span className="font-mono text-xs text-fg/65">
           {inGallery && gallery
             ? `${item.title}${caption ? ` · ${caption}` : ''} · ${String(g + 1).padStart(2, '0')} / ${String(gallery.length).padStart(2, '0')}`
