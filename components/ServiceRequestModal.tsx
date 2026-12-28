@@ -32,7 +32,7 @@ function Pills({ options, value, onChange, name }: { options: string[]; value: s
           aria-checked={value === o}
           onClick={() => onChange(o)}
           className={`relative inline-flex min-h-[44px] items-center rounded-full border px-4 py-2.5 text-sm transition-colors ${
-            value === o ? 'border-transparent text-fg' : 'border-contrast/10 text-fg/70 hover:border-contrast/25 hover:text-fg/85'
+            value === o ? 'border-transparent text-white' : 'border-contrast/10 text-fg/70 hover:border-contrast/25 hover:text-fg/85'
           }`}
         >
           {value === o && (
@@ -295,7 +295,7 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
 
                   <button
                     type="submit"
-                    className="group flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-500 to-brand-700 px-6 py-4 text-sm font-semibold text-fg shadow-[0_10px_40px_-10px_rgba(139,44,245,0.9)] transition-all hover:brightness-110"
+                    className="group flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-500 to-brand-700 px-6 py-4 text-sm font-semibold text-white shadow-[0_10px_40px_-10px_rgba(139,44,245,0.9)] transition-all hover:brightness-110"
                   >
                     <MessageCircle size={17} />
                     Continue on WhatsApp
@@ -320,7 +320,7 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
                     initial={{ scale: 0, rotate: -90 }}
                     animate={{ scale: 1, rotate: 0 }}
                     transition={{ type: 'spring', stiffness: 220, damping: 14, delay: 0.1 }}
-                    className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-brand-400 to-brand-700 text-fg shadow-[0_0_40px_rgba(139,44,245,0.6)]"
+                    className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-brand-400 to-brand-700 text-white shadow-[0_0_40px_rgba(139,44,245,0.6)]"
                   >
                     <MessageCircle size={28} />
                   </motion.div>
@@ -334,7 +334,7 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
                         href={waLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-500 to-brand-700 px-7 py-3.5 text-sm font-semibold text-fg shadow-[0_10px_40px_-10px_rgba(139,44,245,0.9)] transition-all hover:brightness-110"
+                        className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-500 to-brand-700 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_10px_40px_-10px_rgba(139,44,245,0.9)] transition-all hover:brightness-110"
                       >
                         <MessageCircle size={16} />
                         Open WhatsApp
