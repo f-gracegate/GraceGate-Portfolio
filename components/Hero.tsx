@@ -65,7 +65,7 @@ export default function Hero({ hero }: { hero: HeroContent }) {
         {/* Lead with real builds: a browser-framed store with a dashboard behind it. */}
         <motion.figure style={{ y: yVisual }} className="relative mx-auto w-full max-w-[560px] lg:max-w-[520px]">
           {/* Secondary build, peeking behind for depth */}
-          <div className="absolute -right-5 top-12 hidden w-[60%] rotate-[3deg] overflow-hidden rounded-xl border border-contrast/10 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)] sm:block">
+          <div className="absolute -right-5 top-12 hidden w-[60%] rotate-[3deg] overflow-hidden rounded-xl border border-contrast/10 shadow-[var(--shadow-float-sm)] sm:block">
             <div className="relative aspect-[16/10] bg-surface-2">
               <Image
                 src="/projects/skydrop-dashboard.webp"
@@ -78,7 +78,7 @@ export default function Hero({ hero }: { hero: HeroContent }) {
           </div>
 
           {/* Primary build: the GraceGate portfolio & CMS (this site) in a browser frame */}
-          <div className="relative overflow-hidden rounded-2xl border border-contrast/10 bg-surface shadow-[0_40px_100px_-30px_rgba(0,0,0,0.9)]">
+          <div className="relative overflow-hidden rounded-2xl border border-contrast/10 bg-surface shadow-[var(--shadow-float)]">
             <div className="flex items-center gap-1.5 border-b border-contrast/10 px-4 py-3">
               <span className="h-2.5 w-2.5 rounded-full bg-contrast/20" />
               <span className="h-2.5 w-2.5 rounded-full bg-contrast/20" />
