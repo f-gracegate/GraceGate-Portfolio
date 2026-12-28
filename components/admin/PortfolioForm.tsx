@@ -210,7 +210,7 @@ export default function PortfolioForm({
 
           <div className="flex justify-end gap-2 pt-2">
             <button type="button" onClick={() => !busy && onClose(false)} className="rounded-full border border-contrast/15 px-5 py-2.5 text-sm font-semibold text-fg/80 hover:border-contrast/30">Cancel</button>
-            <button type="submit" disabled={busy} className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-2.5 text-sm font-semibold text-fg hover:bg-brand-500 disabled:opacity-60">
+            <button type="submit" disabled={busy} className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-500 disabled:opacity-60">
               {busy && <Loader2 size={15} className="animate-spin" />}
               {busy ? 'Saving…' : isNew ? 'Add item' : 'Save changes'}
             </button>

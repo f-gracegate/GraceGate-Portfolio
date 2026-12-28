@@ -164,7 +164,7 @@ export function Block({
 
 export function AddButton({ onClick, children }: { onClick: () => void; children: React.ReactNode }) {
   return (
-    <button type="button" onClick={onClick} className="inline-flex items-center gap-1.5 rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-fg hover:bg-brand-500">
+    <button type="button" onClick={onClick} className="inline-flex items-center gap-1.5 rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-500">
       <Plus size={15} /> {children}
     </button>
   );
@@ -195,7 +195,7 @@ export function SaveBar({
         <button type="button" onClick={onReset} disabled={!dirty || saving} className="rounded-full border border-contrast/15 px-4 py-2 text-sm font-semibold text-fg/80 hover:border-contrast/30 disabled:opacity-40">
           Reset
         </button>
-        <button type="button" onClick={onSave} disabled={!dirty || saving} className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-2 text-sm font-semibold text-fg hover:bg-brand-500 disabled:opacity-50">
+        <button type="button" onClick={onSave} disabled={!dirty || saving} className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-2 text-sm font-semibold text-white hover:bg-brand-500 disabled:opacity-50">
           {saving && <Loader2 size={15} className="animate-spin" />}
           {saving ? 'Saving…' : 'Save changes'}
         </button>
