@@ -29,7 +29,7 @@ export default function PrivacyPolicy() {
           <li>your name;</li>
           <li>your email address;</li>
           <li>the service you are interested in, and an optional budget range and timeline;</li>
-          <li>the project details you type in the message field.</li>
+          <li>any project details you type in the optional message field.</li>
         </ul>
         <p>
           The site does not use advertising or tracking cookies and does not build a profile of you. Aggregate,
@@ -52,6 +52,11 @@ export default function PrivacyPolicy() {
           Enquiries are stored securely using Supabase, a database and hosting provider acting on my behalf, and the
           site is hosted on Vercel. These providers may process data on servers located outside Ghana. Access to
           enquiries is restricted to me.
+        </p>
+        <p>
+          When you choose &ldquo;Continue on WhatsApp&rdquo;, your enquiry is first saved as described above, and then
+          WhatsApp opens with the details you selected pre-filled so you can send them to me. Any conversation you then
+          have takes place on WhatsApp and is handled under WhatsApp&rsquo;s (Meta&rsquo;s) own privacy terms.
         </p>
         <p>
           I do not sell your information or share it with third parties, except where it is necessary to provide a

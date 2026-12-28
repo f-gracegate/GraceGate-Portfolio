@@ -31,7 +31,7 @@ function Pills({ options, value, onChange, name }: { options: string[]; value: s
           role="radio"
           aria-checked={value === o}
           onClick={() => onChange(o)}
-          className={`relative rounded-full border px-3.5 py-2 text-xs transition-colors ${
+          className={`relative inline-flex min-h-[44px] items-center rounded-full border px-4 py-2.5 text-sm transition-colors ${
             value === o ? 'border-transparent text-fg' : 'border-contrast/10 text-fg/70 hover:border-contrast/25 hover:text-fg/85'
           }`}
         >
