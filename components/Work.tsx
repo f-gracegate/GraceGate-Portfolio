@@ -307,7 +307,7 @@ function Lightbox({
               alt={caption ? `${item.title} — ${caption}` : `${item.title} — screen ${g + 1}`}
               fill
               sizes="90vw"
-              priority
+              loading="eager"
               draggable={false}
               className="select-none object-contain"
             />
@@ -351,7 +351,7 @@ function Lightbox({
                 width={item.width}
                 height={item.height}
                 sizes="90vw"
-                priority
+                loading="eager"
                 draggable={false}
                 className="block h-auto max-w-full select-none"
                 style={{ width }}
