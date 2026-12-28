@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
-import { ArrowUpRight, ChevronLeft, ChevronRight, Code, Maximize2, Play, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Code, Maximize2, Play, X } from 'lucide-react';
 import Link from 'next/link';
 import { CASE_STUDIES, CATEGORY_SERVICE, PORTFOLIO_GALLERIES, PORTFOLIO_GALLERY_CAPTIONS } from '@/lib/data';
 import { PORTFOLIO_CATEGORIES, type PortfolioItem } from '@/lib/types';
@@ -549,7 +549,31 @@ export default function Work({ allItems }: { allItems: PortfolioItem[] }) {
         />
 
         <LayoutGroup>
-          <div className="mt-12 flex justify-center">
+          {/* Mobile: a dropdown so every category is reachable without horizontal scrolling. */}
+          <div className="relative mx-auto mt-12 max-w-sm sm:hidden">
+            <label htmlFor="work-filter-select" className="sr-only">
+              Filter projects by category
+            </label>
+            <select
+              id="work-filter-select"
+              value={filter}
+              onChange={(e) => {
+                setFilter(e.target.value as Filter);
+                setShowAll(false);
+              }}
+              className="w-full appearance-none rounded-full border border-contrast/[0.12] bg-surface/70 py-3 pl-5 pr-12 text-sm font-medium text-fg outline-none transition-colors focus:border-brand-400/60 focus:ring-4 focus:ring-brand-500/10"
+            >
+              {FILTERS.map((c) => (
+                <option key={c} value={c}>
+                  {c} ({counts[c] ?? 0})
+                </option>
+              ))}
+            </select>
+            <ChevronDown size={18} aria-hidden className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 text-fg/60" />
+          </div>
+
+          {/* Desktop: the full pill row. */}
+          <div className="mt-12 hidden justify-center sm:flex">
             <div
               ref={tablistRef}
               role="tablist"
