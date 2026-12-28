@@ -28,16 +28,19 @@ export default function MobileTabBar() {
 
   // Slide the bar out of the way while scrolling down (so it doesn't float over
   // content), and bring it back when scrolling up or near the top of the page.
-  const [hidden, setHidden] = useState(false);
+  const [hidden, setHidden] = useState(true);
   useEffect(() => {
     let lastY = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
-      if (y < 80) setHidden(false);
+      // Hidden while at the top (the hero), so it never covers hero content;
+      // then follows scroll direction once the visitor is into the page.
+      if (y < 120) setHidden(true);
       else if (y > lastY + 6) setHidden(true);
       else if (y < lastY - 6) setHidden(false);
       lastY = y;
     };
+    onScroll(); // set the initial state for the current scroll position
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);

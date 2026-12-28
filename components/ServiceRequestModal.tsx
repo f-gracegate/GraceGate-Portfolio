@@ -302,7 +302,7 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
                   </button>
 
                   <p className="text-center text-xs leading-relaxed text-fg/60">
-                    Your details are used only to reply to this request. See the{' '}
+                    Your enquiry is saved so I can follow up, then WhatsApp opens to continue. See the{' '}
                     <a href="/privacy" className="text-fg/70 underline-offset-4 hover:text-fg hover:underline">
                       privacy policy
                     </a>
