@@ -114,7 +114,7 @@ export default function PortfolioManager({ supabase }: { supabase: SupabaseClien
           <button onClick={load} className="inline-flex items-center gap-1.5 rounded-full border border-contrast/10 px-3 py-2 text-xs font-medium text-fg/75 hover:border-contrast/25">
             <RefreshCw size={14} className={loading ? 'animate-spin' : ''} /> Refresh
           </button>
-          <button onClick={() => setEditing('new')} className="inline-flex items-center gap-1.5 rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-fg hover:bg-brand-500">
+          <button onClick={() => setEditing('new')} className="inline-flex items-center gap-1.5 rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-500">
             <Plus size={16} /> Add work
           </button>
         </div>

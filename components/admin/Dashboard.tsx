@@ -269,7 +269,7 @@ function SubmissionCard({ row, tab, onStatus, onDelete }: { row: Submission; tab
         <a
           href={`mailto:${row.email}?subject=${encodeURIComponent(subject)}`}
           onClick={() => row.status === 'new' && onStatus('in_progress')}
-          className="inline-flex items-center gap-1.5 rounded-full bg-brand-600 px-4 py-2 text-xs font-semibold text-fg hover:bg-brand-500"
+          className="inline-flex items-center gap-1.5 rounded-full bg-brand-600 px-4 py-2 text-xs font-semibold text-white hover:bg-brand-500"
         >
           <Mail size={14} aria-hidden /> Reply by email
         </a>

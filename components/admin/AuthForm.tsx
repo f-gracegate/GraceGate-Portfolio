@@ -108,7 +108,7 @@ export default function AuthForm({
         <button
           type="submit"
           disabled={busy}
-          className="w-full rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-fg transition-colors hover:bg-brand-500 disabled:opacity-60"
+          className="w-full rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-500 disabled:opacity-60"
         >
           {busy ? 'Please wait…' : recovery ? 'Save password' : mode === 'signin' ? 'Sign in' : mode === 'signup' ? 'Create account' : 'Send reset link'}
         </button>
