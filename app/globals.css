@@ -60,6 +60,15 @@
   inherits: false;
 }
 
+/* On mobile, leave clearance for the floating bottom nav so anchored sections
+   and focused form fields don't end up hidden behind it. (The bar is hidden
+   from md up, so this only applies on phones.) */
+@media (max-width: 767px) {
+  html {
+    scroll-padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+  }
+}
+
 /* Theme resolution: dark is the base; a light OS preference applies light
    unless an explicit choice is set; an explicit data-theme always wins. */
 :root {

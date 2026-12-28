@@ -53,7 +53,7 @@ export default async function Home() {
       </main>
       <Footer />
       {/* Clearance so the fixed mobile tab bar never covers footer content. */}
-      <div aria-hidden className="h-24 md:hidden" />
+      <div aria-hidden className="h-28 md:hidden" />
       <FloatingActions />
       <MobileTabBar />
       <SideDock />
