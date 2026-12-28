@@ -62,7 +62,14 @@
 
 /* Theme resolution: dark is the base; a light OS preference applies light
    unless an explicit choice is set; an explicit data-theme always wins. */
-:root { color-scheme: dark; }
+:root {
+  color-scheme: dark;
+  /* Elevation shadows. Deep black suits the dark theme; the light theme uses
+     soft, low-opacity ink shadows so cards don't look heavy on the pale page. */
+  --shadow-float: 0 40px 100px -30px rgba(0, 0, 0, 0.9);
+  --shadow-float-sm: 0 30px 80px -30px rgba(0, 0, 0, 0.9);
+  --shadow-nav: 0 8px 40px -12px rgba(0, 0, 0, 0.8);
+}
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
@@ -75,6 +82,9 @@
     --color-contrast: #140d24;
     --color-accent: #7414e0;
     --color-accent-weak: #7414e0;
+    --shadow-float: 0 16px 40px -12px rgba(20, 13, 36, 0.1), 0 4px 12px rgba(20, 13, 36, 0.05);
+    --shadow-float-sm: 0 12px 30px -10px rgba(20, 13, 36, 0.09), 0 3px 10px rgba(20, 13, 36, 0.04);
+    --shadow-nav: 0 6px 24px -10px rgba(20, 13, 36, 0.12);
     color-scheme: light;
   }
 }
@@ -89,6 +99,9 @@
   --color-contrast: #140d24;
   --color-accent: #7414e0;
   --color-accent-weak: #7414e0;
+  --shadow-float: 0 16px 40px -12px rgba(20, 13, 36, 0.1), 0 4px 12px rgba(20, 13, 36, 0.05);
+  --shadow-float-sm: 0 12px 30px -10px rgba(20, 13, 36, 0.09), 0 3px 10px rgba(20, 13, 36, 0.04);
+  --shadow-nav: 0 6px 24px -10px rgba(20, 13, 36, 0.12);
   color-scheme: light;
 }
 
