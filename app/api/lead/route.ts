@@ -40,7 +40,9 @@ export async function POST(req: Request) {
   const timeline = clean(body.timeline, 60) || 'Not specified';
   const message = clean(body.message, 5000);
 
-  if (name.length < 2 || !EMAIL_RE.test(email) || message.length < 10) {
+  // Message is optional: the form hands off to WhatsApp, where the conversation
+  // continues, so a lead with just name + email + selections is still valuable.
+  if (name.length < 2 || !EMAIL_RE.test(email)) {
     return NextResponse.json({ ok: false, error: 'Invalid submission.' }, { status: 422 });
   }
 
@@ -69,12 +71,16 @@ export async function POST(req: Request) {
           )
           .join('')}
       </table>
-      <p style="margin:18px 0 6px;color:#666;font-size:14px">Message</p>
+      ${
+        message
+          ? `<p style="margin:18px 0 6px;color:#666;font-size:14px">Message</p>
       <div style="white-space:pre-wrap;font-size:14px;line-height:1.6;border-left:3px solid #7414e0;padding:4px 0 4px 14px">${escapeHtml(
         message,
-      )}</div>
+      )}</div>`
+          : ''
+      }
     </div>`;
-  const text = `New project enquiry\n\nName: ${name}\nEmail: ${email}\nService: ${service}\nBudget: ${budget}\nTimeline: ${timeline}\n\nMessage:\n${message}`;
+  const text = `New project enquiry\n\nName: ${name}\nEmail: ${email}\nService: ${service}\nBudget: ${budget}\nTimeline: ${timeline}${message ? `\n\nMessage:\n${message}` : ''}`;
 
   try {
     const resend = new Resend(apiKey);
