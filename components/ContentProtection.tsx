@@ -69,10 +69,26 @@ export default function ContentProtection({ enabled }: { enabled: boolean }) {
       }
     };
 
-    const onVis = () => (document.hidden ? veil() : unveil());
+    // The focus/blur/visibility veil is "armed" only while sensitive content is
+    // on screen — the full-size portfolio viewer sets data-cp-armed. This keeps
+    // normal browsing uninterrupted (switching to WhatsApp, comparing tabs) while
+    // still veiling the actual previews worth protecting. Explicit capture
+    // attempts (print, screenshot keys) always veil, regardless of this.
+    const armed = () => document.documentElement.hasAttribute('data-cp-armed');
+
+    const onBlur = () => {
+      if (armed()) veil();
+    };
+    const onVis = () => {
+      if (document.hidden) {
+        if (armed()) veil();
+      } else {
+        unveil();
+      }
+    };
     // Veil when the pointer leaves the page (e.g. reaching for a capture tool).
     const onMouseOut = (e: MouseEvent) => {
-      if (!e.relatedTarget) veil();
+      if (!e.relatedTarget && armed()) veil();
     };
     const onMouseOver = () => unveil();
 
@@ -90,7 +106,7 @@ export default function ContentProtection({ enabled }: { enabled: boolean }) {
     document.addEventListener('selectstart', block);
     document.addEventListener('keydown', onKey);
     document.addEventListener('keyup', onKeyUp);
-    window.addEventListener('blur', veil);
+    window.addEventListener('blur', onBlur);
     window.addEventListener('focus', unveil);
     document.addEventListener('visibilitychange', onVis);
     if (!coarsePointer) {
@@ -109,7 +125,7 @@ export default function ContentProtection({ enabled }: { enabled: boolean }) {
       document.removeEventListener('selectstart', block);
       document.removeEventListener('keydown', onKey);
       document.removeEventListener('keyup', onKeyUp);
-      window.removeEventListener('blur', veil);
+      window.removeEventListener('blur', onBlur);
       window.removeEventListener('focus', unveil);
       document.removeEventListener('visibilitychange', onVis);
       document.removeEventListener('mouseout', onMouseOut);

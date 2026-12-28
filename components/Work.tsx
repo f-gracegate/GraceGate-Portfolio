@@ -255,9 +255,13 @@ function Lightbox({
     };
     window.addEventListener('keydown', onKey);
     document.body.style.overflow = 'hidden';
+    // Arm content protection's focus/blur veil only while a full-size preview is
+    // open, so normal browsing stays uninterrupted (no-op if protection is off).
+    document.documentElement.setAttribute('data-cp-armed', '');
     return () => {
       window.removeEventListener('keydown', onKey);
       document.body.style.overflow = '';
+      document.documentElement.removeAttribute('data-cp-armed');
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [onClose, onStep, inGallery, gallery]);
