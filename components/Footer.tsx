@@ -20,8 +20,8 @@ export default function Footer() {
 
   return (
     <footer className="relative overflow-hidden border-t border-contrast/[0.06] pt-20">
-      <div className="container-x grid gap-12 pb-16 md:grid-cols-2 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+      <div className="container-x grid grid-cols-2 gap-x-6 gap-y-10 pb-16 md:grid-cols-2 md:gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="col-span-2 md:col-span-1 lg:col-span-5">
           <Image src="/brand/gracegate-logo-light.png" alt="GraceGate" width={1066} height={679} className="h-20 w-auto" />
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-fg/70">
             GraceGate — a studio for UI/UX and graphic design, websites and mobile apps, motion graphics and
