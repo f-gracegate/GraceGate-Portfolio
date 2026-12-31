@@ -61,12 +61,11 @@ export default function ContentProtection({ enabled }: { enabled: boolean }) {
       if (k === 'printscreen' || (e.metaKey && e.shiftKey && ['3', '4', '5', '6'].includes(e.key))) flashVeil();
     };
 
-    // Best-effort: wipe the clipboard after a Print Screen press.
+    // PrintScreen frequently only reports on keyup, so flash the veil there too.
+    // (We deliberately do not touch the visitor's clipboard — that erased whatever
+    // they had copied elsewhere and was unreliable anyway.)
     const onKeyUp = (e: KeyboardEvent) => {
-      if (e.key === 'PrintScreen') {
-        navigator.clipboard?.writeText('').catch(() => {});
-        flashVeil();
-      }
+      if (e.key === 'PrintScreen') flashVeil();
     };
 
     // The focus/blur/visibility veil is "armed" only while sensitive content is
