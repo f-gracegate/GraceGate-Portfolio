@@ -13,7 +13,15 @@ export default function Pricing({ pricing }: { pricing: PricingContent }) {
   const { openContact } = useContact();
   const { tiers, cards } = pricing;
   const [tab, setTab] = useState(cards[0]?.id ?? '');
-  const [showBreakdown, setShowBreakdown] = useState(false);
+  // Two independent disclosures can appear on the same (Websites) tab, so they
+  // need separate state; both collapse when the tab changes.
+  const [showBudget, setShowBudget] = useState(false);
+  const [showEcom, setShowEcom] = useState(false);
+  const selectTab = (id: string) => {
+    setTab(id);
+    setShowBudget(false);
+    setShowEcom(false);
+  };
   const card = cards.find((c) => c.id === tab) ?? cards[0];
   if (!card) return null;
   // E-commerce has its own dedicated block below the table, so keep it out of
@@ -40,7 +48,7 @@ export default function Pricing({ pricing }: { pricing: PricingContent }) {
                 key={c.id}
                 role="tab"
                 aria-selected={tab === c.id}
-                onClick={() => setTab(c.id)}
+                onClick={() => selectTab(c.id)}
                 className={`rounded-full px-5 py-2.5 text-sm font-medium transition-colors ${
                   tab === c.id ? 'bg-fg text-bg' : 'text-fg/72 hover:text-fg'
                 }`}
@@ -141,18 +149,18 @@ export default function Pricing({ pricing }: { pricing: PricingContent }) {
               <div className="mt-5 overflow-hidden rounded-3xl border border-contrast/[0.08]">
                 <button
                   type="button"
-                  onClick={() => setShowBreakdown((v) => !v)}
-                  aria-expanded={showBreakdown}
+                  onClick={() => setShowBudget((v) => !v)}
+                  aria-expanded={showBudget}
                   className="flex w-full items-center justify-between gap-4 p-6 text-left transition-colors hover:bg-contrast/[0.02]"
                 >
                   <span>
                     <span className="font-display text-base font-semibold text-fg">Where your budget goes</span>
                     <span className="mt-1 block text-sm text-fg/65">A plain-English breakdown of a {card.label} project, step by step.</span>
                   </span>
-                  <ChevronDown size={18} aria-hidden className={`shrink-0 text-fg/60 transition-transform duration-300 ${showBreakdown ? 'rotate-180' : ''}`} />
+                  <ChevronDown size={18} aria-hidden className={`shrink-0 text-fg/60 transition-transform duration-300 ${showBudget ? 'rotate-180' : ''}`} />
                 </button>
                 <AnimatePresence initial={false}>
-                  {showBreakdown && (
+                  {showBudget && (
                     <motion.div
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
@@ -250,18 +258,18 @@ export default function Pricing({ pricing }: { pricing: PricingContent }) {
               <div className="mt-5 overflow-hidden rounded-3xl border border-contrast/[0.08]">
                 <button
                   type="button"
-                  onClick={() => setShowBreakdown((v) => !v)}
-                  aria-expanded={showBreakdown}
+                  onClick={() => setShowEcom((v) => !v)}
+                  aria-expanded={showEcom}
                   className="flex w-full items-center justify-between gap-4 p-6 text-left transition-colors hover:bg-contrast/[0.02]"
                 >
                   <span>
                     <span className="font-display text-base font-semibold text-fg">{ECOMMERCE_BREAKDOWN.title}</span>
                     <span className="mt-1 block text-sm text-fg/65">See exactly where your budget goes on a full online store.</span>
                   </span>
-                  <ChevronDown size={18} aria-hidden className={`shrink-0 text-fg/60 transition-transform duration-300 ${showBreakdown ? 'rotate-180' : ''}`} />
+                  <ChevronDown size={18} aria-hidden className={`shrink-0 text-fg/60 transition-transform duration-300 ${showEcom ? 'rotate-180' : ''}`} />
                 </button>
                 <AnimatePresence initial={false}>
-                  {showBreakdown && (
+                  {showEcom && (
                     <motion.div
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
