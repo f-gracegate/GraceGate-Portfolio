@@ -113,19 +113,16 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
     setInvalid(null);
     setError('');
 
-    // Keep a record of the lead (best-effort) — never blocks the WhatsApp hand-off.
+    // Record the lead and notify the owner as two independent, best-effort calls —
+    // neither blocks the WhatsApp hand-off, and the email is no longer gated on the
+    // database write, so a Supabase outage can't silently suppress the notification.
     const payload: ServiceRequest = { name: n, email: em, service_type: service, message: msg, budget, timeline };
-    void saveServiceRequest(payload)
-      .then((res) => {
-        if (res.success) {
-          void fetch('/api/lead', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ ...payload, company: botTrap, elapsedMs: Date.now() - openedAt.current }),
-          }).catch(() => {});
-        }
-      })
-      .catch(() => {});
+    void saveServiceRequest(payload).catch(() => {});
+    void fetch('/api/lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...payload, company: botTrap, elapsedMs: Date.now() - openedAt.current }),
+    }).catch(() => {});
 
     // Hand off to WhatsApp with the selections pre-filled. Opened synchronously
     // inside the submit gesture so the browser doesn't block it as a popup.
