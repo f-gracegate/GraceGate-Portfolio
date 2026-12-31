@@ -654,6 +654,20 @@ export default function Work({ allItems }: { allItems: PortfolioItem[] }) {
               </button>
             </motion.div>
           )}
+
+          {showAll && filtered.length > INITIAL && (
+            <motion.div layout className="mt-10 flex justify-center">
+              <button
+                onClick={() => {
+                  setShowAll(false);
+                  document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="group inline-flex items-center gap-2 rounded-full border border-contrast/15 bg-contrast/[0.03] px-7 py-3.5 text-sm font-semibold text-fg transition-colors hover:border-brand-400/50 hover:bg-brand-500/10"
+              >
+                Show less
+              </button>
+            </motion.div>
+          )}
         </LayoutGroup>
       </div>
 
