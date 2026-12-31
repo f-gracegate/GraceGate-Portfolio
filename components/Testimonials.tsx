@@ -31,6 +31,9 @@ export default function Testimonials({ items }: { items: TestimonialItem[] }) {
         <SectionHeading eyebrow="Testimonials" title="Trusted by the teams I've worked with." highlight={['Trusted']} />
 
         <div
+          role="group"
+          aria-roledescription="carousel"
+          aria-label="Client testimonials"
           className="relative mx-auto mt-16 max-w-4xl"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
@@ -39,7 +42,7 @@ export default function Testimonials({ items }: { items: TestimonialItem[] }) {
         >
           <div className="relative overflow-hidden rounded-[2rem] border border-contrast/[0.08] bg-surface/70 px-6 py-12 backdrop-blur sm:px-16 sm:py-16">
             <Quote aria-hidden className="absolute left-6 top-6 text-brand-500/15 sm:left-10 sm:top-10" size={90} strokeWidth={1} />
-            <div className="relative min-h-[260px] sm:min-h-[220px]">
+            <div className="relative min-h-[260px] sm:min-h-[220px]" aria-live={paused ? 'polite' : 'off'} aria-atomic="true">
               <AnimatePresence mode="wait" custom={dir}>
                 <motion.figure
                   key={t.id}

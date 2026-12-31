@@ -33,6 +33,13 @@ export async function generateMetadata({
       description: study.summary,
       url: `/work/${study.slug}`,
       images: [{ url: item.src }],
+      authors: ['Francis Amoako'],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${item.title} · GraceGate`,
+      description: study.summary,
+      images: [item.src],
     },
   };
 }
