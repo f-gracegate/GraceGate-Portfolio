@@ -111,7 +111,7 @@ export async function POST(req: Request) {
       from,
       to,
       replyTo: email,
-      subject: `New enquiry — ${name} (${service})`,
+      subject: `New enquiry — ${name.replace(/[\r\n\t]+/g, ' ')} (${service.replace(/[\r\n\t]+/g, ' ')})`,
       html,
       text,
     });

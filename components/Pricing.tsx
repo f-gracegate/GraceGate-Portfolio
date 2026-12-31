@@ -93,16 +93,19 @@ export default function Pricing({ pricing }: { pricing: PricingContent }) {
                         <span className="block font-display text-lg font-semibold text-fg">{p.name}</span>
                         <span className="mt-0.5 block text-sm text-fg/70">{p.detail}</span>
                       </th>
-                      {p.prices.map((price, i) => (
-                        <td
-                          key={i}
-                          className={`px-6 py-5 text-right font-display text-lg font-semibold tabular-nums ${
-                            i === tiers.length - 1 ? 'text-accent-weak' : 'text-fg'
-                          } ${price === 'Quote' ? 'text-base font-medium text-accent-weak' : ''}`}
-                        >
-                          {price}
-                        </td>
-                      ))}
+                      {tiers.map((_, i) => {
+                        const price = p.prices[i] ?? '—';
+                        return (
+                          <td
+                            key={i}
+                            className={`px-6 py-5 text-right font-display text-lg font-semibold tabular-nums ${
+                              i === tiers.length - 1 ? 'text-accent-weak' : 'text-fg'
+                            } ${price === 'Quote' ? 'text-base font-medium text-accent-weak' : ''}`}
+                          >
+                            {price}
+                          </td>
+                        );
+                      })}
                     </tr>
                   ))}
                 </tbody>

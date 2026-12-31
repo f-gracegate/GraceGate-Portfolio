@@ -76,6 +76,9 @@ export default function ServiceRequestModal({ isOpen, onClose, preselectedServic
     if (preselectedService && !SERVICES.includes(preselectedService)) {
       setMessage((m) => m || `I'd like something similar to "${preselectedService}". `);
     }
+    // Reset the pill selections so a previous session's choices don't linger.
+    setBudget('Not sure yet');
+    setTimeline(TIMELINES[1]);
     setError('');
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKey);

@@ -36,6 +36,8 @@ export function rowToItem(r: PortfolioRow): PortfolioItem {
     height: r.height,
     fit: r.fit === 'contain' ? 'contain' : 'cover',
     technologies: r.technologies && r.technologies.length ? r.technologies : undefined,
-    repoUrl: r.repo_url ?? undefined,
+    // Only accept http(s) URLs so an admin-entered value can't become a
+    // javascript:/data: href when rendered.
+    repoUrl: r.repo_url && /^https?:\/\//i.test(r.repo_url) ? r.repo_url : undefined,
   };
 }

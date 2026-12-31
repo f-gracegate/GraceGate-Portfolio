@@ -74,6 +74,7 @@ function PreviewVideo({ item, className }: { item: PortfolioItem; className: str
     if (!video || !item.video) return;
     video.muted = true; // React doesn't set `muted` server-side; autoplay needs it.
     let attached = false;
+    let cancelled = false;
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -81,9 +82,10 @@ function PreviewVideo({ item, className }: { item: PortfolioItem; className: str
             video.src = item.video as string; // attach the source only when needed
             attached = true;
           }
-          video.play().then(() => setPlaying(true)).catch(() => {});
+          video.play().then(() => { if (!cancelled) setPlaying(true); }).catch(() => {});
         } else {
           video.pause();
+          setPlaying(false); // fall back to the poster instead of freezing a frame
         }
       },
       // Attach/play a little before the card is fully visible for smooth playback,
@@ -91,7 +93,10 @@ function PreviewVideo({ item, className }: { item: PortfolioItem; className: str
       { threshold: 0.4, rootMargin: '150px 0px' },
     );
     io.observe(video);
-    return () => io.disconnect();
+    return () => {
+      cancelled = true;
+      io.disconnect();
+    };
   }, [item.video]);
 
   return (
@@ -110,6 +115,7 @@ function PreviewVideo({ item, className }: { item: PortfolioItem; className: str
         playsInline
         preload="none"
         aria-label={`${item.title} for ${item.client}`}
+        onError={() => setPlaying(false)}
         className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-500 ${playing ? 'opacity-100' : 'opacity-0'}`}
       />
     </div>
@@ -228,7 +234,8 @@ function Lightbox({
   const backdropDown = useRef<{ x: number; y: number } | null>(null);
   const contain = item.fit === 'contain';
   const isDesign = DESIGN_CATEGORIES.has(item.category);
-  const width = `min(88vw, calc((100svh - ${contain ? 340 : 290}px) * ${item.width / item.height}))`;
+  const ratio = item.width > 0 && item.height > 0 ? item.width / item.height : 1;
+  const width = `min(88vw, calc((100svh - ${contain ? 340 : 290}px) * ${ratio}))`;
 
   // Items with a gallery show multiple swipeable screens inside the lightbox.
   const gallery = PORTFOLIO_GALLERIES[item.id] ?? null;

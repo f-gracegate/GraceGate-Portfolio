@@ -80,7 +80,7 @@ export default function Navbar() {
               : 'border border-transparent'
           }`}
         >
-          <a href="#top" className="group flex items-center gap-2.5" aria-label="GraceGate — back to top">
+          <a href="#top" className="group -m-2 flex items-center gap-2.5 p-2" aria-label="GraceGate — back to top">
             <motion.span whileHover={{ rotate: -12, scale: 1.08 }} transition={{ type: 'spring', stiffness: 300 }}>
               <Image src="/brand/gracegate-mark.png" alt="" width={44} height={28} priority className="h-7 w-auto" />
             </motion.span>
