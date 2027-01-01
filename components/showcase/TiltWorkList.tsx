@@ -76,7 +76,7 @@ export default function TiltWorkList() {
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-contrast/10 to-transparent" />
       <div className="container-x">
         <SectionHeading
-          index="04" eyebrow="Featured"
+          eyebrow="Featured"
           title="Recent highlights."
           highlight={['highlights.']}
           description="Three recent pieces. The full portfolio is just below."
